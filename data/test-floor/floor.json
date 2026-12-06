@@ -1,0 +1,8 @@
+{
+  "id": "floor_01_test",
+  "name": "The Arrival Chamber",
+  "version": "0.1.0",
+  "status": "development",
+  "startPassage": "arrival_chamber",
+  "description": "A compact test environment designed to exercise the foundation systems."
+}
