@@ -4,3 +4,5 @@
 @media(max-width:700px){.app-shell{padding:0 16px}.topbar{height:64px}.main-content{padding:25px 0 35px}.setup-screen{margin:18px auto}.setup-card{padding:18px}.form-grid{grid-template-columns:1fr;gap:12px}.setup-actions{flex-direction:column-reverse}.setup-actions button{width:100%}.game-heading{align-items:center}.game-heading h1{font-size:34px}.game-layout{display:block}.side-nav{position:sticky;top:0;z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:7px 0;margin-bottom:14px}.nav-item{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-item span{width:18px}.story-card{padding:18px}.action-list{grid-template-columns:1fr}.sheet-grid{grid-template-columns:repeat(2,1fr)}.footer{font-size:8px}.save-status{font-size:9px}}
 
 .action-button:disabled{opacity:.48;cursor:not-allowed;border-style:dashed}.action-button:disabled:hover{border-color:var(--line)}
+
+.passage-copy{white-space:pre-line}.action-button:disabled{opacity:.42}.system-note{line-height:1.5}
