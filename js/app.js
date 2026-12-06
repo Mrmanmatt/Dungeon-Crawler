@@ -3,6 +3,10 @@ import {Storage} from "./storage.js";
 import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
+// Increment BUILD_VERSION for every published patch.
+const BUILD_VERSION = "0.2.1";
+const ENGINE_VERSION = "0.2.0";
+
 const $ = s => document.querySelector(s);
 const bus = new EventBus();
 let options, floor, content, state, engine, lastResult=null;
@@ -80,7 +84,7 @@ function renderJournal(){
   $("#view-journal").innerHTML=`<div class="section-kicker">FIELD NOTES</div><h2>Journal & discoveries</h2><div class="info-card"><h3>Achievements (${state.world.achievements.length})</h3>${state.world.achievements.length?state.world.achievements.map(id=>{const a=content.achievements[id];return `<div class="journal-row"><div><b>${escapeHtml(a.title)}</b><small>${escapeHtml(a.description)}</small></div><span>★</span></div>`}).join(""):"<p>No achievements yet. The bar is currently on the floor.</p>"}</div><div class="info-card"><h3>Journal</h3>${state.world.journal.slice(0,12).map(x=>`<div class="journal-row"><span>${escapeHtml(x)}</span></div>`).join("")}</div><div class="info-card"><h3>Audience</h3><p>${state.world.audience} audience points</p></div>`;
 }
 function renderSystem(){
-  $("#view-system").innerHTML=`<div class="section-kicker">GAME SYSTEM</div><h2>Save & system tools</h2><div class="info-card"><h3>Local save</h3><p>Your progress is stored in this browser. Export a backup before clearing browser data or moving devices.</p><div class="system-actions"><button id="export-save">Export save JSON</button><button id="import-save">Import save JSON</button><button id="reset-save">Reset crawler</button><input type="file" id="import-file" accept="application/json" hidden></div></div><div class="info-card"><h3>Prototype diagnostics</h3><p>Engine ${state.engineVersion} · Save schema ${state.schemaVersion}</p><p>${state.world.visited.length} locations visited · ${state.world.eventLog.length} recent events · ${Object.keys(state.world.flags).length} world flags</p><p class="system-note">This panel is part of the foundation test build. Developer controls will be separated from player-facing tools later.</p></div>`;
+  $("#view-system").innerHTML=`<div class="section-kicker">GAME SYSTEM</div><h2>Save & system tools</h2><div class="info-card"><h3>Local save</h3><p>Your progress is stored in this browser. Export a backup before clearing browser data or moving devices.</p><div class="system-actions"><button id="export-save">Export save JSON</button><button id="import-save">Import save JSON</button><button id="reset-save">Reset crawler</button><input type="file" id="import-file" accept="application/json" hidden></div></div><div class="info-card"><h3>Build identification</h3><p><b>Build:</b> ${BUILD_VERSION}</p><p><b>Engine:</b> ${ENGINE_VERSION}</p><p><b>Content:</b> ${floor.version}</p><p><b>Save schema:</b> ${state.schemaVersion}</p><p class="system-note">Compare these numbers with the latest release note when checking whether GitHub Pages has deployed an update.</p></div><div class="info-card"><h3>Prototype diagnostics</h3><p>${state.world.visited.length} locations visited · ${state.world.eventLog.length} recent events · ${Object.keys(state.world.flags).length} world flags</p><p class="system-note">Developer controls will be separated from player-facing tools later.</p></div>`;
   $("#export-save").addEventListener("click",()=>Storage.export(state));
   $("#import-save").addEventListener("click",()=>$("#import-file").click());
   $("#import-file").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const imported=await Storage.import(f);continueGame(imported);saveGame();}catch(err){toast(err.message)}});
