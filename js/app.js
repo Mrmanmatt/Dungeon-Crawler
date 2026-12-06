@@ -4,8 +4,8 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.2.1";
-const ENGINE_VERSION = "0.2.0";
+const BUILD_VERSION = "0.3.0";
+const ENGINE_VERSION = "0.3.0";
 
 const $ = s => document.querySelector(s);
 const bus = new EventBus();
@@ -27,7 +27,7 @@ function selectedBuild(){
   const spec=options.specialisms.find(x=>x.id===$("#specialism-select").value);
   const attributes={...options.baseAttributes};
   for(const source of [origin,spec]) for(const [k,v] of Object.entries(source.attributes||{})) attributes[k]+=v;
-  return {name:$("#name-input").value.trim()||"Unnamed Crawler",originId:origin.id,origin:origin.name,originDescription:origin.description,factionId:faction.id,faction:faction.name,specialismId:spec.id,specialism:spec.name,specialismDescription:spec.description,attributes,skills:[...(origin.skills||[]),...(spec.skills||[])],skillRanks:{}};
+  return {name:$("#name-input").value.trim()||"Unnamed Crawler",originId:origin.id,origin:origin.name,originDescription:origin.description,factionId:faction.id,faction:faction.name,specialismId:spec.id,specialism:spec.name,specialismDescription:spec.description,attributes,skills:[...new Set([...(origin.skills||[]),...(spec.skills||[])])],skillRanks:{}};
 }
 function renderAttributePreview(){
   const c=selectedBuild();
@@ -61,6 +61,7 @@ function renderAll(){
   $("#passage-description").textContent=p.description;
   $("#passage-tags").innerHTML=(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
   $("#health-value").textContent=`${state.character.health} / ${state.character.maxHealth}`;
+  const locMeta=document.getElementById("location-meta"); if(locMeta) locMeta.textContent=`${state.world.visited.length} locations discovered · ${state.world.audience} audience points`;
   $("#action-list").innerHTML=p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${a.label}</strong><small>${status.available?(a.detail||"Explore this option"):status.reason}</small></button>`}).join("");
   $("#event-log").innerHTML=state.world.eventLog.slice(0,5).map(e=>`<div class="log-entry">${escapeHtml(e.text)}</div>`).join("")||'<div class="log-entry">No events yet. Enjoy the silence while it lasts.</div>';
   renderCharacter(); renderInventory(); renderJournal(); renderSystem();
@@ -94,7 +95,6 @@ function bindActions(){
   document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{
     try{
       lastResult=engine.performAction(b.dataset.action);
-      if(lastResult.actionId==="inspect_terminal" && ["success","partial"].includes(lastResult.check.outcome)) engine.moveTo("maintenance_corridor");
       saveGame();renderAll();
     }catch(e){toast(e.message)}
   }));
