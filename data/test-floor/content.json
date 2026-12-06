@@ -48,7 +48,9 @@
                 "flag": "terminal_examined"
               }
             ]
-          }
+          },
+          "attemptPolicy": "one_time",
+          "spentText": "The terminal has already been dealt with. Find another way forward."
         },
         {
           "id": "force_door",
@@ -84,7 +86,16 @@
                 "amount": -2
               }
             ]
-          }
+          },
+          "attemptPolicy": "repeatable_with_cost",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ],
+          "disableWhenFlag": "door_open",
+          "spentText": "The door is already open. There is no need to keep arguing with it."
         },
         {
           "id": "search_chamber",
@@ -115,7 +126,9 @@
               }
             ],
             "failure": []
-          }
+          },
+          "attemptPolicy": "one_time",
+          "spentText": "You've already searched this spot. There is nothing more to gain by repeating it."
         },
         {
           "id": "perform_for_cameras",
@@ -147,7 +160,8 @@
               }
             ],
             "failure": []
-          }
+          },
+          "attemptPolicy": "unlimited"
         }
       ]
     },
@@ -193,7 +207,9 @@
                 "flag": "corridor_noise"
               }
             ]
-          }
+          },
+          "attemptPolicy": "one_time",
+          "spentText": "You've already searched this spot. There is nothing more to gain by repeating it."
         },
         {
           "id": "study_pipes",
@@ -220,7 +236,9 @@
             ],
             "partial": [],
             "failure": []
-          }
+          },
+          "attemptPolicy": "one_time",
+          "spentText": "You've already searched this spot. There is nothing more to gain by repeating it."
         }
       ]
     }
