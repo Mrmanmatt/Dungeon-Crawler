@@ -1,0 +1,12 @@
+{
+  "engineVersion": "0.1.0",
+  "contentVersion": "0.1.0",
+  "publishedFloors": [],
+  "developmentFloors": [
+    {
+      "id": "floor_01_test",
+      "path": "data/test-floor/floor.json",
+      "status": "development"
+    }
+  ]
+}
