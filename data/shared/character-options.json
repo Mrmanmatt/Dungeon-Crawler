@@ -1,0 +1,132 @@
+{
+  "origins": [
+    {
+      "id": "former_performer",
+      "name": "Former Child Performer",
+      "description": "You learned early that attention is a currency, and that a well-timed smile can be more useful than a weapon.",
+      "attributes": {
+        "charisma": 2,
+        "awareness": 1,
+        "endurance": -1
+      },
+      "skills": [
+        "performance",
+        "persuasion"
+      ]
+    },
+    {
+      "id": "maintenance_engineer",
+      "name": "Maintenance Engineer",
+      "description": "You spent years keeping unreliable machinery alive with limited tools and declining patience.",
+      "attributes": {
+        "intelligence": 2,
+        "awareness": 1,
+        "charisma": -1
+      },
+      "skills": [
+        "engineering",
+        "scavenging"
+      ]
+    },
+    {
+      "id": "paramedic",
+      "name": "Emergency Paramedic",
+      "description": "You have seen people at their worst and learned to make decisions while everyone else panics.",
+      "attributes": {
+        "endurance": 1,
+        "awareness": 1,
+        "intelligence": 1
+      },
+      "skills": [
+        "first_aid",
+        "observation"
+      ]
+    },
+    {
+      "id": "professional_gambler",
+      "name": "Professional Gambler",
+      "description": "You can read a room, calculate a risk and recognise when the odds are trying to kill you.",
+      "attributes": {
+        "charisma": 1,
+        "agility": 1,
+        "intelligence": 1
+      },
+      "skills": [
+        "deception",
+        "risk_assessment"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "unaffiliated",
+      "name": "Unaffiliated",
+      "description": "No allegiance. No obligations. No one to blame when this goes wrong."
+    },
+    {
+      "id": "spotlight_collective",
+      "name": "Spotlight Collective",
+      "description": "Performance, spectacle and controlling the room. Preferably before the room controls you."
+    },
+    {
+      "id": "salvage_union",
+      "name": "Salvage Union",
+      "description": "Practical minds, improvised solutions and a firm belief that almost anything can be repaired."
+    },
+    {
+      "id": "iron_compact",
+      "name": "Iron Compact",
+      "description": "Discipline, resilience and the conviction that most problems can be solved by standing your ground."
+    }
+  ],
+  "specialisms": [
+    {
+      "id": "generalist",
+      "name": "Uncommitted Generalist",
+      "description": "No narrow focus. Your future remains inconveniently undefined.",
+      "attributes": {}
+    },
+    {
+      "id": "showstopper",
+      "name": "Showstopper",
+      "description": "Turn attention into an advantage. The audience is watching; give them a reason.",
+      "attributes": {
+        "charisma": 1
+      },
+      "skills": [
+        "performance"
+      ]
+    },
+    {
+      "id": "field_technician",
+      "name": "Field Technician",
+      "description": "Understand mechanisms, improvise repairs and make broken things useful again.",
+      "attributes": {
+        "intelligence": 1
+      },
+      "skills": [
+        "engineering"
+      ]
+    },
+    {
+      "id": "survivor",
+      "name": "Hardcase Survivor",
+      "description": "Keep moving when the sensible option would be to lie down.",
+      "attributes": {
+        "endurance": 1
+      },
+      "skills": [
+        "survival"
+      ]
+    }
+  ],
+  "baseAttributes": {
+    "strength": 5,
+    "agility": 5,
+    "endurance": 5,
+    "intelligence": 5,
+    "awareness": 5,
+    "charisma": 5
+  },
+  "baseHealth": 20
+}
