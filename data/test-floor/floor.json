@@ -1,8 +1,8 @@
 {
-  "id": "floor_01_test",
-  "name": "The Arrival Chamber",
-  "version": "0.2.0",
+  "id": "floor_01_first_descent",
+  "name": "The First Descent",
+  "version": "0.3.0",
   "status": "development",
   "startPassage": "arrival_chamber",
-  "description": "A compact test environment designed to exercise the foundation systems."
+  "description": "A connected introductory sequence for validating action resolution, character identity, items, NPC relationships, branching routes and persistence."
 }
