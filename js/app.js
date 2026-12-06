@@ -57,7 +57,7 @@ function renderAll(){
   $("#passage-description").textContent=p.description;
   $("#passage-tags").innerHTML=(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
   $("#health-value").textContent=`${state.character.health} / ${state.character.maxHealth}`;
-  $("#action-list").innerHTML=p.actions.map(a=>`<button class="action-button" data-action="${a.id}"><strong>${a.label}</strong><small>${a.detail||"Explore this option"}</small></button>`).join("");
+  $("#action-list").innerHTML=p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${a.label}</strong><small>${status.available?(a.detail||"Explore this option"):status.reason}</small></button>`}).join("");
   $("#event-log").innerHTML=state.world.eventLog.slice(0,5).map(e=>`<div class="log-entry">${escapeHtml(e.text)}</div>`).join("")||'<div class="log-entry">No events yet. Enjoy the silence while it lasts.</div>';
   renderCharacter(); renderInventory(); renderJournal(); renderSystem();
   $("#result-panel").hidden=!lastResult;
