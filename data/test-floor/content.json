@@ -2,55 +2,69 @@
   "passages": {
     "arrival_chamber": {
       "title": "The Arrival Chamber",
-      "description": "You regain consciousness on a cold metal platform. A row of dead monitors hangs above a sealed maintenance door. Somewhere behind the wall, something heavy drags itself across the floor. A small service terminal blinks beside the door.",
+      "description": "You regain consciousness on a cold metal platform. A row of dead monitors hangs above a sealed maintenance door. Somewhere behind the wall, something heavy drags itself across the floor. A small service terminal blinks beside the door. A speaker crackles.\n\n\"Good evening, contestants. Please remain calm. Panic will be included in your performance metrics.\"",
       "tags": [
-        "Safe-ish",
+        "First contact",
         "Machinery",
-        "First contact"
+        "Broadcast live"
       ],
       "actions": [
         {
           "id": "inspect_terminal",
           "label": "Inspect the service terminal",
-          "detail": "A technical approach. Intelligence and Engineering may help.",
+          "detail": "An engineering approach may reveal the maintenance route.",
           "check": {
             "attribute": "intelligence",
             "skill": "engineering",
             "difficulty": 12
           },
-          "success": "You bypass the terminal's damaged interface. The maintenance door unlocks, and you recover a useful access token.",
-          "partial": "You get the terminal responding, but its alarm chirps loudly. The door unlocks; something in the wall goes quiet.",
-          "failure": "The terminal rejects your input. You learn that the interface is damaged, but the attempt costs you time.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You bridge two contacts and the terminal coughs awake. The maintenance door unlocks with a reluctant clunk.",
+            "partial": "You get the terminal to respond, but its diagnostic routine trips a local alarm. The door unlocks anyway.",
+            "failure": "The screen flashes ACCESS DENIED. A small warning light begins blinking faster, as if mocking you."
+          },
           "effects": {
             "success": [
+              {
+                "type": "flag_set",
+                "flag": "door_unlocked"
+              },
               {
                 "type": "item_add",
                 "itemId": "access_token"
               },
               {
-                "type": "flag_set",
-                "flag": "terminal_bypassed"
+                "type": "achievement",
+                "achievementId": "read_the_manual"
               }
             ],
             "partial": [
               {
                 "type": "flag_set",
-                "flag": "terminal_bypassed"
+                "flag": "door_unlocked"
               },
               {
-                "type": "event",
-                "name": "Alarm triggered"
+                "type": "flag_set",
+                "flag": "arrival_alarm"
+              },
+              {
+                "type": "item_add",
+                "itemId": "access_token"
               }
             ],
             "failure": [
               {
                 "type": "flag_set",
-                "flag": "terminal_examined"
+                "flag": "terminal_locked"
               }
             ]
           },
-          "attemptPolicy": "one_time",
-          "spentText": "The terminal has already been dealt with. Find another way forward."
+          "destinations": {
+            "success": "maintenance_corridor",
+            "partial": "maintenance_corridor"
+          },
+          "spentText": "The terminal has already been dealt with. Its screen now displays a deeply unhelpful error code."
         },
         {
           "id": "force_door",
@@ -60,9 +74,18 @@
             "attribute": "strength",
             "difficulty": 14
           },
-          "success": "The lock gives with a satisfying metallic crack. The door swings open. Somewhere, a distant mechanism starts whining.",
-          "partial": "You wrench the door open, but the effort leaves your shoulder aching.",
-          "failure": "The door doesn't move. You do, however, make enough noise to regret the decision.",
+          "attemptPolicy": "repeatable_with_cost",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ],
+          "outcomes": {
+            "success": "The lock gives with a metallic crack. The door swings open. Something behind it stops moving.",
+            "partial": "You wrench the door open, but your shoulder takes the punishment.",
+            "failure": "The door holds. The impact rings down the corridor. Something answers."
+          },
           "effects": {
             "success": [
               {
@@ -82,20 +105,17 @@
             ],
             "failure": [
               {
-                "type": "health_change",
-                "amount": -2
+                "type": "flag_set",
+                "flag": "arrival_noise"
               }
             ]
           },
-          "attemptPolicy": "repeatable_with_cost",
-          "retryCost": [
-            {
-              "type": "health_change",
-              "amount": -1
-            }
-          ],
+          "destinations": {
+            "success": "maintenance_corridor",
+            "partial": "maintenance_corridor"
+          },
           "disableWhenFlag": "door_open",
-          "spentText": "The door is already open. There is no need to keep arguing with it."
+          "spentText": "The door is already open. You have made your point."
         },
         {
           "id": "search_chamber",
@@ -105,9 +125,12 @@
             "attribute": "awareness",
             "difficulty": 10
           },
-          "success": "Behind a loose floor panel you find a compact medical pouch. Someone hid it here in a hurry.",
-          "partial": "You find a loose panel, but whatever was inside has already been taken. There is a useful scrap of wire.",
-          "failure": "You search the obvious places. The chamber offers nothing except dust and a growing sense of poor life choices.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "Behind a loose floor panel you find a compact medical pouch. Someone hid it here in a hurry.",
+            "partial": "You find a loose panel and a short coil of insulated wire.",
+            "failure": "You search the obvious places. The chamber offers dust, old adhesive and a growing sense of poor life choices."
+          },
           "effects": {
             "success": [
               {
@@ -127,8 +150,7 @@
             ],
             "failure": []
           },
-          "attemptPolicy": "one_time",
-          "spentText": "You've already searched this spot. There is nothing more to gain by repeating it."
+          "spentText": "You've already searched the chamber. The floor has no further secrets for you."
         },
         {
           "id": "perform_for_cameras",
@@ -139,14 +161,17 @@
             "skill": "performance",
             "difficulty": 11
           },
-          "success": "You deliver a confident introduction to several cameras, one of which appears to be powered by a potato. A faint applause track plays. Somewhere, a viewer subscribes.",
-          "partial": "You attempt a charismatic introduction. It is not your finest work, but at least you look directly into the lens.",
-          "failure": "You address the cameras. Nothing happens. One of them rotates away, which feels personal.",
+          "attemptPolicy": "unlimited",
+          "outcomes": {
+            "success": "You deliver a confident introduction to several cameras, one of which appears to be powered by a potato. A faint applause track plays.",
+            "partial": "You introduce yourself. One camera tilts a few degrees, which may be interest or a mechanical fault.",
+            "failure": "You address the cameras. Nothing happens. One of them rotates away, which feels personal."
+          },
           "effects": {
             "success": [
               {
                 "type": "audience_change",
-                "amount": 25
+                "amount": 20
               },
               {
                 "type": "achievement",
@@ -160,35 +185,98 @@
               }
             ],
             "failure": []
+          }
+        },
+        {
+          "id": "performer_shortcut",
+          "label": "Turn the cameras into an audience",
+          "detail": "A trained performer can work the room and spot the camera's blind angle.",
+          "requiresSkill": "performance",
+          "check": {
+            "attribute": "charisma",
+            "skill": "performance",
+            "difficulty": 10
           },
-          "attemptPolicy": "unlimited"
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You give the cameras exactly the show they want. While the monitors track your performance, you spot a service hatch behind the platform.",
+            "partial": "Your patter distracts the cameras long enough to spot a maintenance hatch, though the applause sounds automated.",
+            "failure": "The cameras remain unimpressed. One displays a tiny rating: 2.5 stars."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "service_hatch_seen"
+              },
+              {
+                "type": "audience_change",
+                "amount": 25
+              }
+            ],
+            "partial": [
+              {
+                "type": "flag_set",
+                "flag": "service_hatch_seen"
+              },
+              {
+                "type": "audience_change",
+                "amount": 8
+              }
+            ],
+            "failure": []
+          },
+          "spentText": "You have already worked this angle. The cameras are waiting for new material."
+        },
+        {
+          "id": "enter_hatch",
+          "label": "Slip through the service hatch",
+          "detail": "A narrow route bypasses the main door.",
+          "requiresFlags": [
+            "service_hatch_seen"
+          ],
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You squeeze through the hatch and drop into the maintenance corridor behind the locked door."
+          },
+          "destinations": {
+            "success": "maintenance_corridor"
+          }
         }
       ]
     },
     "maintenance_corridor": {
       "title": "Maintenance Corridor",
-      "description": "A narrow corridor runs behind the chamber. Pipes sweat overhead and a damaged service cart blocks half the passage. A small metal case is wedged beneath it.",
+      "description": "The corridor is cramped, damp and lined with pipes of varying ages. A service cart blocks the centre of the passage. A metal case is wedged beneath it. Ahead, the corridor forks: one route leads towards a flickering work light; another ends at a pressure manifold. A distant voice calls for help.",
       "tags": [
         "Exploration",
-        "Scavenging"
+        "Scavenging",
+        "Two routes"
       ],
       "actions": [
         {
           "id": "move_cart",
-          "label": "Move the service cart",
-          "detail": "Strength check. Something is trapped beneath it.",
+          "label": "Shift the service cart",
+          "detail": "Strength may free the case trapped underneath.",
           "check": {
             "attribute": "strength",
             "difficulty": 11
           },
-          "success": "You shift the cart and retrieve the metal case. Inside is a compact utility blade.",
-          "partial": "You shift the cart enough to reach a coil of useful wire, but the case remains trapped.",
-          "failure": "The cart doesn't budge. You hear something moving further down the corridor.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You drag the cart aside and free the metal case. Inside is a compact utility blade.",
+            "partial": "You shift it enough to pull out a short coil of wire. The case remains trapped.",
+            "failure": "The cart refuses to move. The wheels squeal loudly, and something further down the corridor changes direction."
+          },
           "effects": {
             "success": [
               {
                 "type": "item_add",
                 "itemId": "utility_blade"
+              },
+              {
+                "type": "flag_set",
+                "flag": "cart_moved"
               },
               {
                 "type": "achievement",
@@ -199,6 +287,10 @@
               {
                 "type": "item_add",
                 "itemId": "wire"
+              },
+              {
+                "type": "flag_set",
+                "flag": "cart_jammed"
               }
             ],
             "failure": [
@@ -208,21 +300,23 @@
               }
             ]
           },
-          "attemptPolicy": "one_time",
-          "spentText": "You've already searched this spot. There is nothing more to gain by repeating it."
+          "spentText": "You've already shifted the cart as far as it will go."
         },
         {
           "id": "study_pipes",
           "label": "Study the pipework",
-          "detail": "Intelligence and Engineering may reveal where the pipes lead.",
+          "detail": "Engineering can identify a safe pressure bypass.",
           "check": {
             "attribute": "intelligence",
             "skill": "engineering",
-            "difficulty": 13
+            "difficulty": 12
           },
-          "success": "You identify a pressure bypass and a maintenance route back to the chamber. Useful information, and potentially a shortcut.",
-          "partial": "You recognise the system but cannot determine which pipe is safe to touch.",
-          "failure": "The pipework is unfamiliar. You decide not to experiment with pressurised mystery tubes.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You identify a pressure bypass and a service route to the checkpoint. The red pipe is a coolant return. The yellow one is very much not.",
+            "partial": "You recognise the pressure system, but cannot safely operate it without a tool.",
+            "failure": "The pipework is unfamiliar. You decide not to experiment with pressurised mystery tubes."
+          },
           "effects": {
             "success": [
               {
@@ -234,11 +328,844 @@
                 "achievementId": "read_the_room"
               }
             ],
-            "partial": [],
+            "partial": [
+              {
+                "type": "flag_set",
+                "flag": "pipe_route_known"
+              }
+            ],
             "failure": []
           },
+          "spentText": "You've already mapped the pipework. No new insight comes from staring harder."
+        },
+        {
+          "id": "use_wire_bypass",
+          "label": "Bridge the pressure sensor with wire",
+          "detail": "Use the wire to bypass a damaged sensor and open the safe route.",
+          "requiresItem": "wire",
           "attemptPolicy": "one_time",
-          "spentText": "You've already searched this spot. There is nothing more to gain by repeating it."
+          "outcomes": {
+            "success": "You bridge the sensor. The valve settles, pressure drops and a service shutter lifts, revealing a route to the stranded crawler."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "item_remove",
+                "itemId": "wire"
+              },
+              {
+                "type": "flag_set",
+                "flag": "pressure_bypassed"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "jury_rigged"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "stranded_crawler"
+          },
+          "spentText": "The sensor is already bypassed."
+        },
+        {
+          "id": "follow_voice",
+          "label": "Follow the voice",
+          "detail": "The call for help is coming from beyond the work light.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You follow the voice past the service shutter and reach a small equipment alcove."
+          },
+          "destinations": {
+            "success": "stranded_crawler"
+          }
+        },
+        {
+          "id": "return_arrival",
+          "label": "Return to the arrival chamber",
+          "detail": "Backtrack while the route is still clear.",
+          "attemptPolicy": "unlimited",
+          "outcomes": {
+            "success": "You retrace your steps to the arrival chamber."
+          },
+          "destinations": {
+            "success": "arrival_chamber"
+          }
+        }
+      ]
+    },
+    "stranded_crawler": {
+      "title": "The Stranded Crawler",
+      "description": "A person in a torn orange jumpsuit is pinned beneath a fallen equipment rack. They have a makeshift splint around one leg and a metal access badge clenched in one hand.\n\n\"Don't come any closer,\" they say. \"I don't know you. And if you work for the people on the speakers, I hope you fall down a very deep hole.\"",
+      "tags": [
+        "NPC encounter",
+        "Trust",
+        "Choice"
+      ],
+      "actions": [
+        {
+          "id": "help_crawler",
+          "label": "Help lift the equipment rack",
+          "detail": "Strength or practical skill can free them.",
+          "check": {
+            "attribute": "strength",
+            "difficulty": 12
+          },
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You heave the rack clear. They grimace, then push the access badge into your hand. \"Name's Tavi. I owe you one. Don't make it weird.\"",
+            "partial": "You free their leg, but the rack shifts and clips your arm. Tavi hands over the badge anyway.",
+            "failure": "The rack barely moves. Tavi hisses in pain and tells you to stop before you make it worse."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "tavi_freed"
+              },
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": 2
+              },
+              {
+                "type": "achievement",
+                "achievementId": "not_left_behind"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -1
+              },
+              {
+                "type": "flag_set",
+                "flag": "tavi_freed"
+              },
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": 1
+              }
+            ],
+            "failure": [
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": -1
+              }
+            ]
+          },
+          "spentText": "Tavi is free. There is no rack left to lift."
+        },
+        {
+          "id": "treat_crawler",
+          "label": "Treat their injured leg",
+          "detail": "A paramedic can stabilise the injury and earn trust.",
+          "requiresSkill": "first_aid",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You stabilise the injury with calm efficiency. Tavi's suspicion eases. \"Right. You might actually know what you're doing. Take this badge.\""
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "tavi_freed"
+              },
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": 3
+              },
+              {
+                "type": "achievement",
+                "achievementId": "steady_hands"
+              }
+            ]
+          },
+          "spentText": "Tavi's injury is stabilised."
+        },
+        {
+          "id": "talk_tavi",
+          "label": "Talk your way into their confidence",
+          "detail": "Persuasion or deception may get them to share what they know.",
+          "check": {
+            "attribute": "charisma",
+            "skill": "persuasion",
+            "difficulty": 12
+          },
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You convince Tavi that cooperation is better than mutual suspicion. They explain the checkpoint and hand over their access badge.",
+            "partial": "Tavi gives you the badge but makes it clear this is a transaction, not a friendship.",
+            "failure": "Tavi recognises the pitch as a pitch. \"Try that again when you have a personality.\""
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "tavi_badge_given"
+              },
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": 2
+              }
+            ],
+            "partial": [
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": 1
+              }
+            ],
+            "failure": [
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": -1
+              }
+            ]
+          },
+          "spentText": "You've made your case. Tavi isn't interested in hearing the same pitch twice."
+        },
+        {
+          "id": "take_badge",
+          "label": "Take the badge while they are distracted",
+          "detail": "A quick-handed crawler might get away with it.",
+          "check": {
+            "attribute": "agility",
+            "skill": "deception",
+            "difficulty": 14
+          },
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You lift the badge without Tavi noticing. They will not be pleased if they find out.",
+            "partial": "You get the badge, but Tavi catches the movement. Their expression hardens.",
+            "failure": "Tavi clamps a hand over the badge. \"Absolutely not.\""
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": -2
+              },
+              {
+                "type": "flag_set",
+                "flag": "badge_stolen"
+              }
+            ],
+            "partial": [
+              {
+                "type": "item_add",
+                "itemId": "security_badge"
+              },
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": -1
+              },
+              {
+                "type": "flag_set",
+                "flag": "badge_stolen"
+              }
+            ],
+            "failure": [
+              {
+                "type": "relationship",
+                "characterId": "tavi",
+                "amount": -1
+              }
+            ]
+          },
+          "spentText": "You already tried to take the badge."
+        },
+        {
+          "id": "checkpoint_route",
+          "label": "Continue to the security checkpoint",
+          "detail": "The checkpoint is just beyond the next bulkhead.",
+          "requiresAnyFlag": [
+            "tavi_freed",
+            "tavi_badge_given",
+            "badge_stolen",
+            "pressure_bypassed"
+          ],
+          "attemptPolicy": "unlimited",
+          "outcomes": {
+            "success": "You move on towards the checkpoint."
+          },
+          "destinations": {
+            "success": "security_checkpoint"
+          }
+        },
+        {
+          "id": "crawl_service_duct",
+          "label": "Take the narrow service duct",
+          "detail": "You cannot get Tavi to cooperate. A cramped duct leads around the bulkhead.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You leave Tavi behind and squeeze through a maintenance duct. It is unpleasant, but it gets you to the checkpoint."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "tavi_left_behind"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "security_checkpoint"
+          }
+        }
+      ]
+    },
+    "security_checkpoint": {
+      "title": "Security Checkpoint",
+      "description": "A sealed bulkhead blocks the route. Its reader flashes amber beside a manual release wheel. A security drone hangs inert from a ceiling rail, but its status light pulses slowly. The reader has a slot for a badge; the manual wheel is stiff with corrosion.",
+      "tags": [
+        "Obstacle",
+        "Multiple solutions",
+        "Security"
+      ],
+      "actions": [
+        {
+          "id": "use_badge",
+          "label": "Present the security badge",
+          "detail": "The access badge should satisfy the reader.",
+          "requiresItem": "security_badge",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "The reader accepts the badge. The bulkhead retracts and the drone remains dormant."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "authorised_personnel"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "first_threat"
+          },
+          "spentText": "The bulkhead is open."
+        },
+        {
+          "id": "bypass_reader",
+          "label": "Bypass the reader",
+          "detail": "Engineering can defeat the access circuit.",
+          "requiresSkill": "engineering",
+          "check": {
+            "attribute": "intelligence",
+            "skill": "engineering",
+            "difficulty": 13
+          },
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You bridge the reader's power relay. The bulkhead opens and the drone powers down.",
+            "partial": "You force the relay. The bulkhead opens, but the drone wakes with a warning chirp.",
+            "failure": "The reader rejects the bypass and sends a pulse through the panel. Your fingers tingle unpleasantly."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              }
+            ],
+            "partial": [
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              },
+              {
+                "type": "flag_set",
+                "flag": "drone_alert"
+              }
+            ],
+            "failure": [
+              {
+                "type": "health_change",
+                "amount": -1
+              }
+            ]
+          },
+          "destinations": {
+            "success": "first_threat",
+            "partial": "first_threat"
+          },
+          "spentText": "The reader has already been bypassed."
+        },
+        {
+          "id": "force_bulkhead",
+          "label": "Force the manual release",
+          "detail": "A difficult Strength check. Failure makes noise and costs time.",
+          "check": {
+            "attribute": "strength",
+            "difficulty": 16
+          },
+          "attemptPolicy": "repeatable_with_cost",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ],
+          "outcomes": {
+            "success": "The wheel turns with a shriek. The bulkhead rises just enough to crawl under.",
+            "partial": "You force the wheel far enough to open a gap, scraping your knuckles raw.",
+            "failure": "The wheel barely shifts. The drone's status light turns red."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -1
+              },
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              },
+              {
+                "type": "flag_set",
+                "flag": "drone_alert"
+              }
+            ],
+            "failure": [
+              {
+                "type": "flag_set",
+                "flag": "drone_alert"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "first_threat",
+            "partial": "first_threat"
+          },
+          "spentText": "The bulkhead is already open."
+        },
+        {
+          "id": "distract_drone",
+          "label": "Distract the security drone",
+          "detail": "A performer can draw its tracking optics away from the panel.",
+          "requiresSkill": "performance",
+          "check": {
+            "attribute": "charisma",
+            "skill": "performance",
+            "difficulty": 12
+          },
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You perform a ridiculous little routine. The drone tracks you, leaving the panel exposed. You slip through while it recalibrates.",
+            "partial": "The drone follows your movements just long enough for you to slip through, but it records your face.",
+            "failure": "The drone's optics follow you without expression. A red dot appears on your chest."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              },
+              {
+                "type": "audience_change",
+                "amount": 15
+              }
+            ],
+            "partial": [
+              {
+                "type": "flag_set",
+                "flag": "checkpoint_open"
+              },
+              {
+                "type": "flag_set",
+                "flag": "drone_alert"
+              }
+            ],
+            "failure": [
+              {
+                "type": "flag_set",
+                "flag": "drone_alert"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "first_threat",
+            "partial": "first_threat"
+          },
+          "spentText": "The drone has already been distracted."
+        },
+        {
+          "id": "retreat_tavi",
+          "label": "Go back and ask Tavi for help",
+          "detail": "A friendly Tavi may know another way through.",
+          "requiresFlags": [
+            "tavi_freed"
+          ],
+          "attemptPolicy": "unlimited",
+          "outcomes": {
+            "success": "You return to Tavi to ask for help."
+          },
+          "destinations": {
+            "success": "stranded_crawler"
+          }
+        }
+      ]
+    },
+    "first_threat": {
+      "title": "The Unwelcome Guest",
+      "description": "Beyond the bulkhead, something unfolds itself from the ceiling. It resembles a maintenance machine assembled by someone who had only heard descriptions of spiders. Its front lens fixes on you.\n\nA speaker crackles: \"Congratulations. You have reached the first unscheduled practical assessment. Please do not feed the equipment.\"",
+      "tags": [
+        "First threat",
+        "Combat test",
+        "Danger"
+      ],
+      "actions": [
+        {
+          "id": "strike_machine",
+          "label": "Strike the machine",
+          "detail": "Use your weapon or improvise with the environment.",
+          "check": {
+            "attribute": "strength",
+            "difficulty": 13
+          },
+          "attemptPolicy": "repeatable_with_cost",
+          "outcomes": {
+            "success": "You smash its front lens. The machine collapses in a shower of sparks and loose screws.",
+            "partial": "You damage one of its legs, but it lashes out before retreating.",
+            "failure": "Your strike glances off its casing. It slams into you and skitters back."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "machine_defeated"
+              },
+              {
+                "type": "item_add",
+                "itemId": "scrap_bundle"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "first_blood"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -2
+              },
+              {
+                "type": "flag_set",
+                "flag": "machine_wounded"
+              }
+            ],
+            "failure": [
+              {
+                "type": "health_change",
+                "amount": -4
+              },
+              {
+                "type": "flag_set",
+                "flag": "machine_alert"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "observation_room",
+            "partial": "first_threat",
+            "failure": "first_threat"
+          },
+          "spentText": "You have already taken your swing. The machine is still here, and it has learned something.",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "blade_attack",
+          "label": "Use the utility blade",
+          "detail": "A blade gives you a more precise attack.",
+          "requiresItem": "utility_blade",
+          "check": {
+            "attribute": "agility",
+            "difficulty": 11
+          },
+          "attemptPolicy": "repeatable_with_cost",
+          "outcomes": {
+            "success": "You wedge the blade into a cable bundle. The machine spasms, sparks, and drops in a heap.",
+            "partial": "You cut a cable, but the machine clips you before it falls back.",
+            "failure": "The blade skitters across its casing. The machine retaliates."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "machine_defeated"
+              },
+              {
+                "type": "item_add",
+                "itemId": "scrap_bundle"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -2
+              },
+              {
+                "type": "flag_set",
+                "flag": "machine_wounded"
+              }
+            ],
+            "failure": [
+              {
+                "type": "health_change",
+                "amount": -3
+              }
+            ]
+          },
+          "destinations": {
+            "success": "observation_room",
+            "partial": "first_threat",
+            "failure": "first_threat"
+          },
+          "spentText": "That attack opportunity has passed.",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "evade_machine",
+          "label": "Evade and reach the emergency shutter",
+          "detail": "Agility or awareness can get you out without winning the fight.",
+          "check": {
+            "attribute": "agility",
+            "skill": "observation",
+            "difficulty": 12
+          },
+          "attemptPolicy": "repeatable_with_cost",
+          "outcomes": {
+            "success": "You read its movement, duck beneath a swinging limb and hit the emergency shutter. The machine is sealed behind you.",
+            "partial": "You reach the shutter, but a metal limb catches your side on the way through.",
+            "failure": "You misjudge its reach. It slams you against the wall before you reach the controls."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "machine_evaded"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "tactical_retreat"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -2
+              },
+              {
+                "type": "flag_set",
+                "flag": "machine_evaded"
+              }
+            ],
+            "failure": [
+              {
+                "type": "health_change",
+                "amount": -4
+              }
+            ]
+          },
+          "destinations": {
+            "success": "observation_room",
+            "partial": "observation_room"
+          },
+          "spentText": "You have already made your escape attempt.",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "exploit_machine",
+          "label": "Exploit its exposed service panel",
+          "detail": "An engineer can disable the machine with a targeted bypass.",
+          "requiresSkill": "engineering",
+          "check": {
+            "attribute": "intelligence",
+            "skill": "engineering",
+            "difficulty": 12
+          },
+          "attemptPolicy": "repeatable_with_cost",
+          "outcomes": {
+            "success": "You recognise the diagnostic port and short the actuator bus. The machine folds in on itself. Efficient. Almost disappointingly so.",
+            "partial": "You disable its movement, but its warning buzzer continues to scream as you pass.",
+            "failure": "You touch the wrong contact. The machine responds by hitting you with a frankly unnecessary amount of force."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "machine_defeated"
+              },
+              {
+                "type": "item_add",
+                "itemId": "scrap_bundle"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "technical_difficulty"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -1
+              },
+              {
+                "type": "flag_set",
+                "flag": "machine_evaded"
+              }
+            ],
+            "failure": [
+              {
+                "type": "health_change",
+                "amount": -3
+              }
+            ]
+          },
+          "destinations": {
+            "success": "observation_room",
+            "partial": "observation_room"
+          },
+          "spentText": "You already tried the diagnostic bypass.",
+          "retryCost": [
+            {
+              "type": "health_change",
+              "amount": -1
+            }
+          ]
+        }
+      ]
+    },
+    "observation_room": {
+      "title": "The Observation Room",
+      "description": "You emerge into a quiet chamber lined with dark glass. Beyond it, hundreds of tiny status lights blink across a wall of monitors. One screen displays your face, your name and a viewer count that is climbing far too quickly.\n\nA final message appears: FIRST DESCENT: COMPLETE. The speaker pauses.\n\n\"Well. You are still alive, which puts you ahead of several contestants and behind most competent houseplants. Please enjoy your checkpoint. You have earned the right to continue being observed.\"",
+      "tags": [
+        "Milestone",
+        "Checkpoint",
+        "Audience"
+      ],
+      "actions": [
+        {
+          "id": "inspect_broadcast",
+          "label": "Inspect the broadcast console",
+          "detail": "Discover who is watching and what they want.",
+          "check": {
+            "attribute": "awareness",
+            "difficulty": 10
+          },
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "You find fragments of viewer reactions and sponsor interest. Your actions are being scored for spectacle, ingenuity and survival.",
+            "partial": "You uncover a few viewer comments, most of them unhelpful. One asks whether you are edible.",
+            "failure": "The console locks you out. Apparently your clearance level is \"interesting but disposable\"."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "broadcast_understood"
+              },
+              {
+                "type": "audience_change",
+                "amount": 20
+              },
+              {
+                "type": "achievement",
+                "achievementId": "first_descent"
+              }
+            ],
+            "partial": [
+              {
+                "type": "audience_change",
+                "amount": 5
+              },
+              {
+                "type": "achievement",
+                "achievementId": "first_descent"
+              }
+            ],
+            "failure": [
+              {
+                "type": "achievement",
+                "achievementId": "first_descent"
+              }
+            ]
+          },
+          "spentText": "You've already read the broadcast console. The comments have not improved."
+        },
+        {
+          "id": "review_tavi_status",
+          "label": "Check whether Tavi made it through",
+          "detail": "Your earlier choices determine what you find.",
+          "attemptPolicy": "unlimited",
+          "outcomes": {
+            "success": "You check the status board for Tavi's signal."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "event",
+                "name": "Tavi's status checked"
+              }
+            ]
+          }
         }
       ]
     }
@@ -248,14 +1175,14 @@
       "id": "access_token",
       "name": "Maintenance Access Token",
       "type": "key_item",
-      "description": "A battered access token recovered from the service terminal.",
+      "description": "A battered token recovered from the service terminal.",
       "quantity": 1
     },
     "medical_pouch": {
       "id": "medical_pouch",
       "name": "Compact Medical Pouch",
       "type": "consumable",
-      "description": "A small emergency pouch. Restores 5 health when used.",
+      "description": "Restores 5 health when used.",
       "quantity": 1,
       "use": {
         "type": "health_change",
@@ -264,56 +1191,151 @@
     },
     "wire": {
       "id": "wire",
-      "name": "Short Coil of Wire",
+      "name": "Short Coil of Insulated Wire",
       "type": "material",
-      "description": "A length of insulated wire. Potentially useful for repairs.",
+      "description": "Useful for temporary electrical bypasses.",
       "quantity": 1
     },
     "utility_blade": {
       "id": "utility_blade",
       "name": "Utility Blade",
       "type": "weapon",
-      "description": "A basic folding utility blade. Better than an empty hand.",
+      "description": "A folding blade. Better than arguing with machinery.",
       "quantity": 1,
       "damage": 2
+    },
+    "security_badge": {
+      "id": "security_badge",
+      "name": "Tavi's Security Badge",
+      "type": "key_item",
+      "description": "A battered badge that should open the checkpoint reader.",
+      "quantity": 1
+    },
+    "scrap_bundle": {
+      "id": "scrap_bundle",
+      "name": "Machine Scrap Bundle",
+      "type": "material",
+      "description": "A handful of useful components salvaged from the maintenance machine.",
+      "quantity": 1
     }
   },
   "achievements": {
     "eyes_on_the_floor": {
       "id": "eyes_on_the_floor",
       "title": "Eyes on the Floor",
-      "description": "You found something useful by looking somewhere other than directly ahead.",
+      "description": "You searched the room and found something useful.",
       "reward": {
         "audience": 10
       },
-      "commentary": "Well, look at that. You examined the floor and discovered an object. Your ancestors are weeping with pride."
+      "commentary": "A discovery! You looked down and found an object. An astonishing victory for neck mobility."
     },
     "born_for_the_camera": {
       "id": "born_for_the_camera",
       "title": "Born for the Camera",
-      "description": "You successfully attracted your first viewers.",
+      "description": "You attracted your first viewers.",
       "reward": {
         "audience": 15
       },
-      "commentary": "A performance! In a room! To several cameras! Try not to let the attention change you. Actually, please do. It might be entertaining."
+      "commentary": "A performance. In a room. To cameras. Try not to let the attention change you. Actually, do. It might improve the footage."
     },
     "making_progress": {
       "id": "making_progress",
       "title": "Making Progress",
-      "description": "You found a practical solution to an inconvenient obstacle.",
+      "description": "You shifted an obstacle and recovered equipment.",
       "reward": {
         "audience": 5
       },
-      "commentary": "Competence. Unexpected, but not unwelcome."
+      "commentary": "Practical competence. We had almost stopped budgeting for it."
     },
     "read_the_room": {
       "id": "read_the_room",
       "title": "Read the Room",
-      "description": "You used technical knowledge to uncover a route.",
+      "description": "You used technical knowledge to identify a route.",
       "reward": {
         "audience": 8
       },
-      "commentary": "You looked at the infrastructure and thought about how it worked. An alarmingly sensible approach."
+      "commentary": "You examined the infrastructure and considered how it worked. An alarmingly sensible approach."
+    },
+    "read_the_manual": {
+      "id": "read_the_manual",
+      "title": "Unauthorised Technician",
+      "description": "You got the terminal working without permission.",
+      "reward": {
+        "audience": 8
+      },
+      "commentary": "You have touched the machinery and it has not exploded. The bar remains low, but technically you cleared it."
+    },
+    "jury_rigged": {
+      "id": "jury_rigged",
+      "title": "Temporary Is Forever",
+      "description": "You bypassed a pressure sensor with scavenged wire.",
+      "reward": {
+        "audience": 12
+      },
+      "commentary": "You repaired a safety system with a piece of wire. Somewhere, an engineer just woke up sweating."
+    },
+    "not_left_behind": {
+      "id": "not_left_behind",
+      "title": "Not Left Behind",
+      "description": "You helped a stranded crawler.",
+      "reward": {
+        "audience": 15
+      },
+      "commentary": "You helped someone without immediately demanding a subscription fee. A baffling display of character."
+    },
+    "steady_hands": {
+      "id": "steady_hands",
+      "title": "Steady Hands",
+      "description": "You treated an injured crawler.",
+      "reward": {
+        "audience": 12
+      },
+      "commentary": "Competence and compassion. Two qualities the production team had not expected to see in the same contestant."
+    },
+    "authorised_personnel": {
+      "id": "authorised_personnel",
+      "title": "Authorised Personnel",
+      "description": "You used the proper access badge.",
+      "reward": {
+        "audience": 8
+      },
+      "commentary": "You followed a procedure. Try not to make a habit of it."
+    },
+    "first_blood": {
+      "id": "first_blood",
+      "title": "First Contact, Last Service",
+      "description": "You disabled the first maintenance machine.",
+      "reward": {
+        "audience": 20
+      },
+      "commentary": "You have defeated a machine designed to clean floors. The arena's deadliest threat remains a damp mop."
+    },
+    "tactical_retreat": {
+      "id": "tactical_retreat",
+      "title": "Strategic Relocation",
+      "description": "You escaped the first threat without defeating it.",
+      "reward": {
+        "audience": 10
+      },
+      "commentary": "You ran away. And yet, you remain alive. We will reluctantly classify this as strategy."
+    },
+    "technical_difficulty": {
+      "id": "technical_difficulty",
+      "title": "Technical Difficulty",
+      "description": "You disabled the machine through its service panel.",
+      "reward": {
+        "audience": 18
+      },
+      "commentary": "You solved a combat encounter by reading the maintenance panel. This is why the producers hate engineers."
+    },
+    "first_descent": {
+      "id": "first_descent",
+      "title": "The First Descent",
+      "description": "You reached the observation room and completed the opening sequence.",
+      "reward": {
+        "audience": 25
+      },
+      "commentary": "You made it through the first section. Do not celebrate. The building has many more rooms and a truly unreasonable number of sharp objects."
     }
   }
 }
