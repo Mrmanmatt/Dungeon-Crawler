@@ -1,0 +1,301 @@
+{
+  "passages": {
+    "arrival_chamber": {
+      "title": "The Arrival Chamber",
+      "description": "You regain consciousness on a cold metal platform. A row of dead monitors hangs above a sealed maintenance door. Somewhere behind the wall, something heavy drags itself across the floor. A small service terminal blinks beside the door.",
+      "tags": [
+        "Safe-ish",
+        "Machinery",
+        "First contact"
+      ],
+      "actions": [
+        {
+          "id": "inspect_terminal",
+          "label": "Inspect the service terminal",
+          "detail": "A technical approach. Intelligence and Engineering may help.",
+          "check": {
+            "attribute": "intelligence",
+            "skill": "engineering",
+            "difficulty": 12
+          },
+          "success": "You bypass the terminal's damaged interface. The maintenance door unlocks, and you recover a useful access token.",
+          "partial": "You get the terminal responding, but its alarm chirps loudly. The door unlocks; something in the wall goes quiet.",
+          "failure": "The terminal rejects your input. You learn that the interface is damaged, but the attempt costs you time.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "access_token"
+              },
+              {
+                "type": "flag_set",
+                "flag": "terminal_bypassed"
+              }
+            ],
+            "partial": [
+              {
+                "type": "flag_set",
+                "flag": "terminal_bypassed"
+              },
+              {
+                "type": "event",
+                "name": "Alarm triggered"
+              }
+            ],
+            "failure": [
+              {
+                "type": "flag_set",
+                "flag": "terminal_examined"
+              }
+            ]
+          }
+        },
+        {
+          "id": "force_door",
+          "label": "Force the maintenance door",
+          "detail": "Strength against a stubborn mechanical lock.",
+          "check": {
+            "attribute": "strength",
+            "difficulty": 14
+          },
+          "success": "The lock gives with a satisfying metallic crack. The door swings open. Somewhere, a distant mechanism starts whining.",
+          "partial": "You wrench the door open, but the effort leaves your shoulder aching.",
+          "failure": "The door doesn't move. You do, however, make enough noise to regret the decision.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "door_open"
+              }
+            ],
+            "partial": [
+              {
+                "type": "health_change",
+                "amount": -1
+              },
+              {
+                "type": "flag_set",
+                "flag": "door_open"
+              }
+            ],
+            "failure": [
+              {
+                "type": "health_change",
+                "amount": -2
+              }
+            ]
+          }
+        },
+        {
+          "id": "search_chamber",
+          "label": "Search the arrival chamber",
+          "detail": "Look for something useful before committing to a plan.",
+          "check": {
+            "attribute": "awareness",
+            "difficulty": 10
+          },
+          "success": "Behind a loose floor panel you find a compact medical pouch. Someone hid it here in a hurry.",
+          "partial": "You find a loose panel, but whatever was inside has already been taken. There is a useful scrap of wire.",
+          "failure": "You search the obvious places. The chamber offers nothing except dust and a growing sense of poor life choices.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "medical_pouch"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "eyes_on_the_floor"
+              }
+            ],
+            "partial": [
+              {
+                "type": "item_add",
+                "itemId": "wire"
+              }
+            ],
+            "failure": []
+          }
+        },
+        {
+          "id": "perform_for_cameras",
+          "label": "Address the cameras",
+          "detail": "Charisma and Performance. There may be an audience.",
+          "check": {
+            "attribute": "charisma",
+            "skill": "performance",
+            "difficulty": 11
+          },
+          "success": "You deliver a confident introduction to several cameras, one of which appears to be powered by a potato. A faint applause track plays. Somewhere, a viewer subscribes.",
+          "partial": "You attempt a charismatic introduction. It is not your finest work, but at least you look directly into the lens.",
+          "failure": "You address the cameras. Nothing happens. One of them rotates away, which feels personal.",
+          "effects": {
+            "success": [
+              {
+                "type": "audience_change",
+                "amount": 25
+              },
+              {
+                "type": "achievement",
+                "achievementId": "born_for_the_camera"
+              }
+            ],
+            "partial": [
+              {
+                "type": "audience_change",
+                "amount": 5
+              }
+            ],
+            "failure": []
+          }
+        }
+      ]
+    },
+    "maintenance_corridor": {
+      "title": "Maintenance Corridor",
+      "description": "A narrow corridor runs behind the chamber. Pipes sweat overhead and a damaged service cart blocks half the passage. A small metal case is wedged beneath it.",
+      "tags": [
+        "Exploration",
+        "Scavenging"
+      ],
+      "actions": [
+        {
+          "id": "move_cart",
+          "label": "Move the service cart",
+          "detail": "Strength check. Something is trapped beneath it.",
+          "check": {
+            "attribute": "strength",
+            "difficulty": 11
+          },
+          "success": "You shift the cart and retrieve the metal case. Inside is a compact utility blade.",
+          "partial": "You shift the cart enough to reach a coil of useful wire, but the case remains trapped.",
+          "failure": "The cart doesn't budge. You hear something moving further down the corridor.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "utility_blade"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "making_progress"
+              }
+            ],
+            "partial": [
+              {
+                "type": "item_add",
+                "itemId": "wire"
+              }
+            ],
+            "failure": [
+              {
+                "type": "flag_set",
+                "flag": "corridor_noise"
+              }
+            ]
+          }
+        },
+        {
+          "id": "study_pipes",
+          "label": "Study the pipework",
+          "detail": "Intelligence and Engineering may reveal where the pipes lead.",
+          "check": {
+            "attribute": "intelligence",
+            "skill": "engineering",
+            "difficulty": 13
+          },
+          "success": "You identify a pressure bypass and a maintenance route back to the chamber. Useful information, and potentially a shortcut.",
+          "partial": "You recognise the system but cannot determine which pipe is safe to touch.",
+          "failure": "The pipework is unfamiliar. You decide not to experiment with pressurised mystery tubes.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "pipe_route_known"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "read_the_room"
+              }
+            ],
+            "partial": [],
+            "failure": []
+          }
+        }
+      ]
+    }
+  },
+  "items": {
+    "access_token": {
+      "id": "access_token",
+      "name": "Maintenance Access Token",
+      "type": "key_item",
+      "description": "A battered access token recovered from the service terminal.",
+      "quantity": 1
+    },
+    "medical_pouch": {
+      "id": "medical_pouch",
+      "name": "Compact Medical Pouch",
+      "type": "consumable",
+      "description": "A small emergency pouch. Restores 5 health when used.",
+      "quantity": 1,
+      "use": {
+        "type": "health_change",
+        "amount": 5
+      }
+    },
+    "wire": {
+      "id": "wire",
+      "name": "Short Coil of Wire",
+      "type": "material",
+      "description": "A length of insulated wire. Potentially useful for repairs.",
+      "quantity": 1
+    },
+    "utility_blade": {
+      "id": "utility_blade",
+      "name": "Utility Blade",
+      "type": "weapon",
+      "description": "A basic folding utility blade. Better than an empty hand.",
+      "quantity": 1,
+      "damage": 2
+    }
+  },
+  "achievements": {
+    "eyes_on_the_floor": {
+      "id": "eyes_on_the_floor",
+      "title": "Eyes on the Floor",
+      "description": "You found something useful by looking somewhere other than directly ahead.",
+      "reward": {
+        "audience": 10
+      },
+      "commentary": "Well, look at that. You examined the floor and discovered an object. Your ancestors are weeping with pride."
+    },
+    "born_for_the_camera": {
+      "id": "born_for_the_camera",
+      "title": "Born for the Camera",
+      "description": "You successfully attracted your first viewers.",
+      "reward": {
+        "audience": 15
+      },
+      "commentary": "A performance! In a room! To several cameras! Try not to let the attention change you. Actually, please do. It might be entertaining."
+    },
+    "making_progress": {
+      "id": "making_progress",
+      "title": "Making Progress",
+      "description": "You found a practical solution to an inconvenient obstacle.",
+      "reward": {
+        "audience": 5
+      },
+      "commentary": "Competence. Unexpected, but not unwelcome."
+    },
+    "read_the_room": {
+      "id": "read_the_room",
+      "title": "Read the Room",
+      "description": "You used technical knowledge to uncover a route.",
+      "reward": {
+        "audience": 8
+      },
+      "commentary": "You looked at the infrastructure and thought about how it worked. An alarmingly sensible approach."
+    }
+  }
+}
