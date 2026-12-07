@@ -1222,120 +1222,134 @@
   "achievements": {
     "eyes_on_the_floor": {
       "id": "eyes_on_the_floor",
-      "title": "Eyes on the Floor",
-      "description": "You searched the room and found something useful.",
+      "title": "The Floor Has Provided",
+      "description": "You searched the chamber and found something useful. The dungeon has generously supplied you with one (1) object. Please try not to become emotionally attached to it.",
       "reward": {
         "audience": 10
       },
-      "commentary": "A discovery! You looked down and found an object. An astonishing victory for neck mobility."
+      "commentary": "You looked down. And there was a thing. Extraordinary observational work. The cameras are trying to contain themselves.",
+      "tier": "standard"
     },
     "born_for_the_camera": {
       "id": "born_for_the_camera",
-      "title": "Born for the Camera",
-      "description": "You attracted your first viewers.",
+      "title": "The Audience Has Regrettably Arrived",
+      "description": "You attracted your first viewers. Somewhere, several thousand people have just decided that watching you make decisions is a sensible use of their time.",
       "reward": {
         "audience": 15
       },
-      "commentary": "A performance. In a room. To cameras. Try not to let the attention change you. Actually, do. It might improve the footage."
+      "commentary": "Your first audience! Try to look interesting. No, not like that. Oh, this is going to be a long broadcast.",
+      "tier": "notable"
     },
     "making_progress": {
       "id": "making_progress",
-      "title": "Making Progress",
-      "description": "You shifted an obstacle and recovered equipment.",
+      "title": "Applied Force. Found Loot. Big Day.",
+      "description": "You shifted an obstacle and recovered equipment. A small victory for applied leverage and the general refusal to stay trapped.",
       "reward": {
         "audience": 5
       },
-      "commentary": "Practical competence. We had almost stopped budgeting for it."
+      "commentary": "Look at you. Moving objects and acquiring things. At this rate, you'll be operating a door by the end of the week.",
+      "tier": "standard"
     },
     "read_the_room": {
       "id": "read_the_room",
-      "title": "Read the Room",
-      "description": "You used technical knowledge to identify a route.",
+      "title": "A Degree in Noticing Things",
+      "description": "You used technical knowledge to identify a route. The infrastructure has revealed a secret to someone who can read a warning label.",
       "reward": {
         "audience": 8
       },
-      "commentary": "You examined the infrastructure and considered how it worked. An alarmingly sensible approach."
+      "commentary": "You studied the room instead of immediately punching it. The production team has lost its entire afternoon's betting pool.",
+      "tier": "standard"
     },
     "read_the_manual": {
       "id": "read_the_manual",
-      "title": "Unauthorised Technician",
-      "description": "You got the terminal working without permission.",
+      "title": "Warranty Void. Obviously.",
+      "description": "You got the terminal working without permission. The manufacturer would like it noted that you were not supposed to do that.",
       "reward": {
         "audience": 8
       },
-      "commentary": "You have touched the machinery and it has not exploded. The bar remains low, but technically you cleared it."
+      "commentary": "You have successfully made unauthorised contact with expensive machinery. Somewhere, a warranty has burst into flames.",
+      "tier": "standard"
     },
     "jury_rigged": {
       "id": "jury_rigged",
-      "title": "Temporary Is Forever",
-      "description": "You bypassed a pressure sensor with scavenged wire.",
+      "title": "That'll Hold. Probably.",
+      "description": "You bypassed a pressure sensor with scavenged wire. The repair is temporary, structurally questionable and now part of the official record.",
       "reward": {
         "audience": 12
       },
-      "commentary": "You repaired a safety system with a piece of wire. Somewhere, an engineer just woke up sweating."
+      "commentary": "An elegant solution, if one defines elegant as 'a future investigator will need several hours and protective gloves'.",
+      "tier": "notable"
     },
     "not_left_behind": {
       "id": "not_left_behind",
-      "title": "Not Left Behind",
-      "description": "You helped a stranded crawler.",
+      "title": "Compassion. On Camera.",
+      "description": "You helped a stranded crawler. A decision with no immediate guarantee of profit. The audience is confused, but several of them appear to have feelings.",
       "reward": {
         "audience": 15
       },
-      "commentary": "You helped someone without immediately demanding a subscription fee. A baffling display of character."
+      "commentary": "You helped somebody. Voluntarily. We checked the footage twice. Don't make this your entire personality.",
+      "tier": "notable"
     },
     "steady_hands": {
       "id": "steady_hands",
-      "title": "Steady Hands",
-      "description": "You treated an injured crawler.",
+      "title": "Patch Job, Not a Miracle",
+      "description": "You treated an injured crawler. You have provided actual medical assistance in a place where the first-aid policy appears to be 'run'.",
       "reward": {
         "audience": 12
       },
-      "commentary": "Competence and compassion. Two qualities the production team had not expected to see in the same contestant."
+      "commentary": "A competent bit of care. Try not to look so pleased with yourself; there are still plenty of ways to disappoint us.",
+      "tier": "notable"
     },
     "authorised_personnel": {
       "id": "authorised_personnel",
-      "title": "Authorised Personnel",
-      "description": "You used the proper access badge.",
+      "title": "Someone Read the Sign",
+      "description": "You used the proper access badge. The system recognises your commitment to following instructions, a quality rarely seen in this building.",
       "reward": {
         "audience": 8
       },
-      "commentary": "You followed a procedure. Try not to make a habit of it."
+      "commentary": "Correct credentials. Correct reader. Correct door. Frankly, it's suspicious. What are you planning?",
+      "tier": "standard"
     },
     "first_blood": {
       "id": "first_blood",
-      "title": "First Contact, Last Service",
-      "description": "You disabled the first maintenance machine.",
+      "title": "Murder by Maintenance",
+      "description": "You disabled your first maintenance machine. It was built to clean floors. It has now become a cautionary tale about workplace hazards.",
       "reward": {
         "audience": 20
       },
-      "commentary": "You have defeated a machine designed to clean floors. The arena's deadliest threat remains a damp mop."
+      "commentary": "Congratulations. You defeated a piece of janitorial equipment. Somewhere, a mop has started drafting its will.",
+      "tier": "major"
     },
     "tactical_retreat": {
       "id": "tactical_retreat",
-      "title": "Strategic Relocation",
-      "description": "You escaped the first threat without defeating it.",
+      "title": "Live to Be Mocked Another Day",
+      "description": "You escaped the first threat without defeating it. A tactical withdrawal, according to you. A brisk jog away from consequences, according to the footage.",
       "reward": {
         "audience": 10
       },
-      "commentary": "You ran away. And yet, you remain alive. We will reluctantly classify this as strategy."
+      "commentary": "You ran. The threat remains. You remain. Against all expectations, that is a result.",
+      "tier": "notable"
     },
     "technical_difficulty": {
       "id": "technical_difficulty",
-      "title": "Technical Difficulty",
-      "description": "You disabled the machine through its service panel.",
+      "title": "Have You Tried Turning It Off?",
+      "description": "You disabled the machine through its service panel. Violence was optional; reading the maintenance interface apparently wasn't.",
       "reward": {
         "audience": 18
       },
-      "commentary": "You solved a combat encounter by reading the maintenance panel. This is why the producers hate engineers."
+      "commentary": "You dismantled a hostile machine with technical knowledge. The combat department is furious. The engineering department is updating its résumé.",
+      "tier": "major"
     },
     "first_descent": {
       "id": "first_descent",
-      "title": "The First Descent",
-      "description": "You reached the observation room and completed the opening sequence.",
+      "title": "Still Breathing. Ratings Pending.",
+      "description": "You reached the observation room and completed the opening descent. You've survived the introduction. The actual dungeon is now aware of you.",
       "reward": {
         "audience": 25
       },
-      "commentary": "You made it through the first section. Do not celebrate. The building has many more rooms and a truly unreasonable number of sharp objects."
+      "commentary": "You made it to the observation room. A genuine milestone. Take a moment. Enjoy the view. The next section has already noticed you.",
+      "tier": "major"
     }
-  }
+  },
+  "achievementSystemVersion": "0.3.1"
 }
