@@ -5,6 +5,7 @@ export class GameEngine {
   constructor(state, content, bus) {
     this.state = state; this.content = content; this.bus = bus;
     this.state.world.actionAttempts ||= {};
+    this.state.world.achievementHistory ||= [];
     this.state.world.relationships ||= {};
     this.state.world.flags ||= {};
     this.state.world.visited ||= [this.state.world.currentPassage];
@@ -70,7 +71,7 @@ export class GameEngine {
   }
   addItem(id) { const item=this.content.items[id]; if(!item)return; const existing=this.state.world.inventory.find(i=>i.id===id); if(existing)existing.quantity+=item.quantity||1; else this.state.world.inventory.push({...item}); this.bus.emit("item_acquired",{message:`Acquired: ${item.name}`}); }
   removeItem(id,quantity=1) { const item=this.state.world.inventory.find(i=>i.id===id); if(!item)return; item.quantity-=quantity; if(item.quantity<=0)this.state.world.inventory=this.state.world.inventory.filter(i=>i.id!==id); }
-  unlockAchievement(id) { if(this.state.world.achievements.includes(id))return; const a=this.content.achievements[id]; if(!a)return; this.state.world.achievements.push(id); if(a.reward?.audience)this.state.world.audience+=a.reward.audience; this.bus.emit("achievement_unlocked",{message:`Achievement unlocked: ${a.title}`,achievement:a}); if(a.commentary)this.bus.emit("announcer_commentary",{message:a.commentary,title:a.title}); }
+  unlockAchievement(id) { if(this.state.world.achievements.includes(id))return; const a=this.content.achievements[id]; if(!a)return; this.state.world.achievements.push(id); this.state.world.achievementHistory.push({id,at:new Date().toISOString()}); if(a.reward?.audience)this.state.world.audience+=a.reward.audience; this.bus.emit("achievement_unlocked",{message:`NEW ACHIEVEMENT! ${a.title}`,achievement:a}); if(a.commentary)this.bus.emit("announcer_commentary",{message:a.commentary,title:a.title}); }
   moveTo(id) { if(!this.content.passages[id])throw new Error(`Unknown destination: ${id}`); this.state.world.currentPassage=id; if(!this.state.world.visited.includes(id))this.state.world.visited.push(id); this.bus.emit("location_changed",{message:`Entered ${this.content.passages[id].title}`}); }
   useItem(id) { const item=this.state.world.inventory.find(i=>i.id===id); if(!item||!item.use)throw new Error("That item cannot be used here."); this.applyEffects([item.use]); this.removeItem(id,1); this.bus.emit("item_used",{message:`Used ${item.name}`}); }
   snapshot() { return cloneState(this.state); }
