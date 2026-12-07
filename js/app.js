@@ -4,12 +4,13 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.3.0";
-const ENGINE_VERSION = "0.3.0";
+const BUILD_VERSION = "0.3.1";
+const ENGINE_VERSION = "0.3.1";
 
 const $ = s => document.querySelector(s);
 const bus = new EventBus();
-let options, floor, content, state, engine, lastResult=null;
+let options, floor, content, state, engine, lastResult=null, achievementTimer=null;
+bus.on("achievement_unlocked", e => showAchievement(e.payload.achievement));
 
 async function loadData(){
   [options,floor,content]=await Promise.all([
@@ -49,6 +50,21 @@ function saveGame(){
   try{state=Storage.save(state); $("#save-status").textContent="Saved locally";}
   catch(e){$("#save-status").textContent="Save unavailable";}
 }
+function showAchievement(achievement){
+  if(!achievement) return;
+  const banner=$("#achievement-banner");
+  $("#achievement-title").textContent=achievement.title;
+  $("#achievement-commentary").textContent=achievement.commentary||achievement.description||"The system has noticed. Try not to make it regret that.";
+  const reward=achievement.reward||{};
+  const rewardText=[];
+  if(reward.audience) rewardText.push(`${reward.audience} audience points`);
+  if(reward.xp) rewardText.push(`${reward.xp} XP`);
+  if(reward.title) rewardText.push(`Title: ${reward.title}`);
+  $("#achievement-reward").textContent=rewardText.length?`REWARD: ${rewardText.join(" · ")}`:"REWARD: Acknowledgement. Don't get used to it.";
+  banner.hidden=false; banner.classList.remove("show"); requestAnimationFrame(()=>banner.classList.add("show"));
+  if(achievementTimer) clearTimeout(achievementTimer);
+  achievementTimer=setTimeout(()=>{banner.classList.remove("show");setTimeout(()=>banner.hidden=true,350);},9500);
+}
 function toast(message){
   const el=$("#toast"); el.textContent=message; el.classList.add("show");
   setTimeout(()=>el.classList.remove("show"),1800);
@@ -64,7 +80,7 @@ function renderAll(){
   const locMeta=document.getElementById("location-meta"); if(locMeta) locMeta.textContent=`${state.world.visited.length} locations discovered · ${state.world.audience} audience points`;
   $("#action-list").innerHTML=p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${a.label}</strong><small>${status.available?(a.detail||"Explore this option"):status.reason}</small></button>`}).join("");
   $("#event-log").innerHTML=state.world.eventLog.slice(0,5).map(e=>`<div class="log-entry">${escapeHtml(e.text)}</div>`).join("")||'<div class="log-entry">No events yet. Enjoy the silence while it lasts.</div>';
-  renderCharacter(); renderInventory(); renderJournal(); renderSystem();
+  renderCharacter(); renderInventory(); renderAchievements(); renderJournal(); renderSystem();
   $("#result-panel").hidden=!lastResult;
   if(lastResult){
     const r=lastResult, c=r.check;
@@ -81,8 +97,20 @@ function renderInventory(){
   $("#view-inventory").innerHTML=`<div class="section-kicker">CARRIED EQUIPMENT</div><h2>Inventory</h2><div class="info-card">${inv.length?inv.map(i=>`<div class="item-row"><div><b>${escapeHtml(i.name)}</b><small>${escapeHtml(i.description)}</small></div><div><b>×${i.quantity}</b>${i.use?`<button class="use-item" data-item="${i.id}">Use</button>`:""}</div></div>`).join(""):'<p>Your pockets are empty. A rare moment of organisation.</p>'}</div>`;
   document.querySelectorAll(".use-item").forEach(b=>b.addEventListener("click",()=>{try{engine.useItem(b.dataset.item);lastResult=null;saveGame();renderAll();toast("Item used");}catch(e){toast(e.message)}}));
 }
+function renderAchievements(){
+  const unlocked=state.world.achievements||[];
+  const all=Object.values(content.achievements||{});
+  const count=$("#achievement-count"); if(count) count.textContent=unlocked.length;
+  const cards=all.map(a=>{
+    const earned=unlocked.includes(a.id);
+    const record=(state.world.achievementHistory||[]).find(x=>x.id===a.id);
+    const reward=a.reward?.audience?`${a.reward.audience} audience points`:"Special recognition";
+    return `<article class="achievement-card ${earned?"earned":"locked"}"><div class="achievement-symbol">${earned?"★":"?"}</div><div class="achievement-card-copy"><div class="achievement-card-top"><b>${earned?escapeHtml(a.title):"Undisclosed achievement"}</b><span>${earned?"UNLOCKED":"LOCKED"}</span></div><p>${earned?escapeHtml(a.description):"The system has not seen you do this yet. It is watching."}</p>${earned&&a.commentary?`<small>${escapeHtml(a.commentary)}</small>`:""}<div class="achievement-card-reward">${earned?`Earned${record?.at?` · ${new Date(record.at).toLocaleString()}`:""}`:`Potential reward · ${escapeHtml(reward)}`}</div></div></article>`;
+  }).join("");
+  $("#view-achievements").innerHTML=`<div class="section-kicker">SYSTEM RECOGNITION</div><h2>Achievements</h2><div class="achievement-summary"><strong>${unlocked.length} <span>/ ${all.length}</span></strong><div><b>Recognised accomplishments</b><small>The system remembers. Unfortunately for you, it remembers everything.</small></div></div><div class="achievement-list">${cards}</div>`;
+}
 function renderJournal(){
-  $("#view-journal").innerHTML=`<div class="section-kicker">FIELD NOTES</div><h2>Journal & discoveries</h2><div class="info-card"><h3>Achievements (${state.world.achievements.length})</h3>${state.world.achievements.length?state.world.achievements.map(id=>{const a=content.achievements[id];return `<div class="journal-row"><div><b>${escapeHtml(a.title)}</b><small>${escapeHtml(a.description)}</small></div><span>★</span></div>`}).join(""):"<p>No achievements yet. The bar is currently on the floor.</p>"}</div><div class="info-card"><h3>Journal</h3>${state.world.journal.slice(0,12).map(x=>`<div class="journal-row"><span>${escapeHtml(x)}</span></div>`).join("")}</div><div class="info-card"><h3>Audience</h3><p>${state.world.audience} audience points</p></div>`;
+  $("#view-journal").innerHTML=`<div class="section-kicker">FIELD NOTES</div><h2>Journal & discoveries</h2><div class="info-card"><h3>Journal</h3>${state.world.journal.slice(0,20).map(x=>`<div class="journal-row"><span>${escapeHtml(x)}</span></div>`).join("")}</div><div class="info-card"><h3>Audience</h3><p>${state.world.audience} audience points</p></div>`;
 }
 function renderSystem(){
   $("#view-system").innerHTML=`<div class="section-kicker">GAME SYSTEM</div><h2>Save & system tools</h2><div class="info-card"><h3>Local save</h3><p>Your progress is stored in this browser. Export a backup before clearing browser data or moving devices.</p><div class="system-actions"><button id="export-save">Export save JSON</button><button id="import-save">Import save JSON</button><button id="reset-save">Reset crawler</button><input type="file" id="import-file" accept="application/json" hidden></div></div><div class="info-card"><h3>Build identification</h3><p><b>Build:</b> ${BUILD_VERSION}</p><p><b>Engine:</b> ${ENGINE_VERSION}</p><p><b>Content:</b> ${floor.version}</p><p><b>Save schema:</b> ${state.schemaVersion}</p><p class="system-note">Compare these numbers with the latest release note when checking whether GitHub Pages has deployed an update.</p></div><div class="info-card"><h3>Prototype diagnostics</h3><p>${state.world.visited.length} locations visited · ${state.world.eventLog.length} recent events · ${Object.keys(state.world.flags).length} world flags</p><p class="system-note">Developer controls will be separated from player-facing tools later.</p></div>`;
@@ -118,6 +146,7 @@ async function init(){
   $("#start-button").addEventListener("click",startGame);
   $("#save-button").addEventListener("click",()=>{saveGame();toast("Game saved");});
   document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+  $("#achievement-dismiss").addEventListener("click",()=>{const b=$("#achievement-banner");b.classList.remove("show");setTimeout(()=>b.hidden=true,350);});
   renderAttributePreview();
   try{const saved=Storage.load();if(saved){$("#load-existing-button").hidden=false;$("#load-existing-button").addEventListener("click",()=>continueGame(saved));}}catch(e){toast("Existing save could not be loaded");}
   bus.on("announcer_commentary",e=>{lastResult={...lastResult,text:`${lastResult?.text||""}\n\nANNOUNCER: ${e.payload.message}`.trim()};});
