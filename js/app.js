@@ -4,8 +4,8 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.3.1";
-const ENGINE_VERSION = "0.3.1";
+const BUILD_VERSION = "0.4.0";
+const ENGINE_VERSION = "0.4.0";
 
 const $ = s => document.querySelector(s);
 const bus = new EventBus();
@@ -23,18 +23,23 @@ function fillSelect(selector,items){
   $(selector).innerHTML=items.map(x=>`<option value="${x.id}">${x.name}</option>`).join("");
 }
 function selectedBuild(){
-  const origin=options.origins.find(x=>x.id===$("#origin-select").value);
+  const species=options.species.find(x=>x.id===$("#species-select").value);
+  const background=options.backgrounds.find(x=>x.id===$("#background-select").value);
+  const traits=["#trait-one-select","#trait-two-select","#trait-three-select"].map(s=>options.personalityTraits.find(x=>x.id===$(s).value));
+  const cls=options.classes.find(x=>x.id===$("#class-select").value);
   const faction=options.factions.find(x=>x.id===$("#faction-select").value);
-  const spec=options.specialisms.find(x=>x.id===$("#specialism-select").value);
   const attributes={...options.baseAttributes};
-  for(const source of [origin,spec]) for(const [k,v] of Object.entries(source.attributes||{})) attributes[k]+=v;
-  return {name:$("#name-input").value.trim()||"Unnamed Crawler",originId:origin.id,origin:origin.name,originDescription:origin.description,factionId:faction.id,faction:faction.name,specialismId:spec.id,specialism:spec.name,specialismDescription:spec.description,attributes,skills:[...new Set([...(origin.skills||[]),...(spec.skills||[])])],skillRanks:{}};
+  for(const source of [species,background,cls,...traits]) for(const [k,v] of Object.entries(source?.attributes||{})) attributes[k]=(attributes[k]||0)+v;
+  const skills=[...new Set([...(species.skills||[]),...(background.skills||[]),...(cls.skills||[]),...traits.flatMap(t=>t.skills||[])])];
+  const abilities=[...(species.abilities||[]),...(background.abilities||[]),...(cls.abilities||[])];
+  return {name:$("#name-input").value.trim()||"Unnamed Crawler",speciesId:species.id,species:species.name,speciesDescription:species.description,backgroundId:background.id,background:background.name,backgroundDescription:background.description,originId:background.id,origin:background.name,originDescription:background.description,personalityTraits:traits.map(t=>t.id),personalityTraitNames:traits.map(t=>t.name),classId:cls.id,className:cls.name,classDescription:cls.description,classAbilities:cls.abilities||[],factionId:faction.id,faction:faction.name,factionDescription:faction.description,specialismId:null,specialism:"Undeveloped",specialismDescription:"Your future specialisation has not yet emerged.",attributes,skills,skillRanks:{},abilities};
 }
 function renderAttributePreview(){
   const c=selectedBuild();
   $("#attribute-preview").innerHTML=Object.entries(c.attributes).map(([k,v])=>`<span class="stat-pill">${k}<b>${v}</b></span>`).join("");
 }
 function startGame(){
+  const traitIds=["#trait-one-select","#trait-two-select","#trait-three-select"].map(s=>$(s).value);if(new Set(traitIds).size!==3){toast("Choose three different personality traits before entering.");return;}
   state=createInitialState(selectedBuild(),floor,content);
   engine=new GameEngine(state,content,bus);
   $("#setup-screen").hidden=true; $("#game-screen").hidden=false;
@@ -89,8 +94,8 @@ function renderAll(){
   bindActions();
 }
 function renderCharacter(){
-  const c=state.character;
-  $("#view-character").innerHTML=`<div class="section-kicker">CRAWLER PROFILE</div><h2>${escapeHtml(c.name)}</h2><div class="info-card"><h3>${escapeHtml(c.origin)} · ${escapeHtml(c.faction)}</h3><p>${escapeHtml(c.originDescription)}</p><p><b>Specialism:</b> ${escapeHtml(c.specialism)} — ${escapeHtml(c.specialismDescription)}</p></div><div class="section-kicker" style="margin:22px 0 10px">ATTRIBUTES</div><div class="sheet-grid">${Object.entries(c.attributes).map(([k,v])=>`<div class="sheet-stat"><span>${k}</span><strong>${v}</strong></div>`).join("")}</div><div class="info-card"><h3>Skills</h3><p>${c.skills.length?c.skills.map(pretty).join(" · "):"No trained skills yet."}</p><p class="system-note">Skill bonuses are applied automatically when a matching check is made.</p></div>`;
+  const c=state.character;const traits=c.personalityTraitNames||[];const abilities=c.abilities||[];
+  $("#view-character").innerHTML=`<div class="section-kicker">CRAWLER PROFILE</div><h2>${escapeHtml(c.name)}</h2><div class="info-card"><h3>${escapeHtml(c.species||"Human")} · ${escapeHtml(c.background||c.origin)}</h3><p>${escapeHtml(c.speciesDescription||"")}</p><p><b>Previous life:</b> ${escapeHtml(c.backgroundDescription||c.originDescription||"")}</p><p><b>Starting class:</b> ${escapeHtml(c.className||c.specialism||"Unclassified")}</p><p><b>Faction:</b> ${escapeHtml(c.faction||"Unaffiliated")}</p><p><b>Personality:</b> ${escapeHtml(traits.join(" · ")||"Not recorded")}</p></div><div class="section-kicker" style="margin:22px 0 10px">ATTRIBUTES</div><div class="sheet-grid">${Object.entries(c.attributes).map(([k,v])=>`<div class="sheet-stat"><span>${pretty(k)}</span><strong>${v}</strong></div>`).join("")}</div><div class="info-card"><h3>Skills</h3><p>${c.skills.length?c.skills.map(pretty).join(" · "):"No trained skills yet."}</p></div><div class="info-card"><h3>Abilities</h3><p>${abilities.length?abilities.map(a=>`<b>${escapeHtml(a.name)}</b> — ${escapeHtml(a.description)}`).join("<br>"):"No special abilities yet."}</p></div>`;
 }
 function renderInventory(){
   const inv=state.world.inventory;
@@ -137,10 +142,13 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 
 async function init(){
   await loadData();
-  fillSelect("#origin-select",options.origins);fillSelect("#faction-select",options.factions);fillSelect("#specialism-select",options.specialisms);
-  ["#origin-select","#faction-select","#specialism-select"].forEach(s=>$(s).addEventListener("change",renderAttributePreview));
+  fillSelect("#species-select",options.species);fillSelect("#background-select",options.backgrounds);fillSelect("#faction-select",options.factions);fillSelect("#class-select",options.classes);
+  ["#trait-one-select","#trait-two-select","#trait-three-select"].forEach(s=>fillSelect(s,options.personalityTraits));
+  $("#trait-one-select").value="charismatic";$("#trait-two-select").value="observant";$("#trait-three-select").value="resourceful";
+  ["#species-select","#background-select","#faction-select","#class-select","#trait-one-select","#trait-two-select","#trait-three-select"].forEach(s=>$(s).addEventListener("change",()=>{const ids=["#trait-one-select","#trait-two-select","#trait-three-select"].map(x=>$(x).value);if(new Set(ids).size!==3){toast("Choose three different personality traits.");return;}renderAttributePreview();}));
   $("#randomise-button").addEventListener("click",()=>{
-    for(const [sel,list] of [["#origin-select",options.origins],["#faction-select",options.factions],["#specialism-select",options.specialisms]]) $(sel).value=list[Math.floor(Math.random()*list.length)].id;
+    for(const [sel,list] of [["#species-select",options.species],["#background-select",options.backgrounds],["#faction-select",options.factions],["#class-select",options.classes],["#trait-one-select",options.personalityTraits],["#trait-two-select",options.personalityTraits],["#trait-three-select",options.personalityTraits]]) $(sel).value=list[Math.floor(Math.random()*list.length)].id;
+    if(new Set(["#trait-one-select","#trait-two-select","#trait-three-select"].map(s=>$(s).value)).size!==3){$("#trait-one-select").value="charismatic";$("#trait-two-select").value="observant";$("#trait-three-select").value="resourceful";}
     renderAttributePreview();
   });
   $("#start-button").addEventListener("click",startGame);

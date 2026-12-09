@@ -2,7 +2,7 @@ export function createInitialState(character, floor, content) {
   const attrs = {...character.attributes};
   return {
     schemaVersion: 1,
-    engineVersion: "0.1.0",
+    engineVersion: "0.4.0",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     character: {
@@ -11,7 +11,7 @@ export function createInitialState(character, floor, content) {
       health: 20,
       maxHealth: 20,
       skills: [...new Set(character.skills || [])],
-      abilities: []
+      abilities: [...(character.abilities||[])],\n      personalityTraits: [...(character.personalityTraits||[])],\n      personalityTraitNames: [...(character.personalityTraitNames||[])],\n      speciesId: character.speciesId || "human",\n      backgroundId: character.backgroundId || character.originId || null,\n      classId: character.classId || null
     },
     world: {
       floorId: floor.id,

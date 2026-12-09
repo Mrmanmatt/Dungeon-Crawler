@@ -128,5 +128,469 @@
     "awareness": 5,
     "charisma": 5
   },
-  "baseHealth": 20
+  "baseHealth": 20,
+  "species": [
+    {
+      "id": "human",
+      "name": "Human",
+      "description": "Adaptable, stubborn and difficult to categorise. Humans rarely excel biologically, but learn quickly and fit almost anywhere.",
+      "attributes": {
+        "awareness": 1
+      },
+      "skills": [
+        "adaptability"
+      ],
+      "abilities": [
+        {
+          "name": "Quick Study",
+          "description": "A flexible learner who adapts to unfamiliar situations."
+        }
+      ]
+    },
+    {
+      "id": "felid",
+      "name": "Felid",
+      "description": "A feline-bodied species with exceptional balance, low-light vision and a talent for being somewhere they were not invited.",
+      "attributes": {
+        "agility": 2,
+        "awareness": 1,
+        "strength": -1
+      },
+      "skills": [
+        "stealth",
+        "climbing"
+      ],
+      "abilities": [
+        {
+          "name": "Sure-Footed",
+          "description": "Naturally handles narrow ledges and unstable surfaces."
+        }
+      ]
+    },
+    {
+      "id": "insectoid",
+      "name": "Insectoid",
+      "description": "A chitin-armoured species with compound senses and a body built for endurance.",
+      "attributes": {
+        "endurance": 2,
+        "awareness": 1,
+        "charisma": -1
+      },
+      "skills": [
+        "climbing",
+        "threat_detection"
+      ],
+      "abilities": [
+        {
+          "name": "Chitinous Hide",
+          "description": "Natural plating provides a modest defensive advantage."
+        }
+      ]
+    },
+    {
+      "id": "construct",
+      "name": "Construct",
+      "description": "An artificial living machine. Conventional biology is optional; maintenance and electrical interference are not.",
+      "attributes": {
+        "strength": 1,
+        "intelligence": 2,
+        "charisma": -1
+      },
+      "skills": [
+        "engineering",
+        "threat_detection"
+      ],
+      "abilities": [
+        {
+          "name": "Mechanical Body",
+          "description": "Unaffected by ordinary disease and able to interface with compatible machinery."
+        }
+      ]
+    },
+    {
+      "id": "amphibian",
+      "name": "Amphibian",
+      "description": "A moisture-dependent species adapted to submerged spaces and environments that make most crawlers uncomfortable.",
+      "attributes": {
+        "agility": 1,
+        "endurance": 1,
+        "awareness": 1
+      },
+      "skills": [
+        "swimming",
+        "survival"
+      ],
+      "abilities": [
+        {
+          "name": "Amphibious",
+          "description": "Can breathe and move comfortably underwater."
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "former_performer",
+      "name": "Former Child Performer",
+      "description": "You learned early that attention is a currency, and that a well-timed smile can be more useful than a weapon.",
+      "attributes": {
+        "charisma": 2,
+        "awareness": 1,
+        "endurance": -1
+      },
+      "skills": [
+        "performance",
+        "persuasion"
+      ],
+      "abilities": [
+        {
+          "name": "Camera Instinct",
+          "description": "Recognise opportunities to turn spectacle and attention to your advantage."
+        }
+      ]
+    },
+    {
+      "id": "maintenance_engineer",
+      "name": "Maintenance Engineer",
+      "description": "You spent years keeping unreliable machinery alive with limited tools and declining patience.",
+      "attributes": {
+        "intelligence": 2,
+        "awareness": 1,
+        "charisma": -1
+      },
+      "skills": [
+        "engineering",
+        "scavenging"
+      ],
+      "abilities": [
+        {
+          "name": "Field Diagnostics",
+          "description": "Identify mechanical weak points and technical solutions."
+        }
+      ]
+    },
+    {
+      "id": "paramedic",
+      "name": "Emergency Paramedic",
+      "description": "You have seen people at their worst and learned to make decisions while everyone else panics.",
+      "attributes": {
+        "endurance": 1,
+        "awareness": 1,
+        "intelligence": 1
+      },
+      "skills": [
+        "first_aid",
+        "observation"
+      ],
+      "abilities": [
+        {
+          "name": "Triage Eye",
+          "description": "Quickly assess injuries and recognise when someone can still be saved."
+        }
+      ]
+    },
+    {
+      "id": "professional_gambler",
+      "name": "Professional Gambler",
+      "description": "You can read a room, calculate a risk and recognise when the odds are trying to kill you.",
+      "attributes": {
+        "charisma": 1,
+        "agility": 1,
+        "intelligence": 1
+      },
+      "skills": [
+        "deception",
+        "risk_assessment"
+      ],
+      "abilities": [
+        {
+          "name": "Read the Odds",
+          "description": "Spot risky propositions and opportunities hidden in uncertain situations."
+        }
+      ]
+    }
+  ],
+  "personalityTraits": [
+    {
+      "id": "charismatic",
+      "name": "Charismatic",
+      "type": "Strength",
+      "description": "People tend to listen when you speak, even when they should know better.",
+      "attributes": {
+        "charisma": 1
+      },
+      "skills": [
+        "persuasion"
+      ]
+    },
+    {
+      "id": "reckless",
+      "name": "Reckless",
+      "type": "Flaw",
+      "description": "You act first, assess the consequences later and occasionally skip that second part.",
+      "attributes": {
+        "strength": 1,
+        "awareness": -1
+      },
+      "skills": []
+    },
+    {
+      "id": "observant",
+      "name": "Observant",
+      "type": "Strength",
+      "description": "You notice small details, inconsistencies and things others walk straight past.",
+      "attributes": {
+        "awareness": 1
+      },
+      "skills": [
+        "observation"
+      ]
+    },
+    {
+      "id": "analytical",
+      "name": "Analytical",
+      "type": "Strength",
+      "description": "You break problems into parts and prefer evidence to optimistic guesswork.",
+      "attributes": {
+        "intelligence": 1
+      },
+      "skills": [
+        "analysis"
+      ]
+    },
+    {
+      "id": "stubborn",
+      "name": "Stubborn",
+      "type": "Flaw",
+      "description": "Once committed, you are difficult to deter. This is occasionally admirable and frequently expensive.",
+      "attributes": {
+        "endurance": 1,
+        "charisma": -1
+      },
+      "skills": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "compassionate",
+      "name": "Compassionate",
+      "type": "Strength",
+      "description": "You find it difficult to leave someone in trouble, even when doing so would be sensible.",
+      "attributes": {
+        "charisma": 1
+      },
+      "skills": [
+        "empathy"
+      ]
+    },
+    {
+      "id": "manipulative",
+      "name": "Manipulative",
+      "type": "Edge",
+      "description": "You instinctively look for leverage, pressure points and the thing someone wants to hear.",
+      "attributes": {
+        "charisma": 1
+      },
+      "skills": [
+        "deception"
+      ]
+    },
+    {
+      "id": "curious",
+      "name": "Curious",
+      "type": "Edge",
+      "description": "Unknown switches, sealed doors and suspicious noises exert an unreasonable gravitational pull.",
+      "attributes": {
+        "intelligence": 1
+      },
+      "skills": [
+        "investigation"
+      ]
+    },
+    {
+      "id": "cautious",
+      "name": "Cautious",
+      "type": "Strength",
+      "description": "You prefer preparation, clear exits and knowing what the noise is before approaching it.",
+      "attributes": {
+        "awareness": 1
+      },
+      "skills": [
+        "risk_assessment"
+      ]
+    },
+    {
+      "id": "sarcastic",
+      "name": "Sarcastic",
+      "type": "Edge",
+      "description": "Humour is your preferred defence mechanism. It has yet to stop anything sharp.",
+      "attributes": {
+        "charisma": 1
+      },
+      "skills": [
+        "taunt"
+      ]
+    },
+    {
+      "id": "competitive",
+      "name": "Competitive",
+      "type": "Edge",
+      "description": "You dislike losing, especially when there is an audience and a scoreboard.",
+      "attributes": {
+        "agility": 1
+      },
+      "skills": [
+        "performance"
+      ]
+    },
+    {
+      "id": "resourceful",
+      "name": "Resourceful",
+      "type": "Strength",
+      "description": "You can usually find a use for whatever has not yet caught fire.",
+      "attributes": {
+        "intelligence": 1
+      },
+      "skills": [
+        "scavenging"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "description": "A direct combatant trained to survive close encounters and make every strike count.",
+      "attributes": {
+        "strength": 1,
+        "endurance": 1
+      },
+      "skills": [
+        "melee_combat",
+        "defence"
+      ],
+      "abilities": [
+        {
+          "name": "Guarded Strike",
+          "description": "A disciplined attack balancing damage with protection."
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "description": "A specialist in stealth, opportunism and finding routes everyone else overlooked.",
+      "attributes": {
+        "agility": 2
+      },
+      "skills": [
+        "stealth",
+        "lockpicking",
+        "deception"
+      ],
+      "abilities": [
+        {
+          "name": "Dirty Trick",
+          "description": "Exploit distraction or terrain to create an opening."
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "description": "A practical problem-solver who understands machinery, traps, devices and the value of a well-placed tool.",
+      "attributes": {
+        "intelligence": 2
+      },
+      "skills": [
+        "engineering",
+        "scavenging",
+        "trap_detection"
+      ],
+      "abilities": [
+        {
+          "name": "Improvised Bypass",
+          "description": "Attempt technical solutions with improvised components."
+        }
+      ]
+    },
+    {
+      "id": "medic",
+      "name": "Medic",
+      "description": "A combat-capable support specialist who keeps people alive and understands how bodies fail.",
+      "attributes": {
+        "awareness": 1,
+        "intelligence": 1
+      },
+      "skills": [
+        "first_aid",
+        "medicine",
+        "observation"
+      ],
+      "abilities": [
+        {
+          "name": "Field Stabilise",
+          "description": "Treat serious injuries and prevent a wounded ally deteriorating."
+        }
+      ]
+    },
+    {
+      "id": "performer",
+      "name": "Performer",
+      "description": "A master of attention, misdirection and spectacle. The audience is a resource, a weapon and occasionally a liability.",
+      "attributes": {
+        "charisma": 2
+      },
+      "skills": [
+        "performance",
+        "persuasion",
+        "taunt"
+      ],
+      "abilities": [
+        {
+          "name": "Command Attention",
+          "description": "Draw focus, distract a target or turn a dangerous moment into a performance."
+        }
+      ]
+    },
+    {
+      "id": "survivor",
+      "name": "Survivor",
+      "description": "A versatile endurance specialist who adapts quickly, conserves resources and refuses to become an easy statistic.",
+      "attributes": {
+        "endurance": 2
+      },
+      "skills": [
+        "survival",
+        "scavenging",
+        "risk_assessment"
+      ],
+      "abilities": [
+        {
+          "name": "Keep Moving",
+          "description": "Push through fatigue and remain effective under pressure."
+        }
+      ]
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchemist",
+      "description": "An experimentalist who turns substances, reactions and questionable mixtures into useful tools.",
+      "attributes": {
+        "intelligence": 1,
+        "awareness": 1
+      },
+      "skills": [
+        "chemistry",
+        "crafting",
+        "monster_anatomy"
+      ],
+      "abilities": [
+        {
+          "name": "Volatile Mix",
+          "description": "Identify ingredients that can be combined into useful or dangerous mixtures."
+        }
+      ]
+    }
+  ]
 }
