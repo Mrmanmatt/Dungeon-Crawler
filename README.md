@@ -51,7 +51,7 @@ Progress is stored in the current browser/device. Export a JSON backup before cl
 - `data/test-floor/`: test floor metadata and content.
 
 ## Development workflow
-Design decisions and approved work are tracked through GitHub Issues. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, its release notes and its test plan. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
+The canonical version plan and foundation-first release gates are maintained in [docs/DEVELOPMENT-ROADMAP.md](docs/DEVELOPMENT-ROADMAP.md). Design decisions and approved work are tracked through GitHub Issues; only explicitly approved issues assigned to an agreed version are implementation scope. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, its release notes and its test plan. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
 
 ## Release history
 - **0.4.2:** Fixed application/engine state desynchronisation after saves; restored inventory, health, achievement, journal, audience and event-feed updates; added an explicit First Descent completion checkpoint.
