@@ -64,7 +64,8 @@
             "success": "maintenance_corridor",
             "partial": "maintenance_corridor"
           },
-          "spentText": "The terminal has already been dealt with. Its screen now displays a deeply unhelpful error code."
+          "spentText": "The terminal has already been dealt with. Its screen now displays a deeply unhelpful error code.",
+          "timeCostMinutes": 10
         },
         {
           "id": "force_door",
@@ -115,7 +116,8 @@
             "partial": "maintenance_corridor"
           },
           "disableWhenFlag": "door_open",
-          "spentText": "The door is already open. You have made your point."
+          "spentText": "The door is already open. You have made your point.",
+          "timeCostMinutes": 10
         },
         {
           "id": "search_chamber",
@@ -150,7 +152,8 @@
             ],
             "failure": []
           },
-          "spentText": "You've already searched the chamber. The floor has no further secrets for you."
+          "spentText": "You've already searched the chamber. The floor has no further secrets for you.",
+          "timeCostMinutes": 10
         },
         {
           "id": "perform_for_cameras",
@@ -185,7 +188,8 @@
               }
             ],
             "failure": []
-          }
+          },
+          "timeCostMinutes": 10
         },
         {
           "id": "performer_shortcut",
@@ -226,7 +230,8 @@
             ],
             "failure": []
           },
-          "spentText": "You have already worked this angle. The cameras are waiting for new material."
+          "spentText": "You have already worked this angle. The cameras are waiting for new material.",
+          "timeCostMinutes": 10
         },
         {
           "id": "enter_hatch",
@@ -241,7 +246,8 @@
           },
           "destinations": {
             "success": "maintenance_corridor"
-          }
+          },
+          "timeCostMinutes": 10
         }
       ]
     },
@@ -300,7 +306,8 @@
               }
             ]
           },
-          "spentText": "You've already shifted the cart as far as it will go."
+          "spentText": "You've already shifted the cart as far as it will go.",
+          "timeCostMinutes": 10
         },
         {
           "id": "study_pipes",
@@ -336,7 +343,8 @@
             ],
             "failure": []
           },
-          "spentText": "You've already mapped the pipework. No new insight comes from staring harder."
+          "spentText": "You've already mapped the pipework. No new insight comes from staring harder.",
+          "timeCostMinutes": 10
         },
         {
           "id": "use_wire_bypass",
@@ -366,7 +374,8 @@
           "destinations": {
             "success": "stranded_crawler"
           },
-          "spentText": "The sensor is already bypassed."
+          "spentText": "The sensor is already bypassed.",
+          "timeCostMinutes": 10
         },
         {
           "id": "follow_voice",
@@ -378,7 +387,8 @@
           },
           "destinations": {
             "success": "stranded_crawler"
-          }
+          },
+          "timeCostMinutes": 10
         },
         {
           "id": "return_arrival",
@@ -390,7 +400,8 @@
           },
           "destinations": {
             "success": "arrival_chamber"
-          }
+          },
+          "timeCostMinutes": 10
         }
       ]
     },
@@ -464,7 +475,8 @@
               }
             ]
           },
-          "spentText": "Tavi is free. There is no rack left to lift."
+          "spentText": "Tavi is free. There is no rack left to lift.",
+          "timeCostMinutes": 10
         },
         {
           "id": "treat_crawler",
@@ -496,7 +508,8 @@
               }
             ]
           },
-          "spentText": "Tavi's injury is stabilised."
+          "spentText": "Tavi's injury is stabilised.",
+          "timeCostMinutes": 10
         },
         {
           "id": "talk_tavi",
@@ -548,7 +561,8 @@
               }
             ]
           },
-          "spentText": "You've made your case. Tavi isn't interested in hearing the same pitch twice."
+          "spentText": "You've made your case. Tavi isn't interested in hearing the same pitch twice.",
+          "timeCostMinutes": 10
         },
         {
           "id": "take_badge",
@@ -604,7 +618,8 @@
               }
             ]
           },
-          "spentText": "You already tried to take the badge."
+          "spentText": "You already tried to take the badge.",
+          "timeCostMinutes": 10
         },
         {
           "id": "checkpoint_route",
@@ -622,7 +637,8 @@
           },
           "destinations": {
             "success": "security_checkpoint"
-          }
+          },
+          "timeCostMinutes": 10
         },
         {
           "id": "crawl_service_duct",
@@ -642,7 +658,8 @@
           },
           "destinations": {
             "success": "security_checkpoint"
-          }
+          },
+          "timeCostMinutes": 10
         }
       ]
     },
@@ -679,7 +696,8 @@
           "destinations": {
             "success": "first_threat"
           },
-          "spentText": "The bulkhead is open."
+          "spentText": "The bulkhead is open.",
+          "timeCostMinutes": 10
         },
         {
           "id": "bypass_reader",
@@ -725,7 +743,8 @@
             "success": "first_threat",
             "partial": "first_threat"
           },
-          "spentText": "The reader has already been bypassed."
+          "spentText": "The reader has already been bypassed.",
+          "timeCostMinutes": 10
         },
         {
           "id": "force_bulkhead",
@@ -779,7 +798,8 @@
             "success": "first_threat",
             "partial": "first_threat"
           },
-          "spentText": "The bulkhead is already open."
+          "spentText": "The bulkhead is already open.",
+          "timeCostMinutes": 10
         },
         {
           "id": "distract_drone",
@@ -829,7 +849,8 @@
             "success": "first_threat",
             "partial": "first_threat"
           },
-          "spentText": "The drone has already been distracted."
+          "spentText": "The drone has already been distracted.",
+          "timeCostMinutes": 10
         },
         {
           "id": "retreat_tavi",
@@ -844,7 +865,8 @@
           },
           "destinations": {
             "success": "stranded_crawler"
-          }
+          },
+          "timeCostMinutes": 10
         }
       ]
     },
@@ -918,7 +940,8 @@
               "type": "health_change",
               "amount": -1
             }
-          ]
+          ],
+          "timeCostMinutes": 10
         },
         {
           "id": "blade_attack",
@@ -974,7 +997,8 @@
               "type": "health_change",
               "amount": -1
             }
-          ]
+          ],
+          "timeCostMinutes": 10
         },
         {
           "id": "evade_machine",
@@ -1029,7 +1053,8 @@
               "type": "health_change",
               "amount": -1
             }
-          ]
+          ],
+          "timeCostMinutes": 10
         },
         {
           "id": "exploit_machine",
@@ -1089,7 +1114,8 @@
               "type": "health_change",
               "amount": -1
             }
-          ]
+          ],
+          "timeCostMinutes": 10
         }
       ]
     },
@@ -1148,7 +1174,8 @@
               }
             ]
           },
-          "spentText": "You've already read the broadcast console. The comments have not improved."
+          "spentText": "You've already read the broadcast console. The comments have not improved.",
+          "timeCostMinutes": 10
         },
         {
           "id": "review_tavi_status",
@@ -1170,7 +1197,8 @@
               }
             ]
           },
-          "spentText": "You've already checked Tavi's signal. The board has nothing new to report."
+          "spentText": "You've already checked Tavi's signal. The board has nothing new to report.",
+          "timeCostMinutes": 10
         },
         {
           "id": "complete_first_descent",
@@ -1199,7 +1227,8 @@
           "destinations": {
             "success": "descent_complete"
           },
-          "spentText": "This checkpoint has already been completed."
+          "spentText": "This checkpoint has already been completed.",
+          "timeCostMinutes": 10
         }
       ]
     },
@@ -1263,6 +1292,28 @@
       "type": "material",
       "description": "A handful of useful components salvaged from the maintenance machine.",
       "quantity": 1
+    },
+    "field_medkit": {
+      "id": "field_medkit",
+      "name": "Field Medical Kit",
+      "type": "consumable",
+      "description": "Restores 10 HP.",
+      "quantity": 1,
+      "use": {
+        "type": "health_change",
+        "amount": 10
+      }
+    },
+    "recovery_stim": {
+      "id": "recovery_stim",
+      "name": "Recovery Stim",
+      "type": "consumable",
+      "description": "Restores 50% of maximum health.",
+      "quantity": 1,
+      "use": {
+        "type": "health_percent",
+        "amount": 0.5
+      }
     }
   },
   "achievements": {
@@ -1397,5 +1448,89 @@
       "tier": "major"
     }
   },
-  "achievementSystemVersion": "0.3.1"
+  "achievementSystemVersion": "0.3.1",
+  "map": {
+    "id": "map_first_descent",
+    "title": "The First Descent",
+    "locations": [
+      {
+        "id": "arrival_chamber",
+        "x": 0,
+        "y": 0,
+        "connections": [
+          "maintenance_corridor"
+        ]
+      },
+      {
+        "id": "maintenance_corridor",
+        "x": 1,
+        "y": 0,
+        "connections": [
+          "arrival_chamber",
+          "stranded_crawler"
+        ]
+      },
+      {
+        "id": "stranded_crawler",
+        "x": 2,
+        "y": 0,
+        "connections": [
+          "maintenance_corridor",
+          "security_checkpoint"
+        ]
+      },
+      {
+        "id": "security_checkpoint",
+        "x": 2,
+        "y": 1,
+        "connections": [
+          "stranded_crawler",
+          "first_threat"
+        ]
+      },
+      {
+        "id": "first_threat",
+        "x": 3,
+        "y": 1,
+        "connections": [
+          "security_checkpoint",
+          "observation_room"
+        ]
+      },
+      {
+        "id": "observation_room",
+        "x": 4,
+        "y": 1,
+        "connections": [
+          "first_threat",
+          "descent_complete"
+        ]
+      },
+      {
+        "id": "descent_complete",
+        "x": 5,
+        "y": 1,
+        "connections": [
+          "observation_room"
+        ]
+      }
+    ],
+    "markers": {
+      "npcs": [
+        {
+          "id": "tavi",
+          "locationId": "stranded_crawler",
+          "visibleWhenFlag": "tavi_freed"
+        }
+      ],
+      "hostiles": [],
+      "pointsOfInterest": [
+        {
+          "id": "broadcast_console",
+          "locationId": "observation_room",
+          "visibleWhenFlag": "broadcast_inspected"
+        }
+      ]
+    }
+  }
 }
