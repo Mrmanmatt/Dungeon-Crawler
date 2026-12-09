@@ -114,6 +114,15 @@ export class GameEngine {
   removeItem(id,quantity=1) { const item=this.state.world.inventory.find(i=>i.id===id); if(!item)return; item.quantity-=quantity; if(item.quantity<=0)this.state.world.inventory=this.state.world.inventory.filter(i=>i.id!==id); }
   unlockAchievement(id) { if(this.state.world.achievements.includes(id))return; const a=this.content.achievements[id]; if(!a)return; this.state.world.achievements.push(id); this.state.world.achievementHistory.push({id,at:new Date().toISOString()}); if(a.reward?.audience){this.state.world.audience+=a.reward.audience;this.bus.emit("audience_changed",{message:`Achievement reward: +${a.reward.audience} audience points`});} this.state.world.journal.unshift(`Achievement unlocked: ${a.title}`); this.bus.emit("achievement_unlocked",{message:`NEW ACHIEVEMENT! ${a.title}`,achievement:a}); if(a.commentary)this.bus.emit("announcer_commentary",{message:a.commentary,title:a.title}); }
   moveTo(id) { if(!this.content.passages[id])throw new Error(`Unknown destination: ${id}`); this.state.world.currentPassage=id; if(!this.state.world.visited.includes(id))this.state.world.visited.push(id); const map=this.state.world.mapExploration[this.content.map?.id||'map_first_descent']; if(map&&!map.explored.includes(id))map.explored.push(id); this.bus.emit("location_changed",{message:`Entered ${this.content.passages[id].title}`}); }
-  useItem(id) { const item=this.state.world.inventory.find(i=>i.id===id); if(!item||!item.use)throw new Error("That item cannot be used here."); this.applyEffects([item.use]); this.removeItem(id,1); this.bus.emit("item_used",{message:`Used ${item.name}`}); }
+  useItem(id) {
+    if(this.state.character.incapacitated) throw new Error("You cannot use items while incapacitated.");
+    const item=this.state.world.inventory.find(i=>i.id===id);
+    if(!item||!item.use)throw new Error("That item cannot be used here.");
+    if(item.use.type==="health_change" && this.state.character.health>=this.state.character.maxHealth) throw new Error("Your health is already full.");
+    if(item.use.type==="health_percent") this.applyEffects([{type:"health_change",amount:Math.ceil(this.state.character.maxHealth*item.use.amount)}]);
+    else this.applyEffects([item.use]);
+    this.removeItem(id,1);this.state.world.journal.unshift("Used "+item.name+".");
+    this.bus.emit("item_used",{message:"Used "+item.name});
+  }
   snapshot() { return cloneState(this.state); }
 }
