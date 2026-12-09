@@ -345,7 +345,7 @@
           "requiresItem": "wire",
           "attemptPolicy": "one_time",
           "outcomes": {
-            "success": "You bridge the sensor. The valve settles, pressure drops and a service shutter lifts, revealing a route to the stranded crawler."
+            "success": "You bridge the sensor. The wire is consumed in the bypass as the valve settles, pressure drops and a service shutter lifts, revealing a route to the stranded crawler."
           },
           "effects": {
             "success": [
