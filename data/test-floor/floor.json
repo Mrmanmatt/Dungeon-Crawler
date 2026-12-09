@@ -1,7 +1,7 @@
 {
   "id": "floor_01_first_descent",
   "name": "The First Descent",
-  "version": "0.3.2",
+  "version": "0.5.0",
   "status": "prototype",
   "startPassage": "arrival_chamber",
   "description": "A connected introductory sequence for validating action resolution, character identity, items, NPC relationships, branching routes and persistence."

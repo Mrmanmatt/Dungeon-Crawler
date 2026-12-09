@@ -11,6 +11,15 @@ export class GameEngine {
     this.state.world.visited ||= [this.state.world.currentPassage];
     this.state.world.eventLog ||= [];
     this.state.world.journal ||= [];
+    this.state.world.gameMinutes ||= 0;
+    this.state.world.mapExploration ||= {};
+    const mapId=this.content.map?.id || "map_first_descent";
+    this.state.world.mapExploration[mapId] ||= {explored:[],pointsOfInterest:[]};
+    this.state.world.mapExploration[mapId].explored ||= [];
+    if(!this.state.world.mapExploration[mapId].explored.includes(this.state.world.currentPassage)) this.state.world.mapExploration[mapId].explored.push(this.state.world.currentPassage);
+    this.state.character.maxHealth ||= 24;
+    this.state.character.health=Math.min(this.state.character.health ?? this.state.character.maxHealth,this.state.character.maxHealth);
+    this.state.character.incapacitated ||= false;
     this.bus.on("*", e => {
       this.state.world.eventLog.unshift({type:e.type, text:this.describeEvent(e), at:e.timestamp});
       this.state.world.eventLog = this.state.world.eventLog.slice(0, 20);
@@ -38,6 +47,7 @@ export class GameEngine {
     return {available:true,attempts,policy};
   }
   performAction(actionId) {
+    if(this.state.character.incapacitated) throw new Error('You are incapacitated. Recover before taking another action.');
     const action=this.availableActions().find(a=>a.id===actionId);
     if(!action) throw new Error("That action is not available here.");
     const availability=this.getActionAvailability(action);
@@ -49,6 +59,7 @@ export class GameEngine {
     const outcome=check.outcome;
     const text=action.outcomes?.[outcome] || action.outcomes?.[outcome==="critical_success"?"success":outcome==="critical_failure"?"failure":outcome] || action[outcome] || action.success || "You complete the action.";
     this.applyEffects(action.effects?.[outcome] || action.effects?.[outcome==="critical_success"?"success":outcome==="critical_failure"?"failure":outcome] || []);
+    this.advanceTime(action.timeCostMinutes || 10);
     const destination=action.destinations?.[outcome] || action.destinations?.[outcome==="critical_success"?"success":outcome==="critical_failure"?"failure":outcome] || action.destination;
     const result={actionId,actionLabel:action.label,text,check,attempt:attempts+1,attemptPolicy:action.attemptPolicy||"one_time"};
     this.state.world.journal.unshift(text);
@@ -58,7 +69,16 @@ export class GameEngine {
   }
   applyEffects(effects) {
     for(const effect of effects||[]) switch(effect.type) {
-      case "health_change": this.state.character.health=Math.max(0,Math.min(this.state.character.maxHealth,this.state.character.health+effect.amount)); this.bus.emit("health_changed",{message:`Health ${effect.amount>=0?"restored":"lost"}: ${Math.abs(effect.amount)}`}); break;
+      case "health_change": {
+        const before=this.state.character.health;
+        const endurance=Number(this.state.character.attributes?.endurance||5);
+        const damage=effect.amount<0?Math.max(1,Math.ceil(Math.abs(effect.amount)*(1-Math.max(-0.25,Math.min(0.25,(endurance-5)*0.05))))):0;
+        const applied=effect.amount<0?-damage:effect.amount;
+        this.state.character.health=Math.max(0,Math.min(this.state.character.maxHealth,before+applied));
+        if(this.state.character.health===0 && before>0){this.state.character.incapacitated=true;this.bus.emit("crawler_incapacitated",{message:"You have been incapacitated."});}
+        if(this.state.character.health>0)this.state.character.incapacitated=false;
+        this.bus.emit("health_changed",{message:`Health ${effect.amount>=0?"restored":"lost"}: ${Math.abs(effect.amount)}`}); break;
+      }
       case "item_add": this.addItem(effect.itemId); break;
       case "item_remove": this.removeItem(effect.itemId,effect.quantity||1); break;
       case "flag_set": this.state.world.flags[effect.flag]=true; this.bus.emit("world_flag_set",{message:`Discovery recorded: ${effect.flag.replaceAll("_"," ")}`}); break;
@@ -69,10 +89,43 @@ export class GameEngine {
       case "event": this.bus.emit("world_event",{message:effect.name}); break;
     }
   }
+  advanceTime(minutes=10) {
+    const w=this.state.world, before=Math.floor((w.gameMinutes||0)/60);
+    w.gameMinutes=(w.gameMinutes||0)+minutes;
+    const hours=Math.floor(w.gameMinutes/60)-before;
+    if(hours>0 && !this.state.character.incapacitated){const heal=Math.min(hours,this.state.character.maxHealth-this.state.character.health);if(heal>0){this.state.character.health+=heal;this.bus.emit("health_changed",{message:`Natural recovery: +${heal} HP`});}}
+  }
+  rest(minutes=60) {
+    if(this.state.character.incapacitated) throw new Error("You cannot rest while incapacitated.");
+    this.advanceTime(minutes);
+    const before=this.state.character.health;
+    this.state.character.health=Math.min(this.state.character.maxHealth,before+Math.max(3,Math.floor(this.state.character.maxHealth*.2)));
+    const healed=this.state.character.health-before;
+    this.state.world.journal.unshift(`Rested for ${minutes} minutes; recovered ${healed} HP.`);
+    this.bus.emit("rest_completed",{message:`Rested for ${minutes} minutes; recovered ${healed} HP.`});
+    return healed;
+  }
+  recoverFromIncapacitation() {
+    const c=this.state.character;if(!c.incapacitated)return false;
+    this.advanceTime(60);c.health=Math.max(1,Math.ceil(c.maxHealth*.25));c.incapacitated=false;
+    const item=this.state.world.inventory.find(i=>i.type!=="key_item"&&i.quantity>0);
+    if(item){item.quantity--;if(item.quantity<=0)this.state.world.inventory=this.state.world.inventory.filter(x=>x!==item);}
+    this.state.world.journal.unshift("You regained consciousness after an enforced recovery. Some supplies are missing.");
+    this.bus.emit("crawler_recovered",{message:"You regain consciousness. The dungeon has not been kind."});return true;
+  }
   addItem(id) { const item=this.content.items[id]; if(!item)return; const existing=this.state.world.inventory.find(i=>i.id===id); if(existing)existing.quantity+=item.quantity||1; else this.state.world.inventory.push({...item}); this.bus.emit("item_acquired",{message:`Acquired: ${item.name}`}); }
   removeItem(id,quantity=1) { const item=this.state.world.inventory.find(i=>i.id===id); if(!item)return; item.quantity-=quantity; if(item.quantity<=0)this.state.world.inventory=this.state.world.inventory.filter(i=>i.id!==id); }
   unlockAchievement(id) { if(this.state.world.achievements.includes(id))return; const a=this.content.achievements[id]; if(!a)return; this.state.world.achievements.push(id); this.state.world.achievementHistory.push({id,at:new Date().toISOString()}); if(a.reward?.audience){this.state.world.audience+=a.reward.audience;this.bus.emit("audience_changed",{message:`Achievement reward: +${a.reward.audience} audience points`});} this.state.world.journal.unshift(`Achievement unlocked: ${a.title}`); this.bus.emit("achievement_unlocked",{message:`NEW ACHIEVEMENT! ${a.title}`,achievement:a}); if(a.commentary)this.bus.emit("announcer_commentary",{message:a.commentary,title:a.title}); }
-  moveTo(id) { if(!this.content.passages[id])throw new Error(`Unknown destination: ${id}`); this.state.world.currentPassage=id; if(!this.state.world.visited.includes(id))this.state.world.visited.push(id); this.bus.emit("location_changed",{message:`Entered ${this.content.passages[id].title}`}); }
-  useItem(id) { const item=this.state.world.inventory.find(i=>i.id===id); if(!item||!item.use)throw new Error("That item cannot be used here."); this.applyEffects([item.use]); this.removeItem(id,1); this.bus.emit("item_used",{message:`Used ${item.name}`}); }
+  moveTo(id) { if(!this.content.passages[id])throw new Error(`Unknown destination: ${id}`); this.state.world.currentPassage=id; if(!this.state.world.visited.includes(id))this.state.world.visited.push(id); const map=this.state.world.mapExploration[this.content.map?.id||'map_first_descent']; if(map&&!map.explored.includes(id))map.explored.push(id); this.bus.emit("location_changed",{message:`Entered ${this.content.passages[id].title}`}); }
+  useItem(id) {
+    if(this.state.character.incapacitated) throw new Error("You cannot use items while incapacitated.");
+    const item=this.state.world.inventory.find(i=>i.id===id);
+    if(!item||!item.use)throw new Error("That item cannot be used here.");
+    if((item.use.type==="health_change"||item.use.type==="health_percent") && this.state.character.health>=this.state.character.maxHealth) throw new Error("Your health is already full.");
+    if(item.use.type==="health_percent") this.applyEffects([{type:"health_change",amount:Math.ceil(this.state.character.maxHealth*item.use.amount)}]);
+    else this.applyEffects([item.use]);
+    this.removeItem(id,1);this.state.world.journal.unshift("Used "+item.name+".");
+    this.bus.emit("item_used",{message:"Used "+item.name});
+  }
   snapshot() { return cloneState(this.state); }
 }

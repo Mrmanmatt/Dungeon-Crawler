@@ -4,8 +4,8 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.4.2";
-const ENGINE_VERSION = "0.4.0";
+const BUILD_VERSION = "0.5.0";
+const ENGINE_VERSION = "0.5.0";
 
 const $ = s => document.querySelector(s);
 const bus = new EventBus();
@@ -82,16 +82,35 @@ function renderAll(){
   $("#passage-description").textContent=p.description;
   $("#passage-tags").innerHTML=(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
   $("#health-value").textContent=`${state.character.health} / ${state.character.maxHealth}`;
+  const clock=document.getElementById("game-clock");if(clock)clock.textContent=`${Math.floor((state.world.gameMinutes||0)/60)}h ${(state.world.gameMinutes||0)%60}m`;
+  const recoverButton=document.getElementById("recover-button");if(recoverButton)recoverButton.hidden=!state.character.incapacitated;
   const locMeta=document.getElementById("location-meta"); if(locMeta) locMeta.textContent=`${state.world.visited.length} locations discovered · ${state.world.audience} audience points`;
   $("#action-list").innerHTML=p.actions.length?p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${escapeHtml(a.label)}</strong><small>${status.available?escapeHtml(a.detail||"Explore this option"):escapeHtml(status.reason)}</small></button>`}).join(""):`<div class="info-card"><h3>${escapeHtml(p.completionTitle||"No further actions")}</h3><p>${escapeHtml(p.completionText||"There are no available actions in this location.")}</p></div>`;
   $("#event-log").innerHTML=state.world.eventLog.slice(0,5).map(e=>`<div class="log-entry">${escapeHtml(e.text)}</div>`).join("")||'<div class="log-entry">No events yet. Enjoy the silence while it lasts.</div>';
-  renderCharacter(); renderInventory(); renderAchievements(); renderJournal(); renderSystem();
+  renderCharacter(); renderInventory(); renderAchievements(); renderJournal(); renderSystem(); renderMap();
   $("#result-panel").hidden=!lastResult;
   if(lastResult){
     const r=lastResult, c=r.check;
     $("#result-panel").innerHTML=`<h3>${outcomeTitle(c.outcome)}</h3><p>${escapeHtml(r.text)}</p><div class="roll-line">D20: ${c.die} · Modifier: ${c.attributeModifier+c.skillRank} · Total: ${c.total} · Difficulty: ${c.difficulty}</div>`;
   }
   bindActions();
+  const rest=document.getElementById("rest-button");if(rest)rest.onclick=()=>{try{engine.rest(60);saveGame();renderAll();toast("You rest for an hour.");}catch(e){toast(e.message)}};
+  const recover=document.getElementById("recover-button");if(recover)recover.onclick=()=>{engine.recoverFromIncapacitation();saveGame();renderAll();toast("You regain consciousness.");};
+}
+function renderMap(){
+  const host=$("#view-map");if(!host)return;
+  const map=content.map;if(!map){host.innerHTML="<h2>Map unavailable</h2>";return;}
+  const record=state.world.mapExploration?.[map.id]||{explored:[]},known=new Set(record.explored||[]);
+  const maxX=Math.max(...map.locations.map(x=>x.x)),maxY=Math.max(...map.locations.map(x=>x.y));
+  const cells=map.locations.map(loc=>{
+    const seen=known.has(loc.id),here=loc.id===state.world.currentPassage;
+    const npc=map.markers.npcs.some(m=>m.locationId===loc.id&&(!m.visibleWhenFlag||state.world.flags[m.visibleWhenFlag]));
+    const hostile=map.markers.hostiles.some(m=>m.locationId===loc.id&&(!m.visibleWhenFlag||state.world.flags[m.visibleWhenFlag]));
+    const poi=map.markers.pointsOfInterest.some(m=>m.locationId===loc.id&&(!m.visibleWhenFlag||state.world.flags[m.visibleWhenFlag]));
+    const name=seen?escapeHtml(content.passages[loc.id]?.title||"Mapped location"):"Unexplored area";
+    return `<div class="map-location ${seen?"explored":"fogged"} ${here?"current":""}" style="grid-column:${loc.x+1};grid-row:${loc.y+1}">${seen?`<b>${name}</b>`:"<span>?</span>"}<div class="map-markers">${here?'<i class="player-marker">◆</i>':""}${npc?'<i class="npc-marker">●</i>':""}${hostile?'<i class="hostile-marker">▲</i>':""}${poi?'<i class="poi-marker">■</i>':""}</div></div>`;
+  }).join("");
+  host.innerHTML=`<div class="section-kicker">FLOOR 01 · EXPLORATION</div><h2>${escapeHtml(map.title)}</h2><p class="system-note">Explored rooms remain uncovered. Unexplored locations stay obscured until visited.</p><div class="map-scroll"><div class="dungeon-map" style="grid-template-columns:repeat(${maxX+1},minmax(110px,1fr));grid-template-rows:repeat(${maxY+1},90px)">${cells}</div></div><div class="map-legend"><span>◆ You</span><span>● NPC</span><span>▲ Detected hostile</span><span>■ Discovered point of interest</span></div><p class="system-note">${known.size} / ${map.locations.length} locations explored</p>`;
 }
 function renderCharacter(){
   const c=state.character;const traits=c.personalityTraitNames||[];const abilities=c.abilities||[];
