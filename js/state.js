@@ -11,7 +11,12 @@ export function createInitialState(character, floor, content) {
       health: 20,
       maxHealth: 20,
       skills: [...new Set(character.skills || [])],
-      abilities: [...(character.abilities||[])],\n      personalityTraits: [...(character.personalityTraits||[])],\n      personalityTraitNames: [...(character.personalityTraitNames||[])],\n      speciesId: character.speciesId || "human",\n      backgroundId: character.backgroundId || character.originId || null,\n      classId: character.classId || null
+      abilities: [...(character.abilities || [])],
+      personalityTraits: [...(character.personalityTraits || [])],
+      personalityTraitNames: [...(character.personalityTraitNames || [])],
+      speciesId: character.speciesId || "human",
+      backgroundId: character.backgroundId || character.originId || null,
+      classId: character.classId || null
     },
     world: {
       floorId: floor.id,

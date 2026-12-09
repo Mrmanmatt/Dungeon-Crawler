@@ -1,52 +1,58 @@
-https://mrmanmatt.github.io/Dungeon-Crawler/
+# Dungeon Crawler — Foundation Prototype 0.4.1
 
-# Dungeon Crawler — Foundation Prototype 0.1
+**Live prototype:** https://mrmanmatt.github.io/Dungeon-Crawler/
 
-This is the first working foundation build, not a finished game.
+A mobile-first, browser-based dungeon crawler prototype. This is an evolving systems foundation rather than a finished or balanced game.
 
-## What is included
+## Current build
+- **Build:** 0.4.1 — character creator initialisation hotfix
+- **Engine:** 0.4.0
+- **Content:** First Descent 0.3.1
+- **Save schema:** 1
 
-- Mobile-first application shell and navigation.
-- Data-driven character creation using origin, faction and specialism JSON.
-- Central game state.
-- Local autosave and manual save.
-- JSON save export/import.
-- D20 action checks with five outcome categories.
-- Shared action/effect processing.
-- Event bus with multiple event listeners.
-- A small test floor with different attribute/skill checks.
-- Basic inventory, achievements, journal and announcer reactions.
+## What is currently implemented
+- Data-driven character creation with species, background, exactly three personality traits, starting class and independent faction selection.
+- Character attributes, skills and abilities composed from selected character options.
+- A connected introductory test floor, with branching actions and D20 checks.
+- Five check outcomes: critical success, success, partial success, failure and critical failure.
+- Shared action/effect processing, world flags, inventory and item use.
+- Character sheet, achievements, journal and system views.
+- Local browser saves, manual save, JSON export/import and reset.
 
-## Run it
+## Character creation options
+- **Species:** 5
+- **Backgrounds:** 4
+- **Personality traits:** 12 (choose three distinct traits)
+- **Starting classes:** 7
+- **Factions:** 4
 
-Because the game loads JSON data files, it must be served over HTTP rather than opened directly as a `file://` page.
+## Run the game
+The game loads JSON files, so it must be served over HTTP rather than opened directly as a file URL. GitHub Pages provides the published version; no package installation or build tooling is required.
 
-For GitHub Pages:
-1. Create a repository.
-2. Upload the contents of this folder to the repository root.
-3. Enable GitHub Pages from the repository's Pages settings.
-4. Open the published site.
+## Saves
+Progress is stored in the current browser/device. Export a JSON backup before clearing browser data or changing devices. The current save schema is version 1; future structural changes must include migration logic.
 
-No build tools or package installation are required.
+## Known prototype limitations
+- This is an architecture and gameplay test, not balanced final gameplay.
+- The First Descent is a small test floor, not the full dungeon.
+- Full tactical combat, map rendering, faction progression, sponsors, death rules and later class specialisations are not yet implemented.
+- The announcer uses authored messages and does not call a live AI service.
+- Saves are local to one browser/device unless exported and imported manually.
 
-## Important prototype limitations
-
-- This is an architecture test, not balanced gameplay.
-- The test floor is deliberately small.
-- Combat, map rendering, faction progression, sponsors and death rules are not implemented yet.
-- The announcer uses authored messages; it does not call a live AI service.
-- Browser saves are local to the browser/device. Export JSON backups regularly.
-- Save schema is version 1. Future structural changes must introduce migration logic rather than silently changing the format.
-
-## Architecture notes
-
-- `js/state.js`: initial state and state cloning.
-- `js/storage.js`: persistence and import/export.
-- `js/events.js`: central event bus.
-- `js/rules.js`: reusable check resolution.
-- `js/engine.js`: action execution and effect processing.
+## Architecture
 - `js/app.js`: interface rendering and user interaction.
-- `data/shared/character-options.json`: character creation content.
-- `data/test-floor/`: test floor data, passages, items and achievements.
+- `js/state.js`: initial game state and state cloning.
+- `js/engine.js`: action execution and effect processing.
+- `js/rules.js`: D20 check resolution.
+- `js/events.js`: event bus.
+- `js/storage.js`: local persistence and save import/export.
+- `data/shared/character-options.json`: character creation definitions.
+- `data/test-floor/`: test floor metadata and content.
 
-The next architectural step is to separate UI concerns more cleanly from engine orchestration, add automated content validation, and introduce versioned content manifests before expanding the first real floor.
+## Development workflow
+Design decisions and approved work are tracked through GitHub Issues. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, its release notes and its test plan. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
+
+## Release history
+- **0.4.1:** Fixed a JavaScript syntax error in state initialisation that prevented the application module from loading.
+- **0.4.0:** Character system overhaul — species, backgrounds, three personality traits, starting classes and separate factions.
+- **0.3.1:** First Descent test content and systems foundation.

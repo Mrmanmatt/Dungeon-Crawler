@@ -4,7 +4,7 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.4.0";
+const BUILD_VERSION = "0.4.1";
 const ENGINE_VERSION = "0.4.0";
 
 const $ = s => document.querySelector(s);
