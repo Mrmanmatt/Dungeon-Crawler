@@ -1,7 +1,7 @@
 # Dungeon Crawler — Development Roadmap
 
 **Document status:** Proposed planning baseline  
-**Current repository build:** 0.4.2  
+**Current repository build:** 0.5.0  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
 **Last reviewed:** 2026-12-09
@@ -39,9 +39,9 @@ The objective is to establish a reliable, expandable game foundation before inve
 - A pull request must reference the issue(s) it implements. An issue is closed only after testing and acceptance.
 - Version numbers and groupings below remain provisional until the relevant issues are approved and the version scope is agreed.
 
-## 3. Current baseline — 0.4.2
+## 3. Current baseline — 0.5.0
 
-The repository README identifies **Foundation Prototype 0.4.2** as the current build.
+The repository README identifies **Foundation Prototype 0.5.0** as the current build.
 
 ### Existing foundations
 
@@ -52,6 +52,9 @@ The repository README identifies **Foundation Prototype 0.4.2** as the current b
 - Shared action/effect processing, world flags, inventory and item use.
 - Achievement unlocks, audience rewards, journal entries and recent event history.
 - A chapter-completion checkpoint.
+- Attribute-derived health, in-game clock, passive recovery, rest and incapacitation recovery.
+- Healing consumables with fixed and percentage-based effects.
+- Spatial First Descent map with persistent exploration state.
 - Local browser saves, manual save, JSON export/import and reset.
 
 ### Known limitations from the README
@@ -104,7 +107,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 - Mobile and desktop UX is verified.
 - Existing 0.4.2 functionality passes regression testing.
 
-**Status:** Proposed; issue designs require review and approval. No version milestone is assigned yet.
+**Status:** Implementation in progress on `feature/foundation-0.5.0-survival-navigation`; awaiting code review, browser testing and acceptance.
 
 ### 0.6.0 — Combat and encounter foundation
 
