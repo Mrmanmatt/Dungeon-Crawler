@@ -6,7 +6,7 @@ export function createInitialState(character, floor, content) {
   const attrs = {...character.attributes};
   return {
     schemaVersion: 1,
-    engineVersion: "0.4.0",
+    engineVersion: "0.5.0",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     character: {
