@@ -107,7 +107,9 @@ The version plan deliberately prioritises systems over content. The exact groupi
 - Mobile and desktop UX is verified.
 - Existing 0.4.2 functionality passes regression testing.
 
-**Status:** Implemented on `feature/foundation-0.5.0-survival-navigation`; [draft PR #13](https://github.com/Mrmanmatt/Dungeon-Crawler/pull/13) is open. Browser testing and acceptance remain outstanding.
+**Status:** Implemented in 0.5.0; PR #13 has been merged. Browser testing and acceptance status should be recorded against the release test plan.
+
+**Release records:** [0.5.0 release notes](release-notes/RELEASE-NOTES-0.5.0.md) · [0.5.0 test plan](test-plans/TEST-PLAN-0.5.0.md)
 
 ### 0.6.0 — Combat and encounter foundation
 
