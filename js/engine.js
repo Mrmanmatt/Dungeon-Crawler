@@ -71,7 +71,10 @@ export class GameEngine {
     for(const effect of effects||[]) switch(effect.type) {
       case "health_change": {
         const before=this.state.character.health;
-        this.state.character.health=Math.max(0,Math.min(this.state.character.maxHealth,before+effect.amount));
+        const endurance=Number(this.state.character.attributes?.endurance||5);
+        const damage=effect.amount<0?Math.max(1,Math.ceil(Math.abs(effect.amount)*(1-Math.max(-0.25,Math.min(0.25,(endurance-5)*0.05))))):0;
+        const applied=effect.amount<0?-damage:effect.amount;
+        this.state.character.health=Math.max(0,Math.min(this.state.character.maxHealth,before+applied));
         if(this.state.character.health===0 && before>0){this.state.character.incapacitated=true;this.bus.emit("crawler_incapacitated",{message:"You have been incapacitated."});}
         if(this.state.character.health>0)this.state.character.incapacitated=false;
         this.bus.emit("health_changed",{message:`Health ${effect.amount>=0?"restored":"lost"}: ${Math.abs(effect.amount)}`}); break;
@@ -118,7 +121,7 @@ export class GameEngine {
     if(this.state.character.incapacitated) throw new Error("You cannot use items while incapacitated.");
     const item=this.state.world.inventory.find(i=>i.id===id);
     if(!item||!item.use)throw new Error("That item cannot be used here.");
-    if(item.use.type==="health_change" && this.state.character.health>=this.state.character.maxHealth) throw new Error("Your health is already full.");
+    if((item.use.type==="health_change"||item.use.type==="health_percent") && this.state.character.health>=this.state.character.maxHealth) throw new Error("Your health is already full.");
     if(item.use.type==="health_percent") this.applyEffects([{type:"health_change",amount:Math.ceil(this.state.character.maxHealth*item.use.amount)}]);
     else this.applyEffects([item.use]);
     this.removeItem(id,1);this.state.world.journal.unshift("Used "+item.name+".");
