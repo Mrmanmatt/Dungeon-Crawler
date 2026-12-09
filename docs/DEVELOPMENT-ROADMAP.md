@@ -1,6 +1,6 @@
 # Dungeon Crawler — Development Roadmap
 
-**Document status:** Proposed planning baseline  
+**Document status:** Active release planning baseline — 0.5.0 candidate in review  
 **Current repository build:** 0.5.0  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
@@ -107,7 +107,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 - Mobile and desktop UX is verified.
 - Existing 0.4.2 functionality passes regression testing.
 
-**Status:** Implementation in progress on `feature/foundation-0.5.0-survival-navigation`; awaiting code review, browser testing and acceptance.
+**Status:** Implemented on `feature/foundation-0.5.0-survival-navigation`; [draft PR #13](https://github.com/Mrmanmatt/Dungeon-Crawler/pull/13) is open. Browser testing and acceptance remain outstanding.
 
 ### 0.6.0 — Combat and encounter foundation
 
