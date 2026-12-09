@@ -1154,20 +1154,66 @@
           "id": "review_tavi_status",
           "label": "Check whether Tavi made it through",
           "detail": "Your earlier choices determine what you find.",
-          "attemptPolicy": "unlimited",
+          "attemptPolicy": "one_time",
           "outcomes": {
             "success": "You check the status board for Tavi's signal."
           },
           "effects": {
             "success": [
               {
+                "type": "flag_set",
+                "flag": "tavi_status_checked"
+              },
+              {
                 "type": "event",
                 "name": "Tavi's status checked"
               }
             ]
-          }
+          },
+          "spentText": "You've already checked Tavi's signal. The board has nothing new to report."
+        },
+        {
+          "id": "complete_first_descent",
+          "label": "Complete the First Descent checkpoint",
+          "detail": "You've reached the end of this prototype chapter. Record the checkpoint and finish this test run.",
+          "attemptPolicy": "one_time",
+          "outcomes": {
+            "success": "The checkpoint registers your arrival. The first descent is complete. Whatever waits below can wait for the next build."
+          },
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "first_descent_complete"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "first_descent"
+              },
+              {
+                "type": "event",
+                "name": "First Descent checkpoint completed"
+              }
+            ]
+          },
+          "destinations": {
+            "success": "descent_complete"
+          },
+          "spentText": "This checkpoint has already been completed."
         }
       ]
+    },
+    "descent_complete": {
+      "title": "First Descent — Checkpoint Complete",
+      "description": "The observation room falls quiet as the system records your completion. This is the end of the currently playable prototype chapter, not the end of the dungeon. Your run and its results remain saved in this browser.",
+      "tags": [
+        "Chapter complete",
+        "Checkpoint",
+        "Prototype end"
+      ],
+      "completionTitle": "Chapter complete",
+      "completionText": "You've completed the currently available First Descent content. Your crawler is saved. More dungeon content will arrive in a future build.",
+      "actions": []
     }
   },
   "items": {
