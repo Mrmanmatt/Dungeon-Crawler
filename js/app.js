@@ -105,9 +105,10 @@ function renderMap(){
   const cells=map.locations.map(loc=>{
     const seen=known.has(loc.id),here=loc.id===state.world.currentPassage;
     const npc=map.markers.npcs.some(m=>m.locationId===loc.id&&(!m.visibleWhenFlag||state.world.flags[m.visibleWhenFlag]));
+    const hostile=map.markers.hostiles.some(m=>m.locationId===loc.id&&(!m.visibleWhenFlag||state.world.flags[m.visibleWhenFlag]));
     const poi=map.markers.pointsOfInterest.some(m=>m.locationId===loc.id&&(!m.visibleWhenFlag||state.world.flags[m.visibleWhenFlag]));
     const name=seen?escapeHtml(content.passages[loc.id]?.title||"Mapped location"):"Unexplored area";
-    return `<div class="map-location ${seen?"explored":"fogged"} ${here?"current":""}" style="grid-column:${loc.x+1};grid-row:${loc.y+1}">${seen?`<b>${name}</b>`:"<span>?</span>"}<div class="map-markers">${here?'<i class="player-marker">◆</i>':""}${npc?'<i class="npc-marker">●</i>':""}${poi?'<i class="poi-marker">■</i>':""}</div></div>`;
+    return `<div class="map-location ${seen?"explored":"fogged"} ${here?"current":""}" style="grid-column:${loc.x+1};grid-row:${loc.y+1}">${seen?`<b>${name}</b>`:"<span>?</span>"}<div class="map-markers">${here?'<i class="player-marker">◆</i>':""}${npc?'<i class="npc-marker">●</i>':""}${hostile?'<i class="hostile-marker">▲</i>':""}${poi?'<i class="poi-marker">■</i>':""}</div></div>`;
   }).join("");
   host.innerHTML=`<div class="section-kicker">FLOOR 01 · EXPLORATION</div><h2>${escapeHtml(map.title)}</h2><p class="system-note">Explored rooms remain uncovered. Unexplored locations stay obscured until visited.</p><div class="map-scroll"><div class="dungeon-map" style="grid-template-columns:repeat(${maxX+1},minmax(110px,1fr));grid-template-rows:repeat(${maxY+1},90px)">${cells}</div></div><div class="map-legend"><span>◆ You</span><span>● NPC</span><span>▲ Detected hostile</span><span>■ Discovered point of interest</span></div><p class="system-note">${known.size} / ${map.locations.length} locations explored</p>`;
 }
