@@ -4,7 +4,7 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.4.1";
+const BUILD_VERSION = "0.4.2";
 const ENGINE_VERSION = "0.4.0";
 
 const $ = s => document.querySelector(s);
@@ -52,7 +52,7 @@ function continueGame(saved){
 }
 function saveGame(){
   if(!state) return;
-  try{state=Storage.save(state); $("#save-status").textContent="Saved locally";}
+  try{Storage.save(state); $("#save-status").textContent="Saved locally";}
   catch(e){$("#save-status").textContent="Save unavailable";}
 }
 function showAchievement(achievement){
@@ -83,7 +83,7 @@ function renderAll(){
   $("#passage-tags").innerHTML=(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
   $("#health-value").textContent=`${state.character.health} / ${state.character.maxHealth}`;
   const locMeta=document.getElementById("location-meta"); if(locMeta) locMeta.textContent=`${state.world.visited.length} locations discovered · ${state.world.audience} audience points`;
-  $("#action-list").innerHTML=p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${a.label}</strong><small>${status.available?(a.detail||"Explore this option"):status.reason}</small></button>`}).join("");
+  $("#action-list").innerHTML=p.actions.length?p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${escapeHtml(a.label)}</strong><small>${status.available?escapeHtml(a.detail||"Explore this option"):escapeHtml(status.reason)}</small></button>`}).join(""):`<div class="info-card"><h3>${escapeHtml(p.completionTitle||"No further actions")}</h3><p>${escapeHtml(p.completionText||"There are no available actions in this location.")}</p></div>`;
   $("#event-log").innerHTML=state.world.eventLog.slice(0,5).map(e=>`<div class="log-entry">${escapeHtml(e.text)}</div>`).join("")||'<div class="log-entry">No events yet. Enjoy the silence while it lasts.</div>';
   renderCharacter(); renderInventory(); renderAchievements(); renderJournal(); renderSystem();
   $("#result-panel").hidden=!lastResult;
