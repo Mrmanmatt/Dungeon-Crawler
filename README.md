@@ -1,14 +1,14 @@
-# Dungeon Crawler — Foundation Prototype 0.4.1
+# Dungeon Crawler — Foundation Prototype 0.4.2
 
 **Live prototype:** https://mrmanmatt.github.io/Dungeon-Crawler/
 
 A mobile-first, browser-based dungeon crawler prototype. This is an evolving systems foundation rather than a finished or balanced game.
 
 ## Current build
-- **Build:** 0.4.1 — character creator initialisation hotfix
+- **Build:** 0.4.2 — state synchronisation and progression hotfix
 - **Engine:** 0.4.0
-- **Content:** First Descent 0.3.1
-- **Save schema:** 1
+- **Content:** First Descent 0.3.2
+- **Save schema:** 1 (unchanged)
 
 ## What is currently implemented
 - Data-driven character creation with species, background, exactly three personality traits, starting class and independent faction selection.
@@ -16,7 +16,8 @@ A mobile-first, browser-based dungeon crawler prototype. This is an evolving sys
 - A connected introductory test floor, with branching actions and D20 checks.
 - Five check outcomes: critical success, success, partial success, failure and critical failure.
 - Shared action/effect processing, world flags, inventory and item use.
-- Character sheet, achievements, journal and system views.
+- Persistent achievement unlocks and audience rewards, journal entries and recent event history.
+- Explicit First Descent chapter-completion checkpoint.
 - Local browser saves, manual save, JSON export/import and reset.
 
 ## Character creation options
@@ -30,11 +31,11 @@ A mobile-first, browser-based dungeon crawler prototype. This is an evolving sys
 The game loads JSON files, so it must be served over HTTP rather than opened directly as a file URL. GitHub Pages provides the published version; no package installation or build tooling is required.
 
 ## Saves
-Progress is stored in the current browser/device. Export a JSON backup before clearing browser data or changing devices. The current save schema is version 1; future structural changes must include migration logic.
+Progress is stored in the current browser/device. Export a JSON backup before clearing browser data or changing devices. The current save schema is version 1; this release preserves it and remains compatible with existing 0.4.x saves.
 
 ## Known prototype limitations
 - This is an architecture and gameplay test, not balanced final gameplay.
-- The First Descent is a small test floor, not the full dungeon.
+- The First Descent is a small test floor, not the full dungeon. The new checkpoint clearly marks the end of currently available content.
 - Full tactical combat, map rendering, faction progression, sponsors, death rules and later class specialisations are not yet implemented.
 - The announcer uses authored messages and does not call a live AI service.
 - Saves are local to one browser/device unless exported and imported manually.
@@ -53,6 +54,7 @@ Progress is stored in the current browser/device. Export a JSON backup before cl
 Design decisions and approved work are tracked through GitHub Issues. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, its release notes and its test plan. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
 
 ## Release history
+- **0.4.2:** Fixed application/engine state desynchronisation after saves; restored inventory, health, achievement, journal, audience and event-feed updates; added an explicit First Descent completion checkpoint.
 - **0.4.1:** Fixed a JavaScript syntax error in state initialisation that prevented the application module from loading.
 - **0.4.0:** Character system overhaul — species, backgrounds, three personality traits, starting classes and separate factions.
 - **0.3.1:** First Descent test content and systems foundation.
