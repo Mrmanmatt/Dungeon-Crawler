@@ -109,6 +109,8 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Status:** Implemented on `feature/foundation-0.5.0-survival-navigation`; [draft PR #13](https://github.com/Mrmanmatt/Dungeon-Crawler/pull/13) is open. Browser testing and acceptance remain outstanding.
 
+**Release records:** [0.5.0 release notes](release-notes/RELEASE-NOTES-0.5.0.md) · [0.5.0 test plan](test-plans/TEST-PLAN-0.5.0.md)
+
 ### 0.6.0 — Combat and encounter foundation
 
 **Purpose:** Establish a reliable, testable encounter and combat engine before adding combat-heavy content.
