@@ -55,11 +55,14 @@ Progress is stored in the current browser/device. Export a JSON backup before cl
 - `data/test-floor/`: test floor metadata and content.
 
 ## Development workflow
-The canonical version plan and foundation-first release gates are maintained in [docs/DEVELOPMENT-ROADMAP.md](docs/DEVELOPMENT-ROADMAP.md). Design decisions and approved work are tracked through GitHub Issues; only explicitly approved issues assigned to an agreed version are implementation scope. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, its release notes and its test plan. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
+The canonical version plan and foundation-first release gates are maintained in [docs/DEVELOPMENT-ROADMAP.md](docs/DEVELOPMENT-ROADMAP.md). Design decisions and approved work are tracked through GitHub Issues; only explicitly approved issues assigned to an agreed version are implementation scope. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, with supporting records stored in `docs/release-notes/` and `docs/test-plans/`. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
+
+## Release documentation
+- [0.5.0 Release Notes](docs/release-notes/RELEASE-NOTES-0.5.0.md)
+- [0.5.0 Test Plan](docs/test-plans/TEST-PLAN-0.5.0.md)
 
 ## Release history
 - **0.5.0 (candidate):** Survival and navigation foundation — derived health, in-game recovery, healing consumables, incapacitation and persistent First Descent map exploration.
-- **0.5.0:** Survival and navigation foundation — derived health, in-game recovery, healing consumables, incapacitation and persistent First Descent map exploration.
 - **0.4.2:** Fixed application/engine state desynchronisation after saves; restored inventory, health, achievement, journal, audience and event-feed updates; added an explicit First Descent completion checkpoint.
 - **0.4.1:** Fixed a JavaScript syntax error in state initialisation that prevented the application module from loading.
 - **0.4.0:** Character system overhaul — species, backgrounds, three personality traits, starting classes and separate factions.
