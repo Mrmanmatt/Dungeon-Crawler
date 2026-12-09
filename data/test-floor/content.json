@@ -1528,7 +1528,7 @@
         {
           "id": "broadcast_console",
           "locationId": "observation_room",
-          "visibleWhenFlag": "broadcast_inspected"
+          "visibleWhenFlag": "broadcast_understood"
         }
       ]
     }
