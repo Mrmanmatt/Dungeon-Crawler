@@ -61,7 +61,7 @@ The repository README identifies **Foundation Prototype 0.5.0** as the current b
 
 - This is a systems prototype, not balanced final gameplay.
 - The current floor is a small test environment, not a fully developed campaign floor.
-- Full tactical combat, map rendering, faction progression, sponsors, death rules and later class specialisations are not yet implemented.
+- Full tactical combat, active enemy entities / live detection simulation, faction progression, sponsors and later class specialisations are not yet implemented.
 - The announcer is currently authored and does not call a live AI service.
 - Saves are local to one browser/device unless exported/imported.
 
