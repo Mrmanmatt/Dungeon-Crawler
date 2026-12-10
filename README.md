@@ -5,9 +5,9 @@
 A mobile-first, browser-based dungeon crawler prototype. This is an evolving systems foundation rather than a finished or balanced game.
 
 ## Current build
-- **Build:** 0.6.0 — map and exploration refinement
+- **Build:** 0.6.0 candidate — authored exploration test floor
 - **Engine:** 0.6.0
-- **Content:** First Descent 0.5.0
+- **Content:** First Descent 0.6.0
 - **Save schema:** 1 (unchanged)
 
 ## What is currently implemented
@@ -65,13 +65,14 @@ The current build implements the first **compact, reusable gameplay test floor**
 The canonical version plan and foundation-first release gates are maintained in [docs/DEVELOPMENT-ROADMAP.md](docs/DEVELOPMENT-ROADMAP.md). Design decisions and approved work are tracked through GitHub Issues; only explicitly approved issues assigned to an agreed version are implementation scope. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, with supporting records stored in `docs/release-notes/` and `docs/test-plans/`. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
 
 ## Release documentation
-- [0.6.0 Release Notes](docs/release-notes/RELEASE-NOTES-0.6.0.md)
-- [0.6.0 Test Plan](docs/test-plans/TEST-PLAN-0.6.0.md)
+- [0.6.0 Candidate Release Notes](docs/release-notes/RELEASE-NOTES-0.6.0.md)
+- [0.5.1 Test Plan](docs/test-plans/TEST-PLAN-0.5.1.md)
+- [0.6.0 Floor Blueprint](docs/floor-blueprints/FLOOR-01-TEST-FLOOR-0.6.0.md)
 - [0.5.0 Release Notes](docs/release-notes/RELEASE-NOTES-0.5.0.md)
 - [0.5.0 Test Plan](docs/test-plans/TEST-PLAN-0.5.0.md)
 
 ## Release history
-- **0.6.0:** Initial map refinement — connected room presentation and discovered-room inspection previews. This is merged but is not yet accepted as the complete floor-map/navigation system.
+- **0.5.1:** Initial map refinement — connected-room presentation and discovered-room inspection previews. This is merged but was not accepted as the complete floor-map/navigation system.
 - **0.5.0:** Survival and navigation foundation — derived health, in-game recovery, healing consumables, incapacitation and persistent First Descent map exploration.
 - **0.4.2:** Fixed application/engine state desynchronisation after saves; restored inventory, health, achievement, journal, audience and event-feed updates; added an explicit First Descent completion checkpoint.
 - **0.4.1:** Fixed a JavaScript syntax error in state initialisation that prevented the application module from loading.
@@ -80,4 +81,4 @@ The canonical version plan and foundation-first release gates are maintained in 
 
 ## 0.6.0 candidate notes
 
-This branch contains the 0.6.0 exploration test-floor build. It is not considered accepted or released until the owner has completed the desktop/mobile test plan and the changes are merged. The published `main` branch remains the prior accepted baseline until then.
+This branch contains the 0.6.0 exploration test-floor candidate. It is not considered accepted or released until the owner has completed the desktop/mobile test plan and the changes are merged. The published `main` branch remains 0.5.1 until then.
