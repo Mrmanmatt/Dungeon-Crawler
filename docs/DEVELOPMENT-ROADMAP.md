@@ -173,9 +173,9 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Explicitly deferred:** Full tactical combat, multi-floor campaigns, procedural map generation, production-scale floor content and combat-dependent systems beyond the test fixtures needed to validate map markers.
 
-**Status:** Design first. No implementation scope is approved until #3 is reviewed and explicitly approved.
+**Status:** 0.6.0 implementation candidate in review. The framework remains open until the owner confirms desktop/mobile acceptance.
 
-### Later phase — Combat and encounter foundation (proposed 0.6.0)
+### Later phase — Combat and encounter foundation (proposed 0.7.0 or later)
 
 **Entry gate:** Do not begin this phase until the floor framework and exploration test floor have passed the acceptance gate above. Minimal authored encounter fixtures may be used earlier only to validate map markers; this is not approval to implement full combat.
 
@@ -205,7 +205,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Status:** Planned; briefs not yet created or approved.
 
-### 0.7.0 — Character progression, skills and equipment foundation
+### 0.8.0 — Character progression, skills and equipment foundation
 
 **Purpose:** Make character builds develop meaningfully and ensure progression systems work together.
 
@@ -238,7 +238,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Status:** Planned; briefs required.
 
-### 0.8.0 — World interaction, NPCs, quests and narrative foundation
+### 0.9.0 — World interaction, NPCs, quests and narrative foundation
 
 **Purpose:** Make the single-floor experience feel reactive and coherent without multiplying the number of floors.
 
@@ -268,7 +268,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Status:** Planned; briefs required.
 
-### 0.9.0 — Single-floor vertical slice and systems integration
+### 0.10.0 — Single-floor vertical slice and systems integration
 
 **Purpose:** Bring the foundations together into one complete, coherent and thoroughly tested floor.
 
@@ -343,15 +343,15 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 ---
 
-### Immediate priority — compact reusable gameplay test floor
+### 0.6.0 — Compact reusable exploration test floor
 
-The next design/build priority is the compact test floor specified in [Issue #3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3), informed by [Issue #17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17). This takes precedence over starting the combat phase or expanding production floor content.
+The current implementation priority is the compact test floor specified in [Issue #3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3), informed by [Issue #17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17). This takes precedence over starting the combat phase or expanding production floor content.
 
 The floor is intentionally limited in size and complexity, but must provide repeatable test coverage for physical map geometry, fog of war, room exits and backtracking, multiple room actions, NPC interaction, obtainable/useable items, healing consumables, controlled damage/injury and recovery, hostile-detection markers, objectives, staircase progression and save/load persistence.
 
 Use deterministic test fixtures where a complete future system does not yet exist. This does not authorize building full tactical combat, full faction simulation, a multi-floor campaign generator or procedural floor generation as prerequisites. The test floor is a stable regression environment that future gameplay systems can extend.
 
-Design the complete floor blueprint and walk through its routes and test scenarios before implementation. Keep #3 open until the framework and test-floor specification are reviewed and explicitly approved.
+The 0.6.0 branch includes the authored physical blueprint, location/connection register and repeatable walkthrough in `docs/floor-blueprints/FLOOR-01-TEST-FLOOR-0.6.0.md`. The branch is a candidate only; keep #3, #11, #14 and #15 open until owner browser acceptance.
 
 ## 5. Design briefs register
 
@@ -465,3 +465,6 @@ Only when these gates are met should multi-floor and multi-map work be proposed 
 | Date | Change |
 |---|---|
 | 2026-12-09 | Initial roadmap created from the 0.4.2 baseline. Proposed 0.5.0–1.0.0 foundation sequence and deferred multi-floor expansion gate. |\n| 2026-12-10 | Added Issue #17 as the overarching dungeon rules and progression brief, and recorded it as a design dependency before finalising the floor framework in #3. The brief remains under discussion and is not implementation approval. |
+
+
+| 2026-12-10 | Started the 0.6.0 compact exploration test-floor candidate. Added authored floor geometry, shared bidirectional navigation, separate physical-location/story-passage state, discovery-gated map markers, repeatable healing and hazard fixtures, and owner acceptance gates. Full combat, collapse timing and randomized floor selection remain deferred. |
