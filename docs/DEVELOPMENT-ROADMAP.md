@@ -1,8 +1,8 @@
 # Dungeon Crawler — Development Roadmap
 
-**Document status:** Active release planning baseline — 0.5.1 map refinement in development  
-**Current main-branch build:** 0.5.0  
-**Next candidate:** 0.5.1  
+**Document status:** Active release planning baseline — floor architecture and exploration test-floor design  
+**Current main-branch build:** 0.5.1  
+**Next focus:** Floor framework and exploration test floor (version allocation pending design approval)  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
 **Last reviewed:** 2026-12-10
@@ -72,7 +72,7 @@ The repository README identifies **Foundation Prototype 0.5.0** as the current b
 - [Issue #10 — Rebalance health, define zero-HP defeat and add recovery](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10)
 - [Issue #11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11)
 - [Issue #12 — Establish version roadmap and foundation-first release gates](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/12)
-- [Issue #14 — Make the dungeon map feel spatial and interactive](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14)
+- [Issue #14 — Make the dungeon map feel spatial and interactive](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) — reopened for acceptance and floor-geography work
 - [Issue #15 — Verify healing consumables through an accessible test scenario](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/15)
 
 ---
@@ -114,37 +114,67 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Release records:** [0.5.0 release notes](release-notes/RELEASE-NOTES-0.5.0.md) · [0.5.0 test plan](test-plans/TEST-PLAN-0.5.0.md)
 
-### 0.5.1 — Map and exploration refinement
+### 0.5.1 — Initial map refinement (merged; not yet accepted as a complete exploration system)
 
-**Purpose:** Improve the existing map's spatial readability and make discovered locations useful to inspect, without replacing fog-of-war or adding unverified enemy simulation.
+**Purpose:** Improve the first spatial presentation pass and add basic inspection of explored locations.
 
-**Approved implementation scope**
-- Replace the room-card grid appearance with a connected spatial map using authored location coordinates and connections.
-- Show known routes distinctly from faint, unconfirmed connections.
-- Add desktop hover/focus and touch tap inspection for explored locations.
-- Preview only information already discovered; unknown rooms remain anonymous.
-- Make it explicit that map inspection does not move the crawler or advance time.
-- Preserve map exploration and save schema compatibility.
-- Clarify NPC marker discovery conditions and record the hostile-marker limitation until active hostile entities/detection are authored.
+**Implemented:** PR #16 has been merged. It adds a coordinate-positioned connected-room presentation and explored-location previews while preserving save schema 1.
 
-**Explicitly out of scope**
-- Full tactical combat, enemy AI or live detection simulation.
-- Arbitrary map travel or movement by selecting a room.
-- A full rewrite of First Descent narrative geography.
-- Multiple floors, procedural maps or map editing tools.
-
-**Exit gate**
-- Spatial connections match authored map data.
-- Hover, focus and tap inspection work without changing game state or time.
-- Hidden location names, descriptions and occupants remain concealed.
-- Player, NPC and point-of-interest markers follow discovery rules.
-- Hostile marker behaviour is tested when a detected hostile entity exists; otherwise this limitation is explicitly recorded.
-- Existing exploration and save/load behaviour remains intact.
-- Mobile and desktop presentation is accepted by the project owner.
-
-**Status:** In development on `feature/map-refinement-0.5.1`.
+**Acceptance status:** The owner has since confirmed that the map still does not provide the intended experience. The current presentation remains too close to a sequence of room cards, does not yet represent a fully authored physical floor plan, and does not provide a reliable, complete set of room exits and backtracking choices. The merge is not acceptance. Issues #11 and #14 remain/reopen as outstanding work.
 
 **Release records:** [0.5.1 release notes](release-notes/RELEASE-NOTES-0.5.1.md) · [0.5.1 test plan](test-plans/TEST-PLAN-0.5.1.md)
+
+### Next focus — Floor framework and exploration test floor (version allocation pending)
+
+**Purpose:** Establish the physical floor, navigation and room-interaction foundations together, then prove them through one deliberately authored test floor. Do not proceed to the combat foundation or add production-scale floor content until this work is designed, implemented and accepted.
+
+**Design authority and dependencies**
+- [#3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) is the primary design issue and must be completed and approved.
+- [#11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11) supplies visibility, discovery, marker and persistence requirements.
+- [#14 — Spatial and interactive map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) supplies cartographic and map-interaction requirements.
+- Room navigation is mandatory: every room exposes all valid exits, supports backtracking by default, and communicates deliberate one-way or blocked routes.
+
+**Stage A — Agree the floor framework**
+- Define floor identity, regions, physical geography, room/corridor/door geometry and stable IDs.
+- Separate physical locations from story passages and events; multiple passages may share one room, and events may occur in corridors or other spaces.
+- Define bidirectional connections, with explicit exceptions for intentional one-way transitions.
+- Define room interaction categories: inspect, search, talk, use objects/items, solve, encounter and move through exits.
+- Define how exits are displayed, including locked, blocked, undiscovered and currently available routes, with clear reasons.
+- Define objectives, optional branches, secrets, rewards, NPCs, threats and floor completion.
+- Define authoritative state, exploration visibility, entity discovery, save persistence and content validation.
+
+**Stage B — Author one complete test floor**
+- Draw and approve the entire physical floor before writing its story sequence.
+- Include a start and final staircase, a main route, multiple optional branches, at least one loop/reconnection, deliberate dead ends with a purpose, locked/blocked routes and discoverable shortcuts.
+- Place test fixtures for NPC discovery, detected hostile markers, points of interest, loot, environmental interaction and room-level story events.
+- Ensure the player can move forward and backward through all ordinary connections; any one-way route must be intentional, signposted and tested.
+- Attach story events to physical locations rather than treating every event as a separate room.
+- Use the floor to test exploration choices and navigation, not merely to showcase a busy-looking map.
+
+**Stage C — Implement and validate the shared systems**
+- Render authored physical geometry, rooms, walls, corridors, doors and connections.
+- Apply fog of war to the pre-authored map; reveal only legitimately discovered geometry and information.
+- Derive the player marker from authoritative current location.
+- Show NPC, hostile, loot, hazard and point-of-interest markers only when discovery/detection rules permit.
+- Make the room's complete exit set available to the player, with clear state and explanation for each exit.
+- Validate reachability, return routes, progression paths, locked-route prerequisites, dead ends and staircase accessibility.
+- Persist room state, discovered routes and exploration across save/load/export/import.
+- Keep map viewing and inspection separate from movement and story actions.
+
+**Stage D — Acceptance**
+- A player can explore, retreat, backtrack and choose alternate routes without accidental softlocks.
+- Every room exposes all valid actions and exits for its current state.
+- Every ordinary connection is traversable in both directions.
+- Any intentional one-way transition is communicated before commitment where practical.
+- The map matches the actual navigable floor and never advertises an impossible route.
+- Fog of war, NPC/hostile detection and discovered-object markers match authoritative game state.
+- Required objectives and the staircase are reachable; optional content can be skipped without blocking completion.
+- Save/load, export/import, desktop and mobile tests pass.
+- The owner confirms the floor feels like an exploration game rather than a linear sequence of passages.
+
+**Explicitly deferred:** Full tactical combat, multi-floor campaigns, procedural map generation, production-scale floor content and combat-dependent systems beyond the test fixtures needed to validate map markers.
+
+**Status:** Design first. No implementation scope is approved until #3 is reviewed and explicitly approved.
 
 ### 0.6.0 — Combat and encounter foundation
 
@@ -320,8 +350,8 @@ This register tracks the briefs needed to support the roadmap. A brief should ha
 |---|---|---|
 | Character creation | Character system already implemented; formal issue/reference to be linked or created | Existing foundation; document/verify |
 | Health, defeat and recovery | [#10](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10) | Open — design required |
-| Map and exploration | [#11](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11) | Open — design approval required |
-| Floor framework | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | Open — design discussion |
+| Map and exploration | [#11](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11), [#14](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) | Open — implementation and acceptance outstanding |
+| Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | Primary next design task — not approved for implementation |
 | Combat and encounters | To create | Brief required |
 | Attributes and progression | To create | Brief required |
 | Skills, abilities and spells | To create | Brief required |
