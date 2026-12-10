@@ -1196,33 +1196,6 @@
           },
           "spentText": "You've already checked Tavi's signal. The board has nothing new to report.",
           "timeCostMinutes": 10
-        },
-        {
-          "id": "complete_first_descent",
-          "label": "Complete the First Descent checkpoint",
-          "detail": "You've reached the end of this prototype chapter. Record the checkpoint and finish this test run.",
-          "attemptPolicy": "one_time",
-          "outcomes": {
-            "success": "The checkpoint registers your arrival. The first descent is complete. Whatever waits below can wait for the next build."
-          },
-          "effects": {
-            "success": [
-              {
-                "type": "flag_set",
-                "flag": "first_descent_complete"
-              },
-              {
-                "type": "achievement",
-                "achievementId": "first_descent"
-              },
-              {
-                "type": "event",
-                "name": "The First Descent checkpoint completed"
-              }
-            ]
-          },
-          "spentText": "This checkpoint has already been completed.",
-          "timeCostMinutes": 10
         }
       ],
       "locationId": "observation_room"
@@ -2212,7 +2185,10 @@
           "glyph": "▲",
           "label": "Detected maintenance machine",
           "visibleWhenFlag": "machine_detected",
-          "hideWhenFlag": "machine_defeated"
+          "hideWhenFlags": [
+            "machine_defeated",
+            "machine_evaded"
+          ]
         }
       ],
       "loot": [
