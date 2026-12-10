@@ -17,13 +17,11 @@ The physical floor is authored first. Story passages and events are attached to 
 The plan uses a broad horizontal main route with a northern supply dead end, a southern workshop/service branch and a loop that reconnects to security. The sealed chamber is an optional locked branch; the staircase is the required exit.
 
 ```text
-                                  [SEALED CHAMBER]
-                                         |
+                                                     [SUPPLY]                                             [SEALED]
+                      |                                                  |
 [ARRIVAL] -- [MAINTENANCE] -- [STRANDED CRAWLER] -- [SECURITY] -- [THREAT] -- [OBSERVATION] -- [DESCENT]
-                  |                                      ^                         |
-             [SUPPLY]                                    |                    locked token
-                  |                                      |                         |
-             [WORKSHOP] -- [SERVICE PASSAGE] -- [HAZARD] -+                   [SEALED]
+                  |                                      ^
+             [WORKSHOP] -- [SERVICE PASSAGE] -- [HAZARD]
 ```
 
 The authored map uses room shapes and orthogonal corridor paths. The outline can be seen beneath fog; names, detailed geometry, discovered occupants and points of interest are revealed only when their state permits.
