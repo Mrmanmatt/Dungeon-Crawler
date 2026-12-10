@@ -1,10 +1,10 @@
 {
-  "engineVersion": "0.1.0",
-  "contentVersion": "0.1.0",
+  "engineVersion": "0.6.0",
+  "contentVersion": "0.6.0",
   "publishedFloors": [],
   "developmentFloors": [
     {
-      "id": "floor_01_test",
+      "id": "floor_01_first_descent",
       "path": "data/test-floor/floor.json",
       "status": "development"
     }
