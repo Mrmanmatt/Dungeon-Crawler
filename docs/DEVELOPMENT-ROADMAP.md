@@ -343,6 +343,16 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 ---
 
+### Immediate priority — compact reusable gameplay test floor
+
+The next design/build priority is the compact test floor specified in [Issue #3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3), informed by [Issue #17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17). This takes precedence over starting the combat phase or expanding production floor content.
+
+The floor is intentionally limited in size and complexity, but must provide repeatable test coverage for physical map geometry, fog of war, room exits and backtracking, multiple room actions, NPC interaction, obtainable/useable items, healing consumables, controlled damage/injury and recovery, hostile-detection markers, objectives, staircase progression and save/load persistence.
+
+Use deterministic test fixtures where a complete future system does not yet exist. This does not authorize building full tactical combat, full faction simulation, a multi-floor campaign generator or procedural floor generation as prerequisites. The test floor is a stable regression environment that future gameplay systems can extend.
+
+Design the complete floor blueprint and walk through its routes and test scenarios before implementation. Keep #3 open until the framework and test-floor specification are reviewed and explicitly approved.
+
 ## 5. Design briefs register
 
 This register tracks the briefs needed to support the roadmap. A brief should have a dedicated GitHub issue with decisions, acceptance criteria and dependencies.
