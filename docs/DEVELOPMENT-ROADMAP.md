@@ -1,7 +1,7 @@
 # Dungeon Crawler — Development Roadmap
 
 **Document status:** Active release planning baseline — 0.6.0 exploration test-floor candidate  
-**Current main-branch build:** 0.5.1  
+**Current main-branch build:** 0.6.0 candidate — merged; owner acceptance pending  
 **Next focus:** 0.6.0 compact exploration test floor — implementation candidate; owner acceptance pending  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
@@ -42,7 +42,7 @@ The objective is to establish a reliable, expandable game foundation before inve
 
 ## 3. Current baseline — 0.5.1
 
-The accepted main-branch baseline is **Foundation Prototype 0.5.1**. The 0.6.0 exploration build is being prepared on a feature branch and is not yet accepted or merged.
+The 0.6.0 exploration candidate has been merged into `main` through [PR #20](https://github.com/Mrmanmatt/Dungeon-Crawler/pull/20). The last owner-accepted baseline remains 0.5.1 until desktop/mobile testing of 0.6.0 is confirmed.
 
 ### Existing foundations
 
@@ -428,3 +428,6 @@ Only when these gates are met should multi-floor and multi-map work be proposed 
 
 
 | 2026-12-10 | Started the 0.6.0 compact exploration test-floor candidate. Added authored floor geometry, shared bidirectional navigation, separate physical-location/story-passage state, discovery-gated map markers, repeatable healing and hazard fixtures, and owner acceptance gates. Full combat, collapse timing and randomized floor selection remain deferred. |
+
+
+| 2026-12-10 | PR #20 merged the 0.6.0 compact exploration test-floor candidate into main. Owner desktop/mobile acceptance remains pending; issues #3, #11, #14 and #15 remain open. |
