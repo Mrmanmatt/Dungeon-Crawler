@@ -4,7 +4,7 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.5.0";
+const BUILD_VERSION = "0.5.1";
 const ENGINE_VERSION = "0.5.1";
 
 const $ = s => document.querySelector(s);
@@ -142,7 +142,7 @@ function renderMap(){
   host.querySelectorAll("[data-map-location]").forEach(button=>{
     const id=button.dataset.mapLocation;
     const inspect=()=>{selectedMapLocation=id;renderMap();};
-    button.addEventListener("mouseenter",()=>{if(window.matchMedia("(hover: hover)").matches){selectedMapLocation=id;renderMap();}});
+    button.addEventListener("mouseenter",()=>{if(selectedMapLocation!==id&&window.matchMedia("(hover: hover)").matches){selectedMapLocation=id;renderMap();}});
     button.addEventListener("focus",inspect);
     button.addEventListener("click",inspect);
   });
