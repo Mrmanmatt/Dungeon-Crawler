@@ -141,10 +141,10 @@ function renderMap(){
   host.innerHTML=`<div class="section-kicker">FLOOR 01 · EXPLORATION</div><h2>${escapeHtml(map.title)}</h2><p class="system-note">Explore to uncover rooms. Select a known room to review remembered details; inspecting the map never moves you or advances time.</p><div class="map-scroll"><div class="dungeon-map-spatial" style="width:${width}px;height:${height}px"><svg class="map-routes" viewBox="0 0 ${width} ${height}" aria-hidden="true">${lines.join("")}</svg>${nodes}</div></div>${preview}<div class="map-legend"><span>◆ You</span><span>● NPC</span><span>▲ Detected hostile</span><span>■ Discovered point of interest</span></div><p class="system-note">${known.size} / ${locations.length} locations explored</p>`;
   host.querySelectorAll("[data-map-location]").forEach(button=>{
     const id=button.dataset.mapLocation;
-    const inspect=()=>{selectedMapLocation=id;renderMap();};
-    button.addEventListener("mouseenter",()=>{if(selectedMapLocation!==id&&window.matchMedia("(hover: hover)").matches){selectedMapLocation=id;renderMap();}});
-    button.addEventListener("focus",inspect);
-    button.addEventListener("click",inspect);
+    const inspect=(restoreFocus=false)=>{if(selectedMapLocation!==id){selectedMapLocation=id;renderMap();if(restoreFocus){const next=[...host.querySelectorAll("[data-map-location]")].find(el=>el.dataset.mapLocation===id);next?.focus();}}};
+    button.addEventListener("mouseenter",()=>{if(selectedMapLocation!==id&&window.matchMedia("(hover: hover)").matches)inspect(false);});
+    button.addEventListener("focus",()=>inspect(true));
+    button.addEventListener("click",()=>inspect(false));
   });
   const clear=host.querySelector("[data-map-clear]");if(clear)clear.addEventListener("click",()=>{selectedMapLocation=null;renderMap();});
 }
