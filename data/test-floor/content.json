@@ -137,7 +137,7 @@
             "success": [
               {
                 "type": "item_add",
-                "itemId": "medical_pouch"
+                "itemId": "wire"
               },
               {
                 "type": "achievement",
@@ -249,7 +249,8 @@
           },
           "timeCostMinutes": 10
         }
-      ]
+      ],
+      "locationId": "arrival_chamber"
     },
     "maintenance_corridor": {
       "title": "Maintenance Corridor",
@@ -348,8 +349,8 @@
         },
         {
           "id": "use_wire_bypass",
-          "label": "Bridge the pressure sensor with wire",
-          "detail": "Use the wire to bypass a damaged sensor and open the safe route.",
+          "label": "Mark the pressure sensor for later",
+          "detail": "Record the bypass point without consuming the wire.",
           "requiresItem": "wire",
           "attemptPolicy": "one_time",
           "outcomes": {
@@ -358,21 +359,10 @@
           "effects": {
             "success": [
               {
-                "type": "item_remove",
-                "itemId": "wire"
-              },
-              {
                 "type": "flag_set",
                 "flag": "pressure_bypassed"
-              },
-              {
-                "type": "achievement",
-                "achievementId": "jury_rigged"
               }
             ]
-          },
-          "destinations": {
-            "success": "stranded_crawler"
           },
           "spentText": "The sensor is already bypassed.",
           "timeCostMinutes": 10
@@ -403,7 +393,8 @@
           },
           "timeCostMinutes": 10
         }
-      ]
+      ],
+      "locationId": "maintenance_corridor"
     },
     "stranded_crawler": {
       "title": "The Stranded Crawler",
@@ -625,12 +616,6 @@
           "id": "checkpoint_route",
           "label": "Continue to the security checkpoint",
           "detail": "The checkpoint is just beyond the next bulkhead.",
-          "requiresAnyFlag": [
-            "tavi_freed",
-            "tavi_badge_given",
-            "badge_stolen",
-            "pressure_bypassed"
-          ],
           "attemptPolicy": "unlimited",
           "outcomes": {
             "success": "You move on towards the checkpoint."
@@ -661,7 +646,8 @@
           },
           "timeCostMinutes": 10
         }
-      ]
+      ],
+      "locationId": "stranded_crawler"
     },
     "security_checkpoint": {
       "title": "Security Checkpoint",
@@ -868,7 +854,8 @@
           },
           "timeCostMinutes": 10
         }
-      ]
+      ],
+      "locationId": "security_checkpoint"
     },
     "first_threat": {
       "title": "The Unwelcome Guest",
@@ -1117,7 +1104,8 @@
           ],
           "timeCostMinutes": 10
         }
-      ]
+      ],
+      "locationId": "first_threat"
     },
     "observation_room": {
       "title": "The Observation Room",
@@ -1159,6 +1147,10 @@
             ],
             "partial": [
               {
+                "type": "flag_set",
+                "flag": "broadcast_understood"
+              },
+              {
                 "type": "audience_change",
                 "amount": 5
               },
@@ -1169,13 +1161,18 @@
             ],
             "failure": [
               {
+                "type": "flag_set",
+                "flag": "broadcast_understood"
+              },
+              {
                 "type": "achievement",
                 "achievementId": "first_descent"
               }
             ]
           },
           "spentText": "You've already read the broadcast console. The comments have not improved.",
-          "timeCostMinutes": 10
+          "timeCostMinutes": 10,
+          "passageDestination": "broadcast_console_event"
         },
         {
           "id": "review_tavi_status",
@@ -1199,15 +1196,326 @@
           },
           "spentText": "You've already checked Tavi's signal. The board has nothing new to report.",
           "timeCostMinutes": 10
+        }
+      ],
+      "locationId": "observation_room"
+    },
+    "descent_complete": {
+      "locationId": "descent_complete",
+      "title": "Descent Chamber",
+      "description": "A heavy staircase descends through the centre of the chamber. The route behind you remains open. This test floor ends at the staircase; a later build will connect it to the authored floor library.",
+      "tags": [
+        "Staircase",
+        "Floor completion"
+      ],
+      "actions": [
+        {
+          "id": "descend_staircase",
+          "label": "Use the staircase",
+          "detail": "Record a successful descent from the test floor.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "floor_complete"
+              },
+              {
+                "type": "event",
+                "name": "The crawler descended from the First Descent test floor."
+              }
+            ]
+          },
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        }
+      ]
+    },
+    "supply_alcove": {
+      "locationId": "supply_alcove",
+      "title": "Supply Alcove",
+      "description": "A narrow recess has been converted into a supply cache. Most containers are empty, but a medical case remains sealed beneath a layer of dust. It is an optional detour, not a required stop.",
+      "tags": [
+        "Optional branch",
+        "Healing supplies"
+      ],
+      "actions": [
+        {
+          "id": "search_medical_cache",
+          "label": "Search the medical cache",
+          "detail": "Recover the Compact Medical Pouch.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "medical_pouch"
+              },
+              {
+                "type": "flag_set",
+                "flag": "supply_cache_taken"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "eyes_on_the_floor"
+              }
+            ]
+          },
+          "disableWhenFlag": "supply_cache_taken",
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 10
         },
         {
-          "id": "complete_first_descent",
-          "label": "Complete the First Descent checkpoint",
-          "detail": "You've reached the end of this prototype chapter. Record the checkpoint and finish this test run.",
-          "attemptPolicy": "one_time",
-          "outcomes": {
-            "success": "The checkpoint registers your arrival. The first descent is complete. Whatever waits below can wait for the next build."
+          "id": "inspect_supply_labels",
+          "label": "Read the supply labels",
+          "detail": "Check what the cache was intended to contain.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "supply_labels_read"
+              }
+            ]
           },
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        }
+      ]
+    },
+    "workshop": {
+      "locationId": "workshop",
+      "title": "Maintenance Workshop",
+      "description": "A cramped workshop sits below the main corridor. Tools hang from a perforated wall, and a medical kit is wedged inside a half-open locker. A service passage leaves through the far side.",
+      "tags": [
+        "Optional branch",
+        "Equipment",
+        "Healing supplies"
+      ],
+      "actions": [
+        {
+          "id": "search_workbench",
+          "label": "Search the workbench",
+          "detail": "Look for useful tools and repair materials.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "utility_blade"
+              },
+              {
+                "type": "item_add",
+                "itemId": "wire"
+              },
+              {
+                "type": "flag_set",
+                "flag": "workshop_searched"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "making_progress"
+              }
+            ]
+          },
+          "disableWhenFlag": "workshop_searched",
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 10
+        },
+        {
+          "id": "take_field_kit",
+          "label": "Take the field medical kit",
+          "detail": "Recover a stronger healing consumable.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "field_medkit"
+              },
+              {
+                "type": "flag_set",
+                "flag": "workshop_kit_taken"
+              }
+            ]
+          },
+          "disableWhenFlag": "workshop_kit_taken",
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        },
+        {
+          "id": "inspect_toolboard",
+          "label": "Inspect the toolboard",
+          "detail": "Look for clues about the maintenance route.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "toolboard_inspected"
+              }
+            ]
+          },
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        }
+      ]
+    },
+    "service_passage": {
+      "locationId": "service_passage",
+      "title": "Service Passage",
+      "description": "A low service passage links the workshop to the older hazard-control section. The walls are marked with faded maintenance arrows. The route reconnects with security beyond the hazard chamber.",
+      "tags": [
+        "Alternative route",
+        "Backtracking"
+      ],
+      "actions": [
+        {
+          "id": "inspect_service_panel",
+          "label": "Inspect the service panel",
+          "detail": "Record the maintenance route and its warning.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "service_panel_inspected"
+              }
+            ]
+          },
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        }
+      ]
+    },
+    "hazard_chamber": {
+      "locationId": "hazard_chamber",
+      "title": "Hazard Chamber",
+      "description": "A damaged power conduit hangs across the chamber. Its exposed cable spits blue sparks against a wet floor. The danger is obvious, and the route can be made safe with insulated wire; crossing without disabling it risks injury.",
+      "tags": [
+        "Environmental hazard",
+        "Damage and recovery"
+      ],
+      "actions": [
+        {
+          "id": "inspect_live_cable",
+          "label": "Inspect the exposed cable",
+          "detail": "Identify the hazard before committing to a route.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "hazard_discovered"
+              }
+            ]
+          },
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        },
+        {
+          "id": "disable_live_cable",
+          "label": "Insulate and disable the cable",
+          "detail": "Use insulated wire to make the crossing safe.",
+          "requiresItem": "wire",
+          "effects": {
+            "success": [
+              {
+                "type": "item_remove",
+                "itemId": "wire"
+              },
+              {
+                "type": "flag_set",
+                "flag": "hazard_disabled"
+              },
+              {
+                "type": "achievement",
+                "achievementId": "jury_rigged"
+              }
+            ]
+          },
+          "disableWhenFlag": "hazard_disabled",
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 10
+        },
+        {
+          "id": "cross_live_cable",
+          "label": "Risk the live cable crossing",
+          "detail": "Cross without disabling it. This causes controlled damage.",
+          "effects": {
+            "success": [
+              {
+                "type": "health_change",
+                "amount": -4
+              },
+              {
+                "type": "flag_set",
+                "flag": "hazard_crossed"
+              },
+              {
+                "type": "event",
+                "name": "The exposed cable caused a controlled injury."
+              }
+            ]
+          },
+          "disableWhenFlag": "hazard_disabled",
+          "hideIfFlag": "hazard_crossed",
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        }
+      ]
+    },
+    "sealed_chamber": {
+      "locationId": "sealed_chamber",
+      "title": "Sealed Chamber",
+      "description": "The access token opens a small sealed chamber. Inside, a preservation locker still has power. This is optional content; the staircase does not depend on entering.",
+      "tags": [
+        "Optional reward",
+        "Locked route"
+      ],
+      "actions": [
+        {
+          "id": "search_stasis_locker",
+          "label": "Search the stasis locker",
+          "detail": "Recover the final healing consumable fixture.",
+          "effects": {
+            "success": [
+              {
+                "type": "item_add",
+                "itemId": "recovery_stim"
+              },
+              {
+                "type": "flag_set",
+                "flag": "sealed_cache_taken"
+              }
+            ]
+          },
+          "disableWhenFlag": "sealed_cache_taken",
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 10
+        },
+        {
+          "id": "inspect_chamber",
+          "label": "Inspect the sealed chamber",
+          "detail": "Record the room as explored.",
+          "effects": {
+            "success": [
+              {
+                "type": "flag_set",
+                "flag": "sealed_chamber_inspected"
+              }
+            ]
+          },
+          "attemptPolicy": "one_time",
+          "timeCostMinutes": 5
+        }
+      ]
+    },
+    "broadcast_console_event": {
+      "locationId": "observation_room",
+      "title": "The Broadcast Console",
+      "description": "The console resolves into a record of the dungeon's opening broadcast. The staircase is visible beyond the observation glass, but its lock will not release until this checkpoint is formally recorded.",
+      "tags": [
+        "Story event",
+        "Main objective"
+      ],
+      "actions": [
+        {
+          "id": "complete_first_descent",
+          "label": "Record the First Descent checkpoint",
+          "detail": "Complete the main objective and release the staircase.",
           "effects": {
             "success": [
               {
@@ -1220,29 +1528,22 @@
               },
               {
                 "type": "event",
-                "name": "First Descent checkpoint completed"
+                "name": "The First Descent checkpoint completed"
               }
             ]
           },
-          "destinations": {
-            "success": "descent_complete"
-          },
-          "spentText": "This checkpoint has already been completed.",
+          "attemptPolicy": "one_time",
           "timeCostMinutes": 10
+        },
+        {
+          "id": "return_to_observation",
+          "label": "Return to the observation room",
+          "detail": "Leave the console view without moving to another room.",
+          "passageDestination": "observation_room",
+          "attemptPolicy": "unlimited",
+          "timeCostMinutes": 0
         }
       ]
-    },
-    "descent_complete": {
-      "title": "First Descent — Checkpoint Complete",
-      "description": "The observation room falls quiet as the system records your completion. This is the end of the currently playable prototype chapter, not the end of the dungeon. Your run and its results remain saved in this browser.",
-      "tags": [
-        "Chapter complete",
-        "Checkpoint",
-        "Prototype end"
-      ],
-      "completionTitle": "Chapter complete",
-      "completionText": "You've completed the currently available First Descent content. Your crawler is saved. More dungeon content will arrive in a future build.",
-      "actions": []
     }
   },
   "items": {
@@ -1452,67 +1753,419 @@
   "map": {
     "id": "map_first_descent",
     "title": "The First Descent",
+    "width": 1900,
+    "height": 760,
+    "showOutline": true,
+    "startLocation": "arrival_chamber",
     "locations": [
       {
         "id": "arrival_chamber",
-        "x": 0,
-        "y": 0,
-        "connections": [
-          "maintenance_corridor"
+        "kind": "room",
+        "x": 70,
+        "y": 320,
+        "w": 160,
+        "h": 100,
+        "defaultPassageId": "arrival_chamber",
+        "passageIds": [
+          "arrival_chamber"
         ]
       },
       {
         "id": "maintenance_corridor",
-        "x": 1,
-        "y": 0,
-        "connections": [
-          "arrival_chamber",
-          "stranded_crawler"
+        "kind": "corridor",
+        "x": 320,
+        "y": 320,
+        "w": 190,
+        "h": 100,
+        "defaultPassageId": "maintenance_corridor",
+        "passageIds": [
+          "maintenance_corridor"
+        ]
+      },
+      {
+        "id": "supply_alcove",
+        "kind": "room",
+        "x": 340,
+        "y": 80,
+        "w": 150,
+        "h": 95,
+        "defaultPassageId": "supply_alcove",
+        "passageIds": [
+          "supply_alcove"
+        ],
+        "onEnterFlags": [
+          "supply_cache_discovered"
+        ]
+      },
+      {
+        "id": "workshop",
+        "kind": "room",
+        "x": 320,
+        "y": 560,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "workshop",
+        "passageIds": [
+          "workshop"
+        ],
+        "onEnterFlags": [
+          "workshop_kit_discovered"
         ]
       },
       {
         "id": "stranded_crawler",
-        "x": 2,
-        "y": 0,
-        "connections": [
-          "maintenance_corridor",
-          "security_checkpoint"
+        "kind": "room",
+        "x": 600,
+        "y": 300,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "stranded_crawler",
+        "passageIds": [
+          "stranded_crawler"
+        ],
+        "onEnterFlags": [
+          "tavi_discovered"
+        ]
+      },
+      {
+        "id": "service_passage",
+        "kind": "corridor",
+        "x": 600,
+        "y": 560,
+        "w": 180,
+        "h": 100,
+        "defaultPassageId": "service_passage",
+        "passageIds": [
+          "service_passage"
+        ]
+      },
+      {
+        "id": "hazard_chamber",
+        "kind": "room",
+        "x": 880,
+        "y": 560,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "hazard_chamber",
+        "passageIds": [
+          "hazard_chamber"
+        ],
+        "onEnterFlags": [
+          "hazard_discovered"
         ]
       },
       {
         "id": "security_checkpoint",
-        "x": 2,
-        "y": 1,
-        "connections": [
-          "stranded_crawler",
-          "first_threat"
+        "kind": "room",
+        "x": 880,
+        "y": 300,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "security_checkpoint",
+        "passageIds": [
+          "security_checkpoint"
         ]
       },
       {
         "id": "first_threat",
-        "x": 3,
-        "y": 1,
-        "connections": [
-          "security_checkpoint",
-          "observation_room"
+        "kind": "room",
+        "x": 1160,
+        "y": 300,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "first_threat",
+        "passageIds": [
+          "first_threat"
+        ],
+        "onEnterFlags": [
+          "machine_detected"
         ]
       },
       {
         "id": "observation_room",
-        "x": 4,
-        "y": 1,
-        "connections": [
-          "first_threat",
-          "descent_complete"
+        "kind": "room",
+        "x": 1440,
+        "y": 300,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "observation_room",
+        "passageIds": [
+          "observation_room",
+          "broadcast_console_event"
+        ],
+        "onEnterFlags": [
+          "broadcast_console_discovered",
+          "staircase_discovered"
+        ]
+      },
+      {
+        "id": "sealed_chamber",
+        "kind": "room",
+        "x": 1440,
+        "y": 70,
+        "w": 180,
+        "h": 100,
+        "defaultPassageId": "sealed_chamber",
+        "passageIds": [
+          "sealed_chamber"
+        ],
+        "onEnterFlags": [
+          "sealed_cache_discovered"
         ]
       },
       {
         "id": "descent_complete",
-        "x": 5,
-        "y": 1,
-        "connections": [
-          "observation_room"
+        "kind": "room",
+        "x": 1710,
+        "y": 300,
+        "w": 180,
+        "h": 110,
+        "defaultPassageId": "descent_complete",
+        "passageIds": [
+          "descent_complete"
+        ],
+        "onEnterFlags": [
+          "staircase_reached"
         ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "arrival_maintenance",
+        "from": "arrival_chamber",
+        "to": "maintenance_corridor",
+        "label": "Open the main maintenance door",
+        "path": [
+          [
+            230,
+            370
+          ],
+          [
+            320,
+            370
+          ]
+        ],
+        "door": true,
+        "requiresAnyFlags": [
+          "door_open",
+          "door_unlocked",
+          "service_hatch_seen"
+        ],
+        "lockedText": "The door is sealed. Inspect the terminal, force the release or find the service hatch.",
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "maintenance_supply",
+        "from": "maintenance_corridor",
+        "to": "supply_alcove",
+        "label": "Check the northern supply alcove",
+        "path": [
+          [
+            415,
+            320
+          ],
+          [
+            415,
+            175
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "maintenance_workshop",
+        "from": "maintenance_corridor",
+        "to": "workshop",
+        "label": "Explore the lower workshop",
+        "path": [
+          [
+            415,
+            420
+          ],
+          [
+            415,
+            560
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "maintenance_stranded",
+        "from": "maintenance_corridor",
+        "to": "stranded_crawler",
+        "label": "Follow the voice towards the stranded crawler",
+        "path": [
+          [
+            510,
+            370
+          ],
+          [
+            555,
+            370
+          ],
+          [
+            555,
+            355
+          ],
+          [
+            600,
+            355
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "workshop_service",
+        "from": "workshop",
+        "to": "service_passage",
+        "label": "Enter the service passage",
+        "path": [
+          [
+            500,
+            615
+          ],
+          [
+            600,
+            615
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "service_hazard",
+        "from": "service_passage",
+        "to": "hazard_chamber",
+        "label": "Continue into the hazard chamber",
+        "path": [
+          [
+            780,
+            615
+          ],
+          [
+            880,
+            615
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "stranded_security",
+        "from": "stranded_crawler",
+        "to": "security_checkpoint",
+        "label": "Approach the security checkpoint",
+        "path": [
+          [
+            780,
+            355
+          ],
+          [
+            880,
+            355
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "hazard_security",
+        "from": "hazard_chamber",
+        "to": "security_checkpoint",
+        "label": "Take the maintenance loop back to security",
+        "path": [
+          [
+            970,
+            560
+          ],
+          [
+            970,
+            410
+          ]
+        ],
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "security_threat",
+        "from": "security_checkpoint",
+        "to": "first_threat",
+        "label": "Pass through the security bulkhead",
+        "path": [
+          [
+            1060,
+            355
+          ],
+          [
+            1160,
+            355
+          ]
+        ],
+        "door": true,
+        "requiresFlags": [
+          "checkpoint_open"
+        ],
+        "lockedText": "The bulkhead is sealed. Use the badge, bypass the reader, force the release or distract the drone.",
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "threat_observation",
+        "from": "first_threat",
+        "to": "observation_room",
+        "label": "Reach the observation room",
+        "path": [
+          [
+            1340,
+            355
+          ],
+          [
+            1440,
+            355
+          ]
+        ],
+        "requiresAnyFlags": [
+          "machine_defeated",
+          "machine_evaded"
+        ],
+        "lockedText": "The maintenance machine still blocks the route. Disable it or get past it.",
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "observation_sealed",
+        "from": "observation_room",
+        "to": "sealed_chamber",
+        "label": "Open the sealed side chamber",
+        "path": [
+          [
+            1530,
+            300
+          ],
+          [
+            1530,
+            170
+          ]
+        ],
+        "door": true,
+        "requiresItem": "access_token",
+        "lockedText": "The side chamber requires the Maintenance Access Token.",
+        "timeCostMinutes": 5
+      },
+      {
+        "id": "observation_descent",
+        "from": "observation_room",
+        "to": "descent_complete",
+        "label": "Descend the staircase",
+        "path": [
+          [
+            1620,
+            355
+          ],
+          [
+            1710,
+            355
+          ]
+        ],
+        "door": true,
+        "requiresFlags": [
+          "first_descent_complete"
+        ],
+        "lockedText": "The staircase remains sealed until the broadcast checkpoint is completed.",
+        "timeCostMinutes": 5
       }
     ],
     "markers": {
@@ -1520,15 +2173,77 @@
         {
           "id": "tavi",
           "locationId": "stranded_crawler",
-          "visibleWhenFlag": "tavi_freed"
+          "glyph": "●",
+          "label": "Tavi",
+          "visibleWhenFlag": "tavi_discovered"
         }
       ],
-      "hostiles": [],
+      "hostiles": [
+        {
+          "id": "maintenance_machine",
+          "locationId": "first_threat",
+          "glyph": "▲",
+          "label": "Detected maintenance machine",
+          "visibleWhenFlag": "machine_detected",
+          "hideWhenFlags": [
+            "machine_defeated",
+            "machine_evaded"
+          ]
+        }
+      ],
+      "loot": [
+        {
+          "id": "medical_cache",
+          "locationId": "supply_alcove",
+          "glyph": "◆",
+          "label": "Medical supply cache",
+          "visibleWhenFlag": "supply_cache_discovered",
+          "hideWhenFlag": "supply_cache_taken"
+        },
+        {
+          "id": "field_kit",
+          "locationId": "workshop",
+          "glyph": "◆",
+          "label": "Field medical kit",
+          "visibleWhenFlag": "workshop_kit_discovered",
+          "hideWhenFlag": "workshop_kit_taken"
+        },
+        {
+          "id": "stasis_cache",
+          "locationId": "sealed_chamber",
+          "glyph": "◆",
+          "label": "Stasis locker",
+          "visibleWhenFlag": "sealed_cache_discovered",
+          "hideWhenFlag": "sealed_cache_taken"
+        }
+      ],
+      "hazards": [
+        {
+          "id": "live_cable",
+          "locationId": "hazard_chamber",
+          "glyph": "!",
+          "label": "Live cable hazard",
+          "visibleWhenFlag": "hazard_discovered",
+          "hideWhenFlag": "hazard_disabled"
+        }
+      ],
       "pointsOfInterest": [
         {
           "id": "broadcast_console",
           "locationId": "observation_room",
-          "visibleWhenFlag": "broadcast_understood"
+          "glyph": "■",
+          "label": "Broadcast console",
+          "visibleWhenFlag": "broadcast_console_discovered"
+        }
+      ],
+      "stairs": [
+        {
+          "id": "main_staircase",
+          "locationId": "descent_complete",
+          "glyph": "⇩",
+          "label": "Staircase to the next floor",
+          "visibleWhenFlag": "staircase_discovered",
+          "revealInUnexplored": true
         }
       ]
     }
