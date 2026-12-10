@@ -107,7 +107,7 @@ function renderMap(){
   if(!locations.length){host.innerHTML="<h2>Map unavailable</h2>";return;}
   const width=map.width||1800,height=map.height||720;
   const markerGroups=[["npcs","●","npc-marker","NPC"],["hostiles","▲","hostile-marker","Detected hostile"],["loot","◆","loot-marker","Loot"],["hazards","!","hazard-marker","Hazard"],["pointsOfInterest","■","poi-marker","Point of interest"],["stairs","⇩","stairs-marker","Staircase"]];
-  const markerVisible=m=>(!m.visibleWhenFlag||Boolean(state.world.flags[m.visibleWhenFlag]))&&(!m.hideWhenFlag||!state.world.flags[m.hideWhenFlag])&&(!m.requiresAnyFlags||m.requiresAnyFlags.some(f=>state.world.flags[f]));
+  const markerVisible=m=>(!m.visibleWhenFlag||Boolean(state.world.flags[m.visibleWhenFlag]))&&(!m.hideWhenFlag||!state.world.flags[m.hideWhenFlag])&&(!m.hideWhenFlags||!m.hideWhenFlags.some(f=>state.world.flags[f]))&&(!m.requiresAnyFlags||m.requiresAnyFlags.some(f=>state.world.flags[f]));
   const markersFor=id=>markerGroups.flatMap(([key,glyph,cls,label])=>(map.markers?.[key]||[]).filter(m=>m.locationId===id&&markerVisible(m)).map(m=>({...m,glyph:m.glyph||glyph,cls:m.className||cls,label:m.label||label})));
   const roomShapes=locations.map(loc=>{
     const seen=known.has(loc.id),here=loc.id===state.world.currentLocation;
