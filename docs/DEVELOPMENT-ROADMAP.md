@@ -320,6 +320,9 @@ This register tracks the briefs needed to support the roadmap. A brief should ha
 | Character creation | Character system already implemented; formal issue/reference to be linked or created | Existing foundation; document/verify |
 | Health, defeat and recovery | [#10](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10) | Closed — tested scope accepted; consumable verification tracked separately in #15 |
 | Map and exploration | [#11](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11), [#14](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) | Open — implementation and acceptance outstanding |
+| Healing consumable verification | [#15](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/15) | 0.6.0 candidate includes acquisition fixtures; owner browser verification pending |
+| Floor-collapse countdown and resolution | [#18](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/18) | Open — design decisions required; explicitly deferred from 0.6.0 |
+| Authored floor library and campaign sequence | [#19](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/19) | Open — campaign selection design required; explicitly deferred from 0.6.0 |
 | Dungeon rules, floor progression and the Descent | [#17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) | Draft for discussion — full dungeon rules remain open; collapse timing tracked separately in #18 |
 | Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | 0.6.0 candidate implementation; owner acceptance pending |
 | Combat and encounters | To create | Brief required |
