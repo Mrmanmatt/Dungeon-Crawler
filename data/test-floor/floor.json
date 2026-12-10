@@ -1,8 +1,13 @@
 {
   "id": "floor_01_first_descent",
   "name": "The First Descent",
-  "version": "0.5.0",
-  "status": "prototype",
+  "version": "0.6.0",
+  "status": "development",
+  "startLocation": "arrival_chamber",
   "startPassage": "arrival_chamber",
-  "description": "A connected introductory sequence for validating action resolution, character identity, items, NPC relationships, branching routes and persistence."
+  "description": "A compact authored exploration test floor with physical room-and-corridor geography, bidirectional routes, optional branches, a loop, locked progression, NPC and hostile markers, healing supplies, controlled hazard damage and a staircase objective.",
+  "collapse": {
+    "enabled": false,
+    "reason": "Floor-collapse countdown remains a separate design/implementation item tracked by issue #18."
+  }
 }
