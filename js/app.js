@@ -4,12 +4,12 @@ import {createInitialState} from "./state.js";
 import {GameEngine} from "./engine.js";
 
 // Increment BUILD_VERSION for every published patch.
-const BUILD_VERSION = "0.5.1";
-const ENGINE_VERSION = "0.5.1";
+const BUILD_VERSION = "0.6.0";
+const ENGINE_VERSION = "0.6.0";
 
 const $ = s => document.querySelector(s);
 const bus = new EventBus();
-let options, floor, content, state, engine, lastResult=null, achievementTimer=null, selectedMapLocation=null;
+let options, floor, content, state, engine, lastResult=null, achievementTimer=null, selectedMapLocation=null, mapZoom=1;
 bus.on("achievement_unlocked", e => showAchievement(e.payload.achievement));
 
 async function loadData(){
@@ -85,7 +85,9 @@ function renderAll(){
   const clock=document.getElementById("game-clock");if(clock)clock.textContent=`${Math.floor((state.world.gameMinutes||0)/60)}h ${(state.world.gameMinutes||0)%60}m`;
   const recoverButton=document.getElementById("recover-button");if(recoverButton)recoverButton.hidden=!state.character.incapacitated;
   const locMeta=document.getElementById("location-meta"); if(locMeta) locMeta.textContent=`${state.world.visited.length} locations discovered · ${state.world.audience} audience points`;
-  $("#action-list").innerHTML=p.actions.length?p.actions.map(a=>{const status=engine.getActionAvailability(a);return `<button class="action-button" data-action="${a.id}" ${status.available?"":"disabled"}><strong>${escapeHtml(a.label)}</strong><small>${status.available?escapeHtml(a.detail||"Explore this option"):escapeHtml(status.reason)}</small></button>`}).join(""):`<div class="info-card"><h3>${escapeHtml(p.completionTitle||"No further actions")}</h3><p>${escapeHtml(p.completionText||"There are no available actions in this location.")}</p></div>`;
+  const available=engine.availableActions(),roomActions=available.filter(a=>a.type!=="move"),exits=available.filter(a=>a.type==="move");
+  const actionButton=a=>{const status=engine.getActionAvailability(a);return `<button class="action-button ${a.type==="move"?"exit-action":""}" data-action="${escapeHtml(a.id)}" ${status.available?"":"disabled"}><strong>${escapeHtml(a.label)}</strong><small>${status.available?escapeHtml(a.detail||"Explore this option"):escapeHtml(status.reason)}</small></button>`;};
+  $("#action-list").innerHTML=`${roomActions.length?`<div class="action-group"><div class="section-kicker">ROOM ACTIONS</div>${roomActions.map(actionButton).join("")}</div>`:""}${exits.length?`<div class="action-group exit-group"><div class="section-kicker">EXITS & ROUTES</div>${exits.map(actionButton).join("")}</div>`:""}${!roomActions.length&&!exits.length?`<div class="info-card"><h3>${escapeHtml(p.completionTitle||"No further actions")}</h3><p>${escapeHtml(p.completionText||"There are no available actions in this location.")}</p></div>`:""}`;
   $("#event-log").innerHTML=state.world.eventLog.slice(0,5).map(e=>`<div class="log-entry">${escapeHtml(e.text)}</div>`).join("")||'<div class="log-entry">No events yet. Enjoy the silence while it lasts.</div>';
   renderCharacter(); renderInventory(); renderAchievements(); renderJournal(); renderSystem(); renderMap();
   $("#result-panel").hidden=!lastResult;
@@ -101,44 +103,38 @@ function renderMap(){
   const host=$("#view-map");if(!host)return;
   const map=content.map;if(!map){host.innerHTML="<h2>Map unavailable</h2>";return;}
   const record=state.world.mapExploration?.[map.id]||{explored:[]},known=new Set(record.explored||[]);
-  const locations=map.locations||[];
+  const locations=map.locations||[],connections=map.connections||[];
   if(!locations.length){host.innerHTML="<h2>Map unavailable</h2>";return;}
-  const cellW=184,cellH=142,nodeW=148,nodeH=92,pad=24;
-  const maxX=Math.max(...locations.map(x=>x.x)),maxY=Math.max(...locations.map(x=>x.y));
-  const width=pad*2+maxX*cellW+nodeW,height=pad*2+maxY*cellH+nodeH;
-  const byId=new Map(locations.map(x=>[x.id,x]));
-  const lines=[];
-  locations.forEach(loc=>(loc.connections||[]).forEach(targetId=>{
-    const target=byId.get(targetId);if(!target||loc.id.localeCompare(targetId)>0)return;
-    const x1=pad+loc.x*cellW+nodeW/2,y1=pad+loc.y*cellH+nodeH/2;
-    const x2=pad+target.x*cellW+nodeW/2,y2=pad+target.y*cellH+nodeH/2;
-    const visible=known.has(loc.id)&&known.has(targetId);
-    lines.push(`<line class="map-connection ${visible?"known":"faint"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
-  }));
-  const visibleMarker=(marker,locId)=>marker.locationId===locId&&(!marker.visibleWhenFlag||Boolean(state.world.flags[marker.visibleWhenFlag]));
-  const nodes=locations.map(loc=>{
-    const seen=known.has(loc.id),here=loc.id===state.world.currentPassage;
-    const npcs=(map.markers?.npcs||[]).filter(m=>visibleMarker(m,loc.id));
-    const hostiles=(map.markers?.hostiles||[]).filter(m=>visibleMarker(m,loc.id));
-    const pois=(map.markers?.pointsOfInterest||[]).filter(m=>visibleMarker(m,loc.id));
-    const title=seen?(content.passages[loc.id]?.title||"Mapped location"):"Unexplored area";
-    const markers=`${here?'<i class="player-marker" aria-label="You are here">◆</i>':""}${npcs.map(()=>'<i class="npc-marker" aria-label="NPC">●</i>').join("")}${hostiles.map(()=>'<i class="hostile-marker" aria-label="Detected hostile">▲</i>').join("")}${pois.map(()=>'<i class="poi-marker" aria-label="Point of interest">■</i>').join("")}`;
-    const left=pad+loc.x*cellW,top=pad+loc.y*cellH;
-    const selected=selectedMapLocation===loc.id;
-    return seen
-      ? `<button type="button" class="map-location explored ${here?"current":""} ${selected?"selected":""}" data-map-location="${escapeHtml(loc.id)}" style="left:${left}px;top:${top}px" aria-pressed="${selected}" aria-label="${escapeHtml(title)}"><b>${escapeHtml(title)}</b><div class="map-markers">${markers}</div></button>`
-      : `<div class="map-location fogged" style="left:${left}px;top:${top}px" aria-label="Unexplored area"><span>?</span></div>`;
+  const width=map.width||1800,height=map.height||720;
+  const markerGroups=[["npcs","●","npc-marker","NPC"],["hostiles","▲","hostile-marker","Detected hostile"],["loot","◆","loot-marker","Loot"],["hazards","!","hazard-marker","Hazard"],["pointsOfInterest","■","poi-marker","Point of interest"],["stairs","⇩","stairs-marker","Staircase"]];
+  const markerVisible=m=>(!m.visibleWhenFlag||Boolean(state.world.flags[m.visibleWhenFlag]))&&(!m.hideWhenFlag||!state.world.flags[m.hideWhenFlag])&&(!m.requiresAnyFlags||m.requiresAnyFlags.some(f=>state.world.flags[f]));
+  const markersFor=id=>markerGroups.flatMap(([key,glyph,cls,label])=>(map.markers?.[key]||[]).filter(m=>m.locationId===id&&markerVisible(m)).map(m=>({...m,glyph:m.glyph||glyph,cls:m.className||cls,label:m.label||label})));
+  const roomShapes=locations.map(loc=>{
+    const seen=known.has(loc.id),here=loc.id===state.world.currentLocation;
+    return `<rect class="map-room-shape ${seen?"explored":"unknown"} ${here?"current":""} ${loc.kind==="corridor"?"corridor":""}" x="${loc.x}" y="${loc.y}" width="${loc.w}" height="${loc.h}" rx="${loc.kind==="corridor"?8:13}"/>`;
   }).join("");
-  const active=locations.find(x=>x.id===selectedMapLocation&&known.has(x.id))||locations.find(x=>x.id===state.world.currentPassage&&known.has(x.id));
+  const routeLines=connections.map(edge=>{
+    const a=known.has(edge.from),b=known.has(edge.to);if(!(map.showOutline||a||b))return "";
+    const pts=(edge.path||[]).map(p=>p.join(",")).join(" "),availability=engine.getConnectionAvailability(edge);
+    const stateClass=a&&b?"known":a||b?"hinted":"unknown",locked=!availability.available,mid=(edge.path||[])[Math.floor((edge.path||[]).length/2)]||[0,0];
+    return `<polyline class="map-connection ${stateClass} ${locked?"locked":""}" points="${pts}"/>${edge.door?`<circle class="map-door ${locked?"locked":""}" cx="${mid[0]}" cy="${mid[1]}" r="7"/>`:""}`;
+  }).join("");
+  const roomButtons=locations.filter(loc=>known.has(loc.id)).map(loc=>{
+    const here=loc.id===state.world.currentLocation,selected=selectedMapLocation===loc.id;
+    const passageId=loc.defaultPassageId||loc.passageIds?.[0]||loc.id,title=content.passages[passageId]?.title||loc.mapLabel||"Mapped location";
+    const markerHtml=markersFor(loc.id).map(m=>`<i class="${m.cls}" title="${escapeHtml(m.label)}" aria-label="${escapeHtml(m.label)}">${m.glyph}</i>`).join("");
+    return `<button type="button" class="map-location explored ${here?"current":""} ${selected?"selected":""} ${loc.kind==="corridor"?"corridor":""}" data-map-location="${escapeHtml(loc.id)}" style="left:${loc.x}px;top:${loc.y}px;width:${loc.w}px;height:${loc.h}px" aria-pressed="${selected}" aria-label="${escapeHtml(title)}"><b>${escapeHtml(title)}</b><div class="map-markers">${here?'<i class="player-marker" aria-label="You are here">◆</i>':""}${markerHtml}</div></button>`;
+  }).join("");
+  const remoteMarkers=locations.filter(loc=>!known.has(loc.id)).flatMap(loc=>markersFor(loc.id).filter(m=>m.revealInUnexplored).map(m=>`<div class="map-remote-marker ${m.cls}" style="left:${loc.x+loc.w/2-12}px;top:${loc.y+loc.h/2-12}px" title="${escapeHtml(m.label)}" aria-label="${escapeHtml(m.label)}">${m.glyph}</div>`)).join("");
+  const active=locations.find(x=>x.id===selectedMapLocation&&known.has(x.id))||locations.find(x=>x.id===state.world.currentLocation&&known.has(x.id));
   const preview=active?(()=>{
-    const title=content.passages[active.id]?.title||"Mapped location";
-    const npcCount=(map.markers?.npcs||[]).filter(m=>visibleMarker(m,active.id)).length;
-    const hostileCount=(map.markers?.hostiles||[]).filter(m=>visibleMarker(m,active.id)).length;
-    const poiCount=(map.markers?.pointsOfInterest||[]).filter(m=>visibleMarker(m,active.id)).length;
-    const details=[active.id===state.world.currentPassage?"Your current location":"Previously explored",npcCount? `${npcCount} known NPC${npcCount===1?"":"s"}`:null,hostileCount?`${hostileCount} detected hostile${hostileCount===1?"":"s"}`:null,poiCount?`${poiCount} discovered point of interest${poiCount===1?"":"s"}`:null].filter(Boolean);
-    return `<div class="map-preview"><div><div class="section-kicker">LOCATION DETAILS</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(content.passages[active.id]?.description||"No further details have been recorded.")}</p><small>${escapeHtml(details.join(" · "))}</small></div><button type="button" class="map-preview-close" data-map-clear aria-label="Close location preview">×</button></div>`;
-  })():'<div class="map-preview map-preview-empty">Select an explored location to inspect what you know about it. Unknown areas remain concealed.</div>';
-  host.innerHTML=`<div class="section-kicker">FLOOR 01 · EXPLORATION</div><h2>${escapeHtml(map.title)}</h2><p class="system-note">Explore to uncover rooms. Select a known room to review remembered details; inspecting the map never moves you or advances time.</p><div class="map-scroll"><div class="dungeon-map-spatial" style="width:${width}px;height:${height}px"><svg class="map-routes" viewBox="0 0 ${width} ${height}" aria-hidden="true">${lines.join("")}</svg>${nodes}</div></div>${preview}<div class="map-legend"><span>◆ You</span><span>● NPC</span><span>▲ Detected hostile</span><span>■ Discovered point of interest</span></div><p class="system-note">${known.size} / ${locations.length} locations explored</p>`;
+    const passageId=active.defaultPassageId||active.passageIds?.[0]||active.id,title=content.passages[passageId]?.title||active.mapLabel||"Mapped location";
+    const currentPassage=content.passages[state.world.currentPassage],description=state.world.currentLocation===active.id&&currentPassage?.locationId===active.id?currentPassage.description:content.passages[passageId]?.description;
+    const markers=markersFor(active.id),details=[active.id===state.world.currentLocation?"Your current location":"Previously explored",...markers.map(m=>m.label)];
+    return `<div class="map-preview"><div><div class="section-kicker">LOCATION DETAILS</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description||"No further details have been recorded.")}</p><small>${escapeHtml(details.join(" · "))}</small></div><button type="button" class="map-preview-close" data-map-clear aria-label="Close location preview">×</button></div>`;
+  })():'<div class="map-preview map-preview-empty">Select an explored location to inspect what you know. Unknown rooms retain their fogged labels and occupants.</div>';
+  const stageWidth=Math.ceil(width*mapZoom),stageHeight=Math.ceil(height*mapZoom);
+  host.innerHTML=`<div class="section-kicker">FLOOR 01 · EXPLORATION</div><h2>${escapeHtml(map.title)}</h2><p class="system-note">The faint outline is the authored floor plan. Room details, routes and occupants become clearer as you explore. Map inspection never moves you or advances time.</p><div class="map-toolbar"><span>${known.size} / ${locations.length} locations explored</span><div><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset" aria-label="Reset zoom">${Math.round(mapZoom*100)}%</button><button type="button" data-map-zoom="in" aria-label="Zoom in">+</button></div></div><div class="map-scroll"><div class="map-stage" style="width:${stageWidth}px;height:${stageHeight}px"><div class="dungeon-map-spatial" style="width:${width}px;height:${height}px;transform:scale(${mapZoom})"><svg class="map-routes" viewBox="0 0 ${width} ${height}" role="img" aria-label="Physical floor plan showing explored rooms and concealed areas">${routeLines}${roomShapes}</svg>${roomButtons}${remoteMarkers}</div></div></div>${preview}<div class="map-legend"><span>◆ You</span><span>● NPC</span><span>▲ Detected hostile</span><span>◆ Loot</span><span>! Hazard</span><span>■ Point of interest</span><span>⇩ Staircase</span></div>`;
   host.querySelectorAll("[data-map-location]").forEach(button=>{
     const id=button.dataset.mapLocation;
     const inspect=(restoreFocus=false)=>{if(selectedMapLocation!==id){selectedMapLocation=id;renderMap();if(restoreFocus){const next=[...host.querySelectorAll("[data-map-location]")].find(el=>el.dataset.mapLocation===id);next?.focus();}}};
@@ -146,6 +142,9 @@ function renderMap(){
     button.addEventListener("focus",()=>inspect(true));
     button.addEventListener("click",()=>inspect(false));
   });
+  host.querySelectorAll("[data-map-zoom]").forEach(button=>button.addEventListener("click",()=>{
+    const mode=button.dataset.mapZoom;mapZoom=mode==="reset"?1:Math.max(.65,Math.min(1.6,mapZoom+(mode==="in"?.15:-.15)));renderMap();
+  }));
   const clear=host.querySelector("[data-map-clear]");if(clear)clear.addEventListener("click",()=>{selectedMapLocation=null;renderMap();});
 }
 function renderCharacter(){
@@ -182,7 +181,8 @@ function renderSystem(){
 function bindActions(){
   document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{
     try{
-      lastResult=engine.performAction(b.dataset.action);
+      const result=engine.performAction(b.dataset.action);
+      lastResult=result.movement?null:result;
       saveGame();renderAll();
     }catch(e){toast(e.message)}
   }));
