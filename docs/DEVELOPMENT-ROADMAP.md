@@ -69,9 +69,7 @@ The repository README identifies **Foundation Prototype 0.5.0** as the current b
 ### Open issues currently relevant to the roadmap
 
 - [Issue #3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3)
-- [Issue #10 — Rebalance health, define zero-HP defeat and add recovery](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10)
 - [Issue #11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11)
-- [Issue #12 — Establish version roadmap and foundation-first release gates](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/12)
 - [Issue #14 — Make the dungeon map feel spatial and interactive](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) — reopened for acceptance and floor-geography work
 - [Issue #15 — Verify healing consumables through an accessible test scenario](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/15)
 
@@ -176,7 +174,9 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Status:** Design first. No implementation scope is approved until #3 is reviewed and explicitly approved.
 
-### 0.6.0 — Combat and encounter foundation
+### Later phase — Combat and encounter foundation (proposed 0.6.0)
+
+**Entry gate:** Do not begin this phase until the floor framework and exploration test floor have passed the acceptance gate above. Minimal authored encounter fixtures may be used earlier only to validate map markers; this is not approval to implement full combat.
 
 **Purpose:** Establish a reliable, testable encounter and combat engine before adding combat-heavy content.
 
@@ -349,7 +349,7 @@ This register tracks the briefs needed to support the roadmap. A brief should ha
 | Design area | GitHub record | Status |
 |---|---|---|
 | Character creation | Character system already implemented; formal issue/reference to be linked or created | Existing foundation; document/verify |
-| Health, defeat and recovery | [#10](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10) | Open — design required |
+| Health, defeat and recovery | [#10](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10) | Closed — tested scope accepted; consumable verification tracked separately in #15 |
 | Map and exploration | [#11](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11), [#14](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) | Open — implementation and acceptance outstanding |
 | Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | Primary next design task — not approved for implementation |
 | Combat and encounters | To create | Brief required |
