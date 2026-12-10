@@ -68,7 +68,7 @@ export class GameEngine {
   const check=action.check?rollCheck(action.check,this.state.character):{outcome:"success",total:0,die:0,difficulty:0,attributeModifier:0,skillRank:0},outcome=check.outcome;
   const destination=action.destinations?.[outcome]||action.destinations?.[outcome==="critical_success"?"success":outcome==="critical_failure"?"failure":outcome]||action.destination;
   const passageDestination=action.passageDestinations?.[outcome]||action.passageDestinations?.[outcome==="critical_success"?"success":outcome==="critical_failure"?"failure":outcome]||action.passageDestination;
-  if(destination&&!this.getConnection(this.state.world.currentLocation,destination))throw new Error("That action points to a location that is not physically connected.");
+  if(destination&&destination!==this.state.world.currentLocation&&!this.getConnection(this.state.world.currentLocation,destination))throw new Error("That action points to a location that is not physically connected.");
   if(passageDestination){const target=this.content.passages[passageDestination];if(!target||(target.locationId||passageDestination)!==this.state.world.currentLocation)throw new Error("That story passage is not part of this location.");}
   this.state.world.actionAttempts[key]=attempts+1;
   const text=action.outcomes?.[outcome]||action.outcomes?.[outcome==="critical_success"?"success":outcome==="critical_failure"?"failure":outcome]||action[outcome]||action.success||"You complete the action.";
