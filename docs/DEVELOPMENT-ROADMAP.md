@@ -141,7 +141,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Acceptance gate:** Owner-led desktop and mobile testing must confirm map geometry, fog, all exits, backtracking, locked-route reasons, markers, NPC state, healing, injury/recovery, staircase progression and save/load/export/import. Keep #3, #11, #14 and #15 open until confirmed.
 
-**Status:** Candidate implementation on `feature/0.6.0-exploration-test-floor`; not merged or accepted.
+**Status:** Candidate implementation in [draft PR #20](https://github.com/Mrmanmatt/Dungeon-Crawler/pull/20); not merged or accepted.
  
 ### Later phase — Combat and encounter foundation (proposed 0.7.0 or later)
 
