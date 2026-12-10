@@ -1,12 +1,12 @@
-# Dungeon Crawler — Foundation Prototype 0.5.0
+# Dungeon Crawler — Foundation Prototype 0.5.1
 
 **Live prototype:** https://mrmanmatt.github.io/Dungeon-Crawler/
 
 A mobile-first, browser-based dungeon crawler prototype. This is an evolving systems foundation rather than a finished or balanced game.
 
 ## Current build
-- **Build:** 0.5.0 — survival and navigation foundation
-- **Engine:** 0.5.0
+- **Build:** 0.5.1 — map and exploration refinement
+- **Engine:** 0.5.1
 - **Content:** First Descent 0.5.0
 - **Save schema:** 1 (unchanged)
 
@@ -21,7 +21,7 @@ A mobile-first, browser-based dungeon crawler prototype. This is an evolving sys
 - Attribute-derived maximum health for new characters (base 24 HP; Endurance adjusts by 3 HP per point from 5; minimum 12).
 - In-game clock, 1 HP passive recovery per in-game hour, one-hour resting and incapacitation recovery.
 - Healing consumables: 5 HP medical pouch, 10 HP field kit and 50% maximum-HP recovery stim.
-- Spatial First Descent map with fogged unexplored rooms, persistent exploration and discovered NPC / point-of-interest markers.
+- Spatial First Descent map with connected room layout, fogged unexplored areas, persistent exploration and hover/tap inspection previews for discovered rooms.
 - Local browser saves, manual save, JSON export/import and reset.
 
 ## Character creation options
@@ -40,7 +40,8 @@ Progress is stored in the current browser/device. Export a JSON backup before cl
 ## Known prototype limitations
 - This is an architecture and gameplay test, not balanced final gameplay.
 - The First Descent is a small test floor, not the full dungeon. The new checkpoint clearly marks the end of currently available content.
-- Full tactical combat, active enemy entities / live detection simulation, faction progression, sponsors and later class specialisations are not yet implemented.
+- Full tactical combat and active enemy entities / live detection simulation are not yet implemented; hostile map markers cannot be meaningfully exercised until detected hostile entities are authored. NPC markers appear only after the relevant NPC discovery flag is set.
+- The First Descent remains a deliberately small, mostly linear test floor. Issue #14 tracks further level-design and exploration improvements.
 - The announcer uses authored messages and does not call a live AI service.
 - Saves are local to one browser/device unless exported and imported manually.
 
@@ -58,10 +59,13 @@ Progress is stored in the current browser/device. Export a JSON backup before cl
 The canonical version plan and foundation-first release gates are maintained in [docs/DEVELOPMENT-ROADMAP.md](docs/DEVELOPMENT-ROADMAP.md). Design decisions and approved work are tracked through GitHub Issues; only explicitly approved issues assigned to an agreed version are implementation scope. Features are developed on branches, reviewed through pull requests, and tested before merging. Each release updates this README, with supporting records stored in `docs/release-notes/` and `docs/test-plans/`. Unreleased or spoiler-sensitive content must not be placed in the public Pages repository.
 
 ## Release documentation
+- [0.5.1 Release Notes](docs/release-notes/RELEASE-NOTES-0.5.1.md)
+- [0.5.1 Test Plan](docs/test-plans/TEST-PLAN-0.5.1.md)
 - [0.5.0 Release Notes](docs/release-notes/RELEASE-NOTES-0.5.0.md)
 - [0.5.0 Test Plan](docs/test-plans/TEST-PLAN-0.5.0.md)
 
 ## Release history
+- **0.5.1:** Map and exploration refinement — connected spatial map rendering and discovered-room inspection previews.
 - **0.5.0:** Survival and navigation foundation — derived health, in-game recovery, healing consumables, incapacitation and persistent First Descent map exploration.
 - **0.4.2:** Fixed application/engine state desynchronisation after saves; restored inventory, health, achievement, journal, audience and event-feed updates; added an explicit First Descent completion checkpoint.
 - **0.4.1:** Fixed a JavaScript syntax error in state initialisation that prevented the application module from loading.
