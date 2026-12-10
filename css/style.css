@@ -18,3 +18,21 @@
 
 .map-scroll{overflow:auto;background:#17191d;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}.dungeon-map{display:grid;gap:12px;min-width:max-content}.map-location{min-width:110px;min-height:90px;border:1px solid #59606b;border-radius:9px;padding:9px;background:#242a31;display:flex;flex-direction:column;justify-content:space-between;font-size:10px}.map-location.fogged{background:#191c21;border-style:dashed;color:#626873}.map-location.current{border:2px solid var(--accent)}.map-markers{display:flex;gap:7px;justify-content:flex-end}.player-marker,.npc-marker,.poi-marker{font-style:normal;font-size:14px}.player-marker{color:var(--accent)}.npc-marker{color:#fff}.poi-marker{color:#aab0b8}.map-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:11px;color:var(--muted)}@media(max-width:700px){.map-scroll{padding:9px}.dungeon-map{gap:8px}}
 .hostile-marker{font-style:normal;color:#fff;background:#b63d35;border-radius:50%;padding:1px 4px}
+/* Spatial map refinement 0.5.1 */
+.map-scroll{overflow:auto;overscroll-behavior:contain}
+.dungeon-map-spatial{position:relative;min-width:max-content}
+.map-routes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map-connection{stroke:#727984;stroke-width:4;stroke-linecap:round;opacity:.78}
+.map-connection.faint{stroke:#414751;stroke-dasharray:7 8;stroke-width:3;opacity:.65}
+.map-location{position:absolute;width:148px;height:92px;z-index:1;text-align:left}
+.map-location b{font-size:11px;line-height:1.25}
+.map-location.fogged{justify-content:flex-start;cursor:default}
+.map-location.selected,.map-location:hover,.map-location:focus-visible{border-color:var(--accent2);outline:none;box-shadow:0 0 0 2px #e8a33b30}
+.hostile-marker{font-style:normal;color:#ffaaa1;background:#9e3029;border-radius:50%;padding:1px 4px}
+.map-preview{display:flex;justify-content:space-between;gap:16px;margin-top:12px;padding:15px 17px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.map-preview h3{font:700 20px "Barlow Condensed";text-transform:uppercase;margin:4px 0}
+.map-preview p{font-size:12px;color:#d0cec8;white-space:pre-line;margin:5px 0 8px}
+.map-preview small{font-size:10px;color:var(--accent2)}
+.map-preview-empty{font-size:11px;color:var(--muted)}
+.map-preview-close{align-self:flex-start;background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1}
+@media(max-width:700px){.map-location{width:138px;height:88px}.map-preview{padding:12px}}

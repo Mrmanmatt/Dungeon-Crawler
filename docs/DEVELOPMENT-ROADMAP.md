@@ -1,10 +1,11 @@
 # Dungeon Crawler — Development Roadmap
 
-**Document status:** Active release planning baseline — 0.5.0 candidate in review  
-**Current repository build:** 0.5.0  
+**Document status:** Active release planning baseline — 0.5.1 map refinement in development  
+**Current main-branch build:** 0.5.0  
+**Next candidate:** 0.5.1  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
-**Last reviewed:** 2026-12-09
+**Last reviewed:** 2026-12-10
 
 > This roadmap is a sequencing plan, not automatic implementation approval. A feature enters a build only when its design is agreed, its GitHub issue is explicitly approved, dependencies are understood, and version scope is confirmed.
 
@@ -71,6 +72,8 @@ The repository README identifies **Foundation Prototype 0.5.0** as the current b
 - [Issue #10 — Rebalance health, define zero-HP defeat and add recovery](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10)
 - [Issue #11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11)
 - [Issue #12 — Establish version roadmap and foundation-first release gates](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/12)
+- [Issue #14 — Make the dungeon map feel spatial and interactive](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14)
+- [Issue #15 — Verify healing consumables through an accessible test scenario](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/15)
 
 ---
 
@@ -107,9 +110,41 @@ The version plan deliberately prioritises systems over content. The exact groupi
 - Mobile and desktop UX is verified.
 - Existing 0.4.2 functionality passes regression testing.
 
-**Status:** Implemented in 0.5.0; PR #13 has been merged. Browser testing and acceptance status should be recorded against the release test plan.
+**Status:** Implemented in 0.5.0; PR #13 merged. Owner acceptance testing passed for the tested health/recovery, map exploration, save and core gameplay checks. Healing consumables were not exercised because the test floor does not currently provide them. NPC/hostile map marker testing was not passed: only the player marker appeared. #10 is accepted with the consumable-test caveat; #11 remains open for marker verification/fix.
 
 **Release records:** [0.5.0 release notes](release-notes/RELEASE-NOTES-0.5.0.md) · [0.5.0 test plan](test-plans/TEST-PLAN-0.5.0.md)
+
+### 0.5.1 — Map and exploration refinement
+
+**Purpose:** Improve the existing map's spatial readability and make discovered locations useful to inspect, without replacing fog-of-war or adding unverified enemy simulation.
+
+**Approved implementation scope**
+- Replace the room-card grid appearance with a connected spatial map using authored location coordinates and connections.
+- Show known routes distinctly from faint, unconfirmed connections.
+- Add desktop hover/focus and touch tap inspection for explored locations.
+- Preview only information already discovered; unknown rooms remain anonymous.
+- Make it explicit that map inspection does not move the crawler or advance time.
+- Preserve map exploration and save schema compatibility.
+- Clarify NPC marker discovery conditions and record the hostile-marker limitation until active hostile entities/detection are authored.
+
+**Explicitly out of scope**
+- Full tactical combat, enemy AI or live detection simulation.
+- Arbitrary map travel or movement by selecting a room.
+- A full rewrite of First Descent narrative geography.
+- Multiple floors, procedural maps or map editing tools.
+
+**Exit gate**
+- Spatial connections match authored map data.
+- Hover, focus and tap inspection work without changing game state or time.
+- Hidden location names, descriptions and occupants remain concealed.
+- Player, NPC and point-of-interest markers follow discovery rules.
+- Hostile marker behaviour is tested when a detected hostile entity exists; otherwise this limitation is explicitly recorded.
+- Existing exploration and save/load behaviour remains intact.
+- Mobile and desktop presentation is accepted by the project owner.
+
+**Status:** In development on `feature/map-refinement-0.5.1`.
+
+**Release records:** [0.5.1 release notes](release-notes/RELEASE-NOTES-0.5.1.md) · [0.5.1 test plan](test-plans/TEST-PLAN-0.5.1.md)
 
 ### 0.6.0 — Combat and encounter foundation
 
