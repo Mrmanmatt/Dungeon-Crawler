@@ -1,6 +1,6 @@
 # Dungeon Crawler — Foundation Prototype 0.6.0
 
-**Live prototype:** https://mrmanmatt.github.io/Dungeon-Crawler/
+**Published prototype (main branch, 0.5.1):** https://mrmanmatt.github.io/Dungeon-Crawler/
 
 A mobile-first, browser-based dungeon crawler prototype. This is an evolving systems foundation rather than a finished or balanced game.
 
@@ -67,6 +67,7 @@ The canonical version plan and foundation-first release gates are maintained in 
 ## Release documentation
 - [0.6.0 Candidate Release Notes](docs/release-notes/RELEASE-NOTES-0.6.0.md)
 - [0.5.1 Test Plan](docs/test-plans/TEST-PLAN-0.5.1.md)
+- [0.6.0 Test Plan](docs/test-plans/TEST-PLAN-0.6.0.md)
 - [0.6.0 Floor Blueprint](docs/floor-blueprints/FLOOR-01-TEST-FLOOR-0.6.0.md)
 - [0.5.0 Release Notes](docs/release-notes/RELEASE-NOTES-0.5.0.md)
 - [0.5.0 Test Plan](docs/test-plans/TEST-PLAN-0.5.0.md)
