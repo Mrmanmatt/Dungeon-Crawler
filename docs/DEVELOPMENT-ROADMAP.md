@@ -68,7 +68,8 @@ The accepted main-branch baseline is **Foundation Prototype 0.5.1**. The 0.6.0 e
 
 ### Open issues currently relevant to the roadmap
 
-- [Issue #17 — Dungeon rules, floor progression and the Descent](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) — overarching dungeon purpose, governing rules, staircases, bosses and collapse; draft for discussion, not approved for implementation.\n- [Issue #3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3)
+- [Issue #17 — Dungeon rules, floor progression and the Descent](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) — overarching dungeon purpose, governing rules, staircases, bosses and collapse; draft for discussion; the 0.6.0 floor uses only the agreed test-floor staircase gate, while collapse timing remains deferred to #18.
+- [Issue #3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3)
 - [Issue #11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11)
 - [Issue #14 — Make the dungeon map feel spatial and interactive](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) — reopened for acceptance and floor-geography work
 - [Issue #15 — Verify healing consumables through an accessible test scenario](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/15)
@@ -319,7 +320,8 @@ This register tracks the briefs needed to support the roadmap. A brief should ha
 | Character creation | Character system already implemented; formal issue/reference to be linked or created | Existing foundation; document/verify |
 | Health, defeat and recovery | [#10](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10) | Closed — tested scope accepted; consumable verification tracked separately in #15 |
 | Map and exploration | [#11](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11), [#14](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) | Open — implementation and acceptance outstanding |
-| Dungeon rules, floor progression and the Descent | [#17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) | Draft for discussion — foundational dependency of #3; design decisions outstanding |\n| Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | 0.6.0 candidate implementation; owner acceptance pending |
+| Dungeon rules, floor progression and the Descent | [#17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) | Draft for discussion — full dungeon rules remain open; collapse timing tracked separately in #18 |
+| Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | 0.6.0 candidate implementation; owner acceptance pending |
 | Combat and encounters | To create | Brief required |
 | Attributes and progression | To create | Brief required |
 | Skills, abilities and spells | To create | Brief required |
@@ -421,7 +423,8 @@ Only when these gates are met should multi-floor and multi-map work be proposed 
 
 | Date | Change |
 |---|---|
-| 2026-12-09 | Initial roadmap created from the 0.4.2 baseline. Proposed 0.5.0–1.0.0 foundation sequence and deferred multi-floor expansion gate. |\n| 2026-12-10 | Added Issue #17 as the overarching dungeon rules and progression brief, and recorded it as a design dependency before finalising the floor framework in #3. The brief remains under discussion and is not implementation approval. |
+| 2026-12-09 | Initial roadmap created from the 0.4.2 baseline. Proposed 0.5.0–1.0.0 foundation sequence and deferred multi-floor expansion gate. |
+| 2026-12-10 | Added Issue #17 as the overarching dungeon rules and progression brief, and recorded it as a design dependency before finalising the floor framework in #3. The brief remains under discussion and is not implementation approval. |
 
 
 | 2026-12-10 | Started the 0.6.0 compact exploration test-floor candidate. Added authored floor geometry, shared bidirectional navigation, separate physical-location/story-passage state, discovery-gated map markers, repeatable healing and hazard fixtures, and owner acceptance gates. Full combat, collapse timing and randomized floor selection remain deferred. |
