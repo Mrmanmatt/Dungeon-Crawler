@@ -1,8 +1,8 @@
 # Dungeon Crawler — Development Roadmap
 
-**Document status:** Active release planning baseline — floor architecture and exploration test-floor design  
+**Document status:** Active release planning baseline — 0.6.0 exploration test-floor candidate  
 **Current main-branch build:** 0.5.1  
-**Next focus:** Floor framework and exploration test floor (version allocation pending design approval)  
+**Next focus:** 0.6.0 compact exploration test floor — implementation candidate; owner acceptance pending  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
 **Last reviewed:** 2026-12-10
@@ -40,9 +40,9 @@ The objective is to establish a reliable, expandable game foundation before inve
 - A pull request must reference the issue(s) it implements. An issue is closed only after testing and acceptance.
 - Version numbers and groupings below remain provisional until the relevant issues are approved and the version scope is agreed.
 
-## 3. Current baseline — 0.5.0
+## 3. Current baseline — 0.5.1
 
-The repository README identifies **Foundation Prototype 0.5.0** as the current build.
+The accepted main-branch baseline is **Foundation Prototype 0.5.1**. The 0.6.0 exploration build is being prepared on a feature branch and is not yet accepted or merged.
 
 ### Existing foundations
 
@@ -122,59 +122,26 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Release records:** [0.5.1 release notes](release-notes/RELEASE-NOTES-0.5.1.md) · [0.5.1 test plan](test-plans/TEST-PLAN-0.5.1.md)
 
-### Next focus — Floor framework and exploration test floor (version allocation pending)
+### 0.6.0 — Compact reusable exploration test floor (candidate)
 
-**Purpose:** Establish the physical floor, navigation and room-interaction foundations together, then prove them through one deliberately authored test floor. Do not proceed to the combat foundation or add production-scale floor content until this work is designed, implemented and accepted.
+**Purpose:** Establish the physical floor, navigation and room-interaction foundations together, then prove them through one deliberately authored test floor. This takes precedence over the combat phase and production floor content.
 
-**Design authority and dependencies**
-- [#17 — Dungeon rules, floor progression and the Descent](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) establishes the overarching dungeon purpose, rules and progression model. Review and agree this framework before finalising #3. It remains a draft and is not implementation approval.
-- [#3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) is the primary floor-design issue and must be completed and approved.
-- [#11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11) supplies visibility, discovery, marker and persistence requirements.
-- [#14 — Spatial and interactive map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) supplies cartographic and map-interaction requirements.
-- Room navigation is mandatory: every room exposes all valid exits, supports backtracking by default, and communicates deliberate one-way or blocked routes.
+**Implementation candidate**
+- Authored 12-location physical plan with room/corridor geometry, main route, optional branches, a dead end, a reconnection loop, a locked optional chamber and a staircase.
+- One authoritative connection graph drives both map route geometry and movement actions. Ordinary connections are bidirectional; locked routes remain visible with reasons.
+- Room actions and exits are presented together. Physical location and story passage are separate; the Observation Room contains two passages without moving the player.
+- Full floor outline with fog-of-war, explored geometry, map inspection, zoom/scroll and discovery-gated player, NPC, hostile, loot, hazard, point-of-interest and staircase markers.
+- Repeatable fixtures for Tavi, hostile detection, all three existing healing consumables, controlled hazard damage, safe wire bypass, objective gating and staircase completion.
+- Schema-1 save compatibility through a physical-location default for legacy saves.
 
-**Stage A — Agree the floor framework**
-- Define floor identity, regions, physical geography, room/corridor/door geometry and stable IDs.
-- Separate physical locations from story passages and events; multiple passages may share one room, and events may occur in corridors or other spaces.
-- Define bidirectional connections, with explicit exceptions for intentional one-way transitions.
-- Define room interaction categories: inspect, search, talk, use objects/items, solve, encounter and move through exits.
-- Define how exits are displayed, including locked, blocked, undiscovered and currently available routes, with clear reasons.
-- Define objectives, optional branches, secrets, rewards, NPCs, threats and floor completion.
-- Define authoritative state, exploration visibility, entity discovery, save persistence and content validation.
+**Non-goals:** Full tactical combat, floor-collapse countdown, randomized authored-floor selection, procedural generation, production-scale floor content and multi-floor transitions. Collapse timing remains governed by #18; authored floor selection remains governed by #19.
 
-**Stage B — Author one complete test floor**
-- Draw and approve the entire physical floor before writing its story sequence.
-- Include a start and final staircase, a main route, multiple optional branches, at least one loop/reconnection, deliberate dead ends with a purpose, locked/blocked routes and discoverable shortcuts.
-- Place test fixtures for NPC discovery, detected hostile markers, points of interest, loot, environmental interaction and room-level story events.
-- Ensure the player can move forward and backward through all ordinary connections; any one-way route must be intentional, signposted and tested.
-- Attach story events to physical locations rather than treating every event as a separate room.
-- Use the floor to test exploration choices and navigation, not merely to showcase a busy-looking map.
+**Release records:** [0.6.0 candidate release notes](release-notes/RELEASE-NOTES-0.6.0.md) · [0.6.0 test plan](test-plans/TEST-PLAN-0.6.0.md) · [0.6.0 floor blueprint](floor-blueprints/FLOOR-01-TEST-FLOOR-0.6.0.md)
 
-**Stage C — Implement and validate the shared systems**
-- Render authored physical geometry, rooms, walls, corridors, doors and connections.
-- Apply fog of war to the pre-authored map; reveal only legitimately discovered geometry and information.
-- Derive the player marker from authoritative current location.
-- Show NPC, hostile, loot, hazard and point-of-interest markers only when discovery/detection rules permit.
-- Make the room's complete exit set available to the player, with clear state and explanation for each exit.
-- Validate reachability, return routes, progression paths, locked-route prerequisites, dead ends and staircase accessibility.
-- Persist room state, discovered routes and exploration across save/load/export/import.
-- Keep map viewing and inspection separate from movement and story actions.
+**Acceptance gate:** Owner-led desktop and mobile testing must confirm map geometry, fog, all exits, backtracking, locked-route reasons, markers, NPC state, healing, injury/recovery, staircase progression and save/load/export/import. Keep #3, #11, #14 and #15 open until confirmed.
 
-**Stage D — Acceptance**
-- A player can explore, retreat, backtrack and choose alternate routes without accidental softlocks.
-- Every room exposes all valid actions and exits for its current state.
-- Every ordinary connection is traversable in both directions.
-- Any intentional one-way transition is communicated before commitment where practical.
-- The map matches the actual navigable floor and never advertises an impossible route.
-- Fog of war, NPC/hostile detection and discovered-object markers match authoritative game state.
-- Required objectives and the staircase are reachable; optional content can be skipped without blocking completion.
-- Save/load, export/import, desktop and mobile tests pass.
-- The owner confirms the floor feels like an exploration game rather than a linear sequence of passages.
-
-**Explicitly deferred:** Full tactical combat, multi-floor campaigns, procedural map generation, production-scale floor content and combat-dependent systems beyond the test fixtures needed to validate map markers.
-
-**Status:** 0.6.0 implementation candidate in review. The framework remains open until the owner confirms desktop/mobile acceptance.
-
+**Status:** Candidate implementation on `feature/0.6.0-exploration-test-floor`; not merged or accepted.
+ 
 ### Later phase — Combat and encounter foundation (proposed 0.7.0 or later)
 
 **Entry gate:** Do not begin this phase until the floor framework and exploration test floor have passed the acceptance gate above. Minimal authored encounter fixtures may be used earlier only to validate map markers; this is not approval to implement full combat.
@@ -341,17 +308,7 @@ The version plan deliberately prioritises systems over content. The exact groupi
 
 **Status:** Explicitly deferred until the single-floor foundation gate passes.
 
----
 
-### 0.6.0 — Compact reusable exploration test floor
-
-The current implementation priority is the compact test floor specified in [Issue #3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3), informed by [Issue #17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17). This takes precedence over starting the combat phase or expanding production floor content.
-
-The floor is intentionally limited in size and complexity, but must provide repeatable test coverage for physical map geometry, fog of war, room exits and backtracking, multiple room actions, NPC interaction, obtainable/useable items, healing consumables, controlled damage/injury and recovery, hostile-detection markers, objectives, staircase progression and save/load persistence.
-
-Use deterministic test fixtures where a complete future system does not yet exist. This does not authorize building full tactical combat, full faction simulation, a multi-floor campaign generator or procedural floor generation as prerequisites. The test floor is a stable regression environment that future gameplay systems can extend.
-
-The 0.6.0 branch includes the authored physical blueprint, location/connection register and repeatable walkthrough in `docs/floor-blueprints/FLOOR-01-TEST-FLOOR-0.6.0.md`. The branch is a candidate only; keep #3, #11, #14 and #15 open until owner browser acceptance.
 
 ## 5. Design briefs register
 
@@ -362,7 +319,7 @@ This register tracks the briefs needed to support the roadmap. A brief should ha
 | Character creation | Character system already implemented; formal issue/reference to be linked or created | Existing foundation; document/verify |
 | Health, defeat and recovery | [#10](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/10) | Closed — tested scope accepted; consumable verification tracked separately in #15 |
 | Map and exploration | [#11](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11), [#14](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) | Open — implementation and acceptance outstanding |
-| Dungeon rules, floor progression and the Descent | [#17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) | Draft for discussion — foundational dependency of #3; design decisions outstanding |\n| Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | Primary next design task — depends on agreement of #17; not approved for implementation |
+| Dungeon rules, floor progression and the Descent | [#17](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) | Draft for discussion — foundational dependency of #3; design decisions outstanding |\n| Floor framework and exploration test floor | [#3](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) | 0.6.0 candidate implementation; owner acceptance pending |
 | Combat and encounters | To create | Brief required |
 | Attributes and progression | To create | Brief required |
 | Skills, abilities and spells | To create | Brief required |
