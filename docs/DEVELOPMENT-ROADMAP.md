@@ -73,6 +73,7 @@ The repository README identifies **Foundation Prototype 0.5.0** as the current b
 - [Issue #11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11)
 - [Issue #12 — Establish version roadmap and foundation-first release gates](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/12)
 - [Issue #14 — Make the dungeon map feel spatial and interactive](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14)
+- [Issue #15 — Verify healing consumables through an accessible test scenario](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/15)
 
 ---
 
