@@ -2,7 +2,7 @@
 
 **Document status:** Active release planning baseline — 0.6.0 exploration test-floor candidate  
 **Current main-branch build:** 0.6.0 candidate — merged; owner acceptance pending  
-**Next focus:** 0.6.0 compact exploration test floor — implementation candidate; owner acceptance pending  
+**Next focus:** Owner desktop/mobile testing and acceptance of the merged 0.6.0 candidate  
 **Roadmap owner:** Project design / development  
 **Canonical planning document:** This file  
 **Last reviewed:** 2026-12-10
