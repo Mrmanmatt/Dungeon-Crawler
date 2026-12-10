@@ -127,7 +127,8 @@ The version plan deliberately prioritises systems over content. The exact groupi
 **Purpose:** Establish the physical floor, navigation and room-interaction foundations together, then prove them through one deliberately authored test floor. Do not proceed to the combat foundation or add production-scale floor content until this work is designed, implemented and accepted.
 
 **Design authority and dependencies**
-- [#3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) is the primary design issue and must be completed and approved.
+- [#17 — Dungeon rules, floor progression and the Descent](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/17) establishes the overarching dungeon purpose, rules and progression model. Review and agree this framework before finalising #3. It remains a draft and is not implementation approval.
+- [#3 — Dungeon floor framework and content specification](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/3) is the primary floor-design issue and must be completed and approved.
 - [#11 — Expandable fog-of-war map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/11) supplies visibility, discovery, marker and persistence requirements.
 - [#14 — Spatial and interactive map](https://github.com/Mrmanmatt/Dungeon-Crawler/issues/14) supplies cartographic and map-interaction requirements.
 - Room navigation is mandatory: every room exposes all valid exits, supports backtracking by default, and communicates deliberate one-way or blocked routes.
