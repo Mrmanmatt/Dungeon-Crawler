@@ -116,7 +116,7 @@ function renderMap(){
   const routeLines=connections.map(edge=>{
     const a=known.has(edge.from),b=known.has(edge.to);if(!(map.showOutline||a||b))return "";
     const pts=(edge.path||[]).map(p=>p.join(",")).join(" "),availability=engine.getConnectionAvailability(edge);
-    const stateClass=a&&b?"known":a||b?"hinted":"unknown",locked=!availability.available,mid=(edge.path||[])[Math.floor((edge.path||[]).length/2)]||[0,0];
+    const stateClass=a&&b?"known":a||b?"hinted":"unknown",locked=!availability.available&&(a||b),mid=(edge.path||[])[Math.floor((edge.path||[]).length/2)]||[0,0];
     return `<polyline class="map-connection ${stateClass} ${locked?"locked":""}" points="${pts}"/>${edge.door?`<circle class="map-door ${locked?"locked":""}" cx="${mid[0]}" cy="${mid[1]}" r="7"/>`:""}`;
   }).join("");
   const roomButtons=locations.filter(loc=>known.has(loc.id)).map(loc=>{
