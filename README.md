@@ -1,6 +1,6 @@
 # Dungeon Crawler — Foundation Prototype 0.6.0
 
-**Published prototype (main branch, 0.5.1):** https://mrmanmatt.github.io/Dungeon-Crawler/
+**GitHub Pages prototype:** https://mrmanmatt.github.io/Dungeon-Crawler/ *(deployment status not independently verified)*
 
 A mobile-first, browser-based dungeon crawler prototype. This is an evolving systems foundation rather than a finished or balanced game.
 
@@ -73,6 +73,7 @@ The canonical version plan and foundation-first release gates are maintained in 
 - [0.5.0 Test Plan](docs/test-plans/TEST-PLAN-0.5.0.md)
 
 ## Release history
+- **0.6.0 candidate:** Compact exploration test floor and spatial navigation, merged through PR #20; owner browser acceptance pending.
 - **0.5.1:** Initial map refinement — connected-room presentation and discovered-room inspection previews. This is merged but was not accepted as the complete floor-map/navigation system.
 - **0.5.0:** Survival and navigation foundation — derived health, in-game recovery, healing consumables, incapacitation and persistent First Descent map exploration.
 - **0.4.2:** Fixed application/engine state desynchronisation after saves; restored inventory, health, achievement, journal, audience and event-feed updates; added an explicit First Descent completion checkpoint.
@@ -82,4 +83,4 @@ The canonical version plan and foundation-first release gates are maintained in 
 
 ## 0.6.0 candidate notes
 
-This branch contains the 0.6.0 exploration test-floor candidate. It is not considered accepted or released until the owner has completed the desktop/mobile test plan and the changes are merged. The published `main` branch remains 0.5.1 until then.
+The 0.6.0 exploration test-floor candidate has been merged into `main` through [PR #20](https://github.com/Mrmanmatt/Dungeon-Crawler/pull/20). It is not considered accepted as a release until the owner has completed the desktop/mobile test plan. Related issues remain open pending that acceptance.
